@@ -26,3 +26,6 @@ First version of the skill.
 - **Examples** (`examples/html`): plain HTML, CSS and WebGL2 pages with invented brands and no third-party images, among them eight worked heroes, a calm app, a set of parts, a desktop window, a logo built step by step, hierarchy and text hierarchy before and after, motion curves, hero compositions, palettes, gradients, components with a reason, a pricing toolkit and a landing page made to convert. They were rendered and looked at, and the stages that quote a number say what was measured.
 - **A concept engine** (`engine/`): a Node tool with no dependencies that turns a small HTML fragment into a brand board, hero concept, app screen or logo sheet, one HTML file and one PNG, with a report on contrast, overflow and the look of AI slop.
 - **A repository that keeps itself organised:** `README.md`, `CONTRIBUTING.md`, `CREDITS.md`, this changelog, `.gitignore`, `.gitattributes`, `.editorconfig`, a pull request template and a check workflow in `.github/`, and `scripts/check.mjs`, which checks links, the house style of the modules, forbidden names, the `SKILL.md` frontmatter and that the version agrees everywhere.
+
+[Unreleased]: https://github.com/AnThophicous/NoriLaws/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/AnThophicous/NoriLaws/releases/tag/v1.0.0

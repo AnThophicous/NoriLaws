@@ -12,7 +12,7 @@ It is not a list of rules. It is a router, a mind, a set of stages, a cinematic 
 ## Quick start
 
 ```bash
-git clone <repository-url> ~/.claude/skills/norilaws
+git clone https://github.com/AnThophicous/NoriLaws.git ~/.claude/skills/norilaws
 ```
 
 Then ask your agent for an interface ("a landing page for my pottery school"), or call the skill by name, and answer its interview. For a new site or app it asks first and writes code only after your answers. Codex, opencode, other agents and project-level installs are in [Install](#install-the-skill-for-claude-code-codex-and-opencode).
@@ -51,9 +51,9 @@ NoriLaws is a folder. Put it where your agent looks for skills, in a folder call
 | [opencode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/norilaws` | `.opencode/skills/norilaws` |
 
 ```bash
-git clone <repository-url> ~/.claude/skills/norilaws             # Claude Code
-git clone <repository-url> ~/.agents/skills/norilaws             # Codex
-git clone <repository-url> ~/.config/opencode/skills/norilaws    # opencode
+git clone https://github.com/AnThophicous/NoriLaws.git ~/.claude/skills/norilaws             # Claude Code
+git clone https://github.com/AnThophicous/NoriLaws.git ~/.agents/skills/norilaws             # Codex
+git clone https://github.com/AnThophicous/NoriLaws.git ~/.config/opencode/skills/norilaws    # opencode
 ```
 
 Install it once. opencode also reads `~/.claude/skills` and `~/.agents/skills`, so a copy made for Claude Code or Codex is already visible to it. A symlink works too: Claude Code and Codex both document symlinked skill folders, so one clone can serve every tool. If Codex does not find the skill, check which folder your version reads: older Codex setups used `~/.codex/skills`, which the current documentation no longer lists. Start a new session if the agent does not see the skill right away.
