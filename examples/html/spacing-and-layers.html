@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spacing and layers: padding, gap, margin and z-index, measured</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..650&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<style>
+/* Stage 07c. Each demo isolates one behaviour of CSS spacing or stacking; the stage quotes what was measured here.
+   The demos are deliberately plain: grey blocks, so the space and the layers are what you see. */
+:root {
+  --field: oklch(0.975 0.004 90); --surface: #fff; --ink: oklch(0.2 0.005 90); --quiet: oklch(0.45 0.008 90);
+  --tint: oklch(0.93 0.01 90); --deep: oklch(0.86 0.02 250); --accent: oklch(0.5 0.12 250);
+  --serif: "Newsreader", Georgia, serif; --sans: "Public Sans", system-ui, sans-serif;
+  /* the spacing scale (stage 07): inside a group, between groups, between chapters */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px; --s-12: 48px; --s-24: 96px;
+  /* the layer scale: few names, wide steps, nothing like 9999 */
+  --z-raised: 1; --z-sticky: 10; --z-overlay: 100;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--field); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); }
+main { max-inline-size: 70rem; margin-inline: auto; padding: var(--s-12) clamp(1rem, 4vw, 3rem) var(--s-24); display: grid; gap: var(--s-24); }
+h1 { font: 420 clamp(2.25rem, 1.4rem + 3vw, 3.5rem)/1.04 var(--serif); letter-spacing: -.02em; max-inline-size: 18ch; }
+h2 { font: 600 1.125rem/1.3 var(--sans); margin-block-end: var(--s-2); }
+section > p { max-inline-size: 62ch; }
+.cap { font-size: .8125rem; color: var(--quiet); margin-block-start: var(--s-2); }
+.row { display: grid; gap: var(--s-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-block-start: var(--s-6); align-items: start; }
+.demo { background: var(--surface); border-radius: 14px; padding: var(--s-4); }
+.demo .t { font: 600 .75rem/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--quiet); margin-block-end: var(--s-3); }
+.b { background: var(--tint); border-radius: 8px; padding: var(--s-2) var(--s-3); font-size: .875rem; }
+
+/* A · margin collapse */
+.flow .b { margin-block: 24px; display: block; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-col.margins .b { margin-block: 24px; }
+.flex-col.gapped { gap: 24px; }
+
+/* B · trailing margin */
+.stack-m > * + *, .stack-m > * { margin-block-end: 16px; }
+.stack-g { display: grid; gap: 16px; }
+
+/* C · the stacking trap */
+.cards { position: relative; display: grid; gap: var(--s-3); grid-template-columns: 1fr 1fr; block-size: 12rem; }
+.card { position: relative; background: var(--surface); border-radius: 12px; padding: var(--s-3); box-shadow: 0 0 0 1px oklch(0.2 0.005 90 / .1); }
+.card.moved { transform: translateY(0); }                        /* any transform makes a stacking context */
+.menu { position: absolute; inset-block-start: 3rem; inset-inline-start: 40%; inline-size: 120%; z-index: 9999;
+  background: var(--ink); color: #fff; border-radius: 10px; padding: var(--s-3); font-size: .875rem; }
+.cards .card:nth-child(2) { z-index: var(--z-raised); }
+/* the fix: the menu goes to the top layer as a popover, where no z-index can reach it */
+[popover].menu-top { position: fixed; inset: auto; margin: 0; z-index: auto; border: 0; background: var(--ink); color: #fff; border-radius: 10px; padding: var(--s-3); font-size: .875rem; inline-size: 14rem; }
+
+/* D · z-index on a static box does nothing; on a flex item it works */
+.overlap { position: relative; block-size: 6rem; }
+.overlap > div { inline-size: 9rem; block-size: 4rem; border-radius: 8px; display: grid; place-items: center; font-size: .8125rem; }
+.static-high { background: var(--deep); z-index: 50; }                        /* static: z-index ignored */
+.positioned-low { position: absolute; inset-block-start: 1.25rem; inset-inline-start: 4rem; background: var(--accent); color: #fff; z-index: 1; }
+.flexbox { display: flex; block-size: 6rem; }
+.flexbox > div { inline-size: 9rem; block-size: 4rem; border-radius: 8px; display: grid; place-items: center; font-size: .8125rem; }
+.flexbox .f1 { background: var(--deep); z-index: 2; }                         /* a flex item: z-index works without position */
+.flexbox .f2 { background: var(--accent); color: #fff; margin-inline-start: -5rem; margin-block-start: 1.25rem; z-index: 1; }
+
+/* E · logical properties */
+.logical { padding-inline: 32px 8px; background: var(--tint); border-radius: 8px; padding-block: 8px; font-size: .875rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Who owns the space, and what is on top</h1>
+    <p class="cap" style="font-size: 1rem; max-inline-size: 60ch">Padding belongs to a component, gap belongs to its parent, margin is the exception. Layers belong to a short scale, and overlays belong to the top layer. Each demo below shows one rule.</p>
+  </header>
+
+  <section aria-labelledby="t-a">
+    <h2 id="t-a">A · Vertical margins collapse in normal flow, never in flex or grid</h2>
+    <p>Two blocks, each with 24 pixels of margin above and below. In normal flow the space between them is 24, not 48. In a flex column the same margins add up to 48. A gap of 24 gives 24, with nothing to collapse.</p>
+    <div class="row">
+      <div class="demo" id="a-flow"><p class="t">Normal flow, margin 24</p><div class="flow"><span class="b">First</span><span class="b">Second</span></div></div>
+      <div class="demo" id="a-flex"><p class="t">Flex column, margin 24</p><div class="flex-col margins"><span class="b">First</span><span class="b">Second</span></div></div>
+      <div class="demo" id="a-gap"><p class="t">Flex column, gap 24</p><div class="flex-col gapped"><span class="b">First</span><span class="b">Second</span></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-b">
+    <h2 id="t-b">B · Margins on children leave space at the end; gap does not</h2>
+    <p>Three rows of the same height. Spaced with a bottom margin, the stack carries 16 extra pixels after the last row, which then adds to whatever the parent puts below it. Spaced with gap, it ends where the last row ends.</p>
+    <div class="row">
+      <div class="demo"><p class="t">Margin on every child</p><div class="stack-m" id="b-margin"><div class="b">Row</div><div class="b">Row</div><div class="b">Row</div></div></div>
+      <div class="demo"><p class="t">Gap on the parent</p><div class="stack-g" id="b-gap"><div class="b">Row</div><div class="b">Row</div><div class="b">Row</div></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-c">
+    <h2 id="t-c">C · z-index: 9999 cannot leave its stacking context</h2>
+    <p>The menu has z-index 9999, but it lives inside a card that has a transform, so it can only compete inside that card. The next card, with z-index 1, covers it. The fix is not a bigger number: the menu goes to the top layer as a popover, above everything, with no z-index at all.</p>
+    <div class="row">
+      <div class="demo"><p class="t">Trapped</p>
+        <div class="cards" id="c-trap">
+          <div class="card moved">Order #1184<div class="menu" id="c-menu">Menu with z-index 9999</div></div>
+          <div class="card">Order #1185</div>
+        </div>
+      </div>
+      <div class="demo"><p class="t">In the top layer</p>
+        <div class="cards" id="c-fixed">
+          <div class="card moved">Order #1184 <button type="button" popovertarget="c-pop" id="c-open" style="font: inherit; font-size: .8125rem; border: 0; background: var(--tint); border-radius: 999px; padding: 0 1rem; min-block-size: 44px; margin-block-start: .5rem">Open menu</button></div>
+          <div class="card">Order #1185</div>
+        </div>
+        <div popover id="c-pop" class="menu-top">Menu in the top layer</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-d">
+    <h2 id="t-d">D · z-index needs a positioned box, a flex item or a grid item</h2>
+    <p>On a static block, z-index 50 does nothing: the positioned box with z-index 1 covers it. On a flex item, z-index works without any position, so the item with 2 stays above the one with 1.</p>
+    <div class="row">
+      <div class="demo"><p class="t">Static, z-index 50</p><div class="overlap" id="d-static"><div class="static-high">z-index 50, static</div><div class="positioned-low">z-index 1</div></div></div>
+      <div class="demo"><p class="t">Flex items</p><div class="flexbox" id="d-flex"><div class="f1">z-index 2</div><div class="f2">z-index 1</div></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-e">
+    <h2 id="t-e">E · Logical properties follow the writing direction</h2>
+    <p><code>padding-inline: 32px 8px</code> puts 32 at the start of the line. In English that is the left; in Arabic or Hebrew it moves to the right without another rule.</p>
+    <div class="row">
+      <div class="demo"><p class="t">Left to right</p><p class="logical" id="e-ltr">Start of the line</p></div>
+      <div class="demo" dir="rtl" lang="ar"><p class="t" dir="ltr">Right to left</p><p class="logical" id="e-rtl">بداية السطر</p></div>
+    </div>
+  </section>
+</main>
+<script>
+// the popover opens next to its button (anchor positioning is not needed for the demo)
+const open = document.getElementById('c-open'), pop = document.getElementById('c-pop');
+pop.addEventListener('toggle', (e) => { if (e.newState !== 'open') return; const r = open.getBoundingClientRect(); pop.style.left = r.left + 'px'; pop.style.top = (r.bottom + 6) + 'px'; });
+</script>
+</body>
+</html>

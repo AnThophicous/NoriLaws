@@ -69,6 +69,7 @@ h3 { font: 650 var(--text)/1.3 var(--sans); }
 .pairs th, .pairs td { padding: .3rem .5rem .3rem 0; text-align: start; border-block-start: 1px solid var(--pg-line); font-weight: 400; vertical-align: middle; }
 .pairs thead th { font-weight: 650; border-block-start: 0; color: var(--pg-quiet); }
 .pairs tbody th { font-weight: 500; }
+.verdict-icon { display: inline-block; vertical-align: -.1em; margin-inline-start: .3em; }
 .pairs .need { color: var(--pg-quiet); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pair { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pair .sample { display: inline-grid; place-items: center; inline-size: 2.2rem; block-size: 1.5rem; border-radius: .35rem; font: 700 .8rem/1 var(--sans); margin-inline-end: .5rem; box-shadow: inset 0 0 0 1px oklch(0.5 0 0 / .2); vertical-align: middle; }
@@ -112,15 +113,15 @@ h3 { font: 650 var(--text)/1.3 var(--sans); }
 .a-meta { color: var(--quiet); font-size: .92em; }
 .a-actions { display: flex; flex-wrap: wrap; gap: .5em; margin-block-start: .55em; }
 .spec-a .btn { border-radius: 999px; }
-.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 .1em var(--edge); }
-.btn--ghost:hover { background: var(--sunk); }
+.btn--ghost { background: var(--sunk); color: var(--ink); }   /* calm: a tint, no outline */
+.btn--ghost:hover { background: light-dark(oklch(from var(--sunk) calc(l - .03) c h), oklch(from var(--sunk) calc(l + .04) c h)); }
 .a-danger { justify-self: start; border: 0; background: none; color: var(--danger); text-decoration: underline; text-underline-offset: .2em; font-weight: 600; padding: .45em 0 .1em; }
 .a-results { list-style: none; padding: 0; display: grid; margin-block-start: .2em; }
 .a-results li { display: flex; align-items: center; justify-content: space-between; gap: .7em; padding-block: .6em; border-block-start: 1px solid var(--line); }
 .a-results li:first-child { border-block-start: 0; }
 .a-results small { display: block; color: var(--quiet); font-size: .85em; }
 .a-field { display: grid; gap: .35em; font-size: .93em; color: var(--ink); font-weight: 600; }
-.a-field input { padding: .75em .9em; border-radius: .85em; border: .1em solid var(--edge); font-weight: 400; }
+.a-field input { padding: .75em .9em; border-radius: .85em; border: 0; box-shadow: inset 0 -.1em 0 var(--edge); font-weight: 400; }   /* no outline: a fill and a bottom line at 3:1 */
 .a-error { display: flex; align-items: flex-start; gap: .45em; color: var(--danger); font-size: .92em; font-weight: 600; }
 
 /* B: editorial. Paper and ink; the covers carry the colour. Small radii, hairlines. */
@@ -530,7 +531,7 @@ h3 { font: 650 var(--text)/1.3 var(--sans); }
   // [foreground role, background role, required ratio, label]
   const PAIRS = [
     ['ink', 'field', 4.5, 'ink on field'], ['quiet', 'field', 4.5, 'quiet text on field'], ['on-accent', 'accent', 4.5, 'text on the accent'],
-    ['edge', 'field', 3, 'control border on field'], ['focus', 'field', 3, 'focus ring on field'],
+    ['edge', 'surface', 3, "a field's line on its fill"], ['focus', 'field', 3, 'focus ring on field'],
     ['success', 'success-tint', 4.5, 'success on its tint'], ['warning', 'warning-tint', 4.5, 'warning on its tint'],
     ['danger', 'danger-tint', 4.5, 'danger on its tint'], ['info', 'info-tint', 4.5, 'info on its tint'],
   ];
@@ -559,7 +560,10 @@ h3 { font: 650 var(--text)/1.3 var(--sans); }
   const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
   const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
   const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
-  const verdict = (r, need) => r >= need ? '&#10003;<span class="sr"> passes</span>' : '&#10005;<span class="sr"> fails</span>';
+  // pass and fail are drawn as SVG icons with words for screen readers: never typed symbols (mind/disgust.md)
+  const ICON_OK = '<svg class="verdict-icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 6.5 5 9.5 10 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_NO = '<svg class="verdict-icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+  const verdict = (r, need) => r >= need ? ICON_OK + '<span class="sr"> passes</span>' : ICON_NO + '<span class="sr"> fails</span>';
   window.__measured = [];
   document.querySelectorAll('td.pair').forEach((c) => {
     const s = getComputedStyle(c.querySelector('.sample')), need = parseFloat(c.dataset.need);

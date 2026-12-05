@@ -108,8 +108,8 @@ A and B are the category. C is graphic and cold; it sells temperature, not relie
 
 ```html
 <section class="hero grid-2">
-  <div><span class="badge">✨ Now in beta</span><h1>Build faster with <span class="gradient">AI</span></h1><p>Ship better products, effortlessly.</p>
-    <a class="btn">Get started →</a><a class="btn ghost">View demo</a></div>
+  <div><span class="badge"><!-- a sparkle emoji --> Now in beta</span><h1>Build faster with <span class="gradient">AI</span></h1><p>Ship better products, effortlessly.</p>
+    <a class="btn">Get started <!-- an arrow character --></a><a class="btn ghost">View demo</a></div>
   <div class="terminal"><code>$ npx create-app ▋</code></div>
 </section>
 ```

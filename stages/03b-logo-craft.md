@@ -167,7 +167,7 @@ Sizing: the wordmark's cap height in the bar is usually 1.2 to 1.8 times the lin
 
 <examples>
 <example verdict="reject">
-The top bar: `<div class="logo">🏺 Clay Street</div>` in the page's font with `font-weight: 800`. The links are in a flex row with `align-items: center`. The favicon is the default one of the framework.
+The top bar: `<div class="logo">` with a vase emoji typed before "Clay Street", in the page's font with `font-weight: 800`. The links are in a flex row with `align-items: center`. The favicon is the default one of the framework.
 
 The wrong reasoning: a logo treated as a line of text. The emoji belongs to every pottery site and renders differently on every system. The weight is a guess. The name depends on the font loading. The logo is not a link home. The favicon says nothing about the brand.
 </example>

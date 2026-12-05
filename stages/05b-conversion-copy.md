@@ -109,7 +109,7 @@ Halt (subscriptions you forgot). Awareness: problem aware, vaguely ("I think I p
 
 <examples>
 <example verdict="reject">
-"⏰ HURRY! Only 3 spots left! 87 people are viewing this right now. Offer ends in 09:59!"
+An alarm-clock emoji, then "HURRY! Only 3 spots left! 87 people are viewing this right now. Offer ends in 09:59!"
 Error: three fake signals in one line. If any is discovered, everything else on the page becomes a lie by association.
 </example>
 <example verdict="reject">

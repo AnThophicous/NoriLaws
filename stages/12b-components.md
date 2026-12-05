@@ -17,7 +17,7 @@ The fillers agents reach for, why, and what to do instead:
 
 | The filler | Why the agent reaches for it | What it costs | When it belongs |
 |---|---|---|---|
-| **A pill above the headline** ("✨ New: AI-powered") | the hero felt empty | the first thing read says nothing; it looks like an ad (law 6) | real news with a date and a link: "Now booking January classes" |
+| **A pill above the headline** (a sparkle emoji and "New: AI-powered") | the hero felt empty | the first thing read says nothing; it looks like an ad (law 6) | real news with a date and a link: "Now booking January classes" |
 | **A row of statistics** (10K+, 99.9%, 50M+) | numbers look like proof | invented or vanity numbers; the visitor learns nothing about their own problem | real numbers the person can prove, that answer the visitor's question ("40 seconds to finish the form") |
 | **An icon tile above every feature** | each block needed "something visual" | the tiles are the same weight, so none leads; the icon repeats the heading | never as decoration; an icon only where it is recognised faster than the word (stage 08b) |
 | **Three identical cards** | content came in threes, or the template had three slots | equal weight, no order, harder to compare than a list | a set of different things, each an entry to more (`<cards>`) |
@@ -59,8 +59,27 @@ Everything sits inside something. The parent decides the look; the children inhe
 | one family, derived from the parent | a different radius for every component |
 | pills for controls: buttons, chips, toggles, tags | pills for sentences, prices, headings |
 | the surface is an object the person handles | every group gets a rounded box "for structure" |
-| a border **or** a shadow **or** a tint separates it | border + shadow + tint + radius all at once |
+| a tint separates it; a shadow only if it floats | border + shadow + tint + radius all at once |
 </corners>
+
+<borders_and_shadows>
+**In calm and minimalist work, buttons and fields have no outline, and nothing in the page's flow has a shadow.**
+
+- **Buttons: no border.** A fill (the action) or a tint (the secondary), or the words alone. WCAG 2.2 does not ask for one: "If a control has visible content (such as text or an icon), which helps users identify the presence of the control, then a border or other indication of the overall boundary of the hit area is not required" (Understanding 1.4.11).
+- **Fields: no outline.** An empty field has no content to show it is a field, so it needs one visual cue, and that cue must reach 3:1. W3C's own minimal example passes with "a bottom border and faint grey background": a fill, and one line under it. Solve that line against the field's fill, not against the page.
+- **Focus is the exception that always shows:** a 2-pixel ring at 3:1, on buttons and fields alike.
+- **Shadows mean "this floats"**: a menu, a dialog, a popover, a bar that stays above scrolling content. A card, a panel, a pill or a button sitting in the page does not float, so a tint separates it instead.
+- **Pills are for controls** (`<pills_and_badges>`). A shadowed pill around a sentence is the rescue twice over.
+
+Verified in `examples/html/components-with-reason.html`: the booking panel has no shadow and no border, its field is a fill with a bottom line measuring 4.44:1 against that fill, and the icon buttons are tinted with no outline. In `examples/html/palette.html`, the same rule on the clinic and the bookshop: the field's line measures 3.53:1 to 4.31:1 against its fill across all six themes, and the secondary button is a tint. The night event is expressive and keeps its hard borders on purpose.
+
+```css
+.field input { border: 0; background: var(--surface); box-shadow: inset 0 -1.5px 0 var(--edge); border-radius: 4px; min-block-size: 44px; }   /* a fill and a line at 3:1 */
+.button      { border: 0; background: var(--ink); color: var(--field); }                                                                     /* the action */
+.button.quiet { background: var(--sunk); color: var(--ink); }                                                                                /* the secondary: a tint */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+```
+</borders_and_shadows>
 
 <cards>
 Nielsen Norman Group's research is precise about cards. "Cards work best for collections of heterogeneous items (i.e. not all the content is of the same basic type)." They are weaker when people search, because "Card layouts are less scannable than lists", and "Cards are also a poor choice when users need to compare between multiple options" (Laubheimer, *Cards: UI-Component Definition*).
@@ -93,7 +112,7 @@ Measured on the example page at 1440: four classes as identical cards put the pr
 Whether an icon belongs at all is decided in stage 08b: very few icons are universal, and "text labels are necessary to communicate the meaning and reduce ambiguity" (NN/g, Harley). In Wiedenbeck's study of icons and labels (1999), novices performed best in the first session with label-only and icon-plus-label buttons, much worse with icons alone, and ease of use was rated best for icon and label together.
 
 The logic, briefly:
-1. **An icon earns its place** when it is recognised faster than a word (search, home, play), repeated (a toolbar used every day), or a status shown with its word (✓ paid). Never as decoration above a heading.
+1. **An icon earns its place** when it is recognised faster than a word (search, home, play), repeated (a toolbar used every day), or a status shown with its word (a check icon beside "Paid"). Never as decoration above a heading.
 2. **One set, one weight**, matched to the text beside it (stage 08b). Never typed characters or emoji as icons (stage 12).
 3. **Gradients may live in icons**, when the gradient comes from the icon's own colour. Apple's SF Symbols 7 "gradient rendering generates a smooth linear gradient from a single source color", and the guidance adds that gradients "look best at larger sizes". Awwwards notes the trend of gradients moving into "secondary elements within the composition, such as hovers, titles, 3D elements, icons". A gradient inside an app icon or a large brand glyph belongs. A purple gradient tile behind a generic line icon does not (stage 08c).
 </icons_in_use>
@@ -115,7 +134,7 @@ Rules:
 - **Short**: 150 to 450 ms, on an arriving curve (stage 13c).
 - **Reduced motion**: the state changes, nothing moves.
 
-Verified on `examples/html/components-with-reason.html` at 1440 and 390, and with reduced motion. Each animation ran with one iteration. After everything was triggered, no infinite animation was running. Under reduced motion no animation was created, yet every state still changed: the bookmark was pressed, the status read "Address copied", the label counted the message and four bars were lit at 1,200 °C. All controls are at least 44 pixels tall, control borders measure 4.08:1 on the field, and nothing overflows.
+Verified on `examples/html/components-with-reason.html` at 1440 and 390, and with reduced motion. Each animation ran with one iteration. After everything was triggered, no infinite animation was running. Under reduced motion no animation was created, yet every state still changed: the bookmark was pressed, the status read "Address copied", the label counted the message and four bars were lit at 1,200 °C. All controls are at least 44 pixels tall, the field's line measures 4.44:1 against its fill, and nothing overflows.
 
 ```js
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -146,7 +165,7 @@ A pivot belongs in CSS, not in the options of `element.animate()`, which only ac
 
 <examples>
 <example verdict="reject">
-A SaaS landing page: a pill reading "✨ Now with AI", a gradient headline, a filler deck ("Supercharge your workflow"), three statistics, then six identical cards with gradient icon tiles, then three pricing cards with the middle one glowing "Most popular". Every element is a slot filled.
+A SaaS landing page: a pill with a sparkle emoji reading "Now with AI", a gradient headline, a filler deck ("Supercharge your workflow"), three statistics, then six identical cards with gradient icon tiles, then three pricing cards with the middle one glowing "Most popular". Every element is a slot filled.
 
 The wrong reasoning: components chosen before content. Not one of them answers a question the visitor has, and the one decision that matters, how much it costs and why it is worth it, is buried in the same template as everything else.
 </example>

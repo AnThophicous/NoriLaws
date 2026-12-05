@@ -55,7 +55,7 @@ For any hero the person sends, write these six lines before you build anything:
 **Skeleton.**
 ```
 ┌──────────────────────────────────────────────┐
-│ Name                  ✕                 Role │
+│ Name                  x                 Role │
 │  [object]                         [object]   │
 │                                              │
 │          HEADLINE, ONE WORD  ^hand           │
@@ -116,7 +116,7 @@ For any hero the person sends, write these six lines before you build anything:
 │                                              │
 │                PRODUCT NAME                  │
 │          one line: what it is, for whom      │
-│              a link to see it ›              │
+│              a link to see it                │
 │   ┌──────────────────────────────────────┐   │
 │   │   (the product in use, over a calm   │   │
 │   │    picture)    [bubble]   [bubble]   │   │

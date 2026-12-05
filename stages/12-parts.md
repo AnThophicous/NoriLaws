@@ -102,7 +102,7 @@ Navigation: three to five words, the current one marked by more than colour, the
 </menus>
 
 <fields>
-Label always visible. Right `type`, `autocomplete`, `inputmode`. One reserved line below for hint or error, so nothing jumps. **Late to complain, early to forgive:** validate on blur, clear on input. Border 3:1 against the ground. 16px text on phones or iOS zooms. Never a placeholder as label. Never disable the submit button without saying why.
+Label always visible. Right `type`, `autocomplete`, `inputmode`. One reserved line below for hint or error, so nothing jumps. **Late to complain, early to forgive:** validate on blur, clear on input. No outline in calm work: a fill and a bottom line that reaches 3:1 against the fill (stage 12b, `<borders_and_shadows>`). 16px text on phones or iOS zooms. Never a placeholder as label. Never disable the submit button without saying why.
 </fields>
 
 <states>
@@ -117,7 +117,7 @@ Every control: rest, hover (only `@media (hover: hover)`), focus-visible (never 
 <example verdict="reject">
 
 ```html
-<a class="rounded-full px-4 py-2">View on GitHub →</a>  <button class="rounded-xl p-4"><div class="rounded-xl">…</div></button>
+<a class="rounded-full px-4 py-2">View on GitHub <!-- an arrow character --></a>  <button class="rounded-xl p-4"><div class="rounded-xl">…</div></button>
 ```
 Error: an arrow doing the work of a mark; equal radii nested; padding by habit, uncorrected at the curve.
 </example>

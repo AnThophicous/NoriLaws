@@ -88,9 +88,9 @@ When a screen feels "empty", branch: (a) add content, (b) enlarge the content, (
 <example verdict="reject">
 
 ```html
-<h1>Good morning, James! 👋</h1><p>Here's what's happening today.</p>
+<h1>Good morning, James! <!-- a waving-hand emoji --></h1><p>Here's what's happening today.</p>
 <div class="grid-4">
-  <div class="card"><span class="tile bg-purple-100">📈</span><small>TOTAL REVENUE</small><b>$45,231</b><em class="green">+20.1%</em></div> …×4
+  <div class="card"><span class="tile bg-purple-100"><!-- a chart emoji --></span><small>TOTAL REVENUE</small><b>$45,231</b><em class="green">+20.1%</em></div> …×4
 </div>
 <div class="card"><h3>Overview</h3><div class="bars gradient"></div></div>
 ```

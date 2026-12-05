@@ -55,7 +55,7 @@ h2 { font: 600 1.25rem/1.25 var(--sans); }
 .calc { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: center; }
 .calc label { font-weight: 600; display: block; margin-block-end: .5rem; }
 .calc input[type=range] { inline-size: 100%; accent-color: var(--plot-ink); block-size: 28px; }
-.seg { display: inline-flex; border: 1px solid var(--edge); border-radius: 999px; padding: 3px; gap: 2px; margin-block-start: 1rem; }
+.seg { display: inline-flex; background: oklch(0.19 0 0 / .06); border-radius: 999px; padding: 3px; gap: 2px; margin-block-start: 1rem; }
 .seg button { font: 600 .9375rem/1 var(--onest); border: 0; background: none; color: var(--plot-ink); border-radius: 999px; min-block-size: 44px; padding-inline: 1rem; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--plot-ink); color: #fff; }
 .out .price { font: 650 clamp(3rem, 2rem + 4vw, 5rem)/.95 var(--onest); letter-spacing: -.04em; }

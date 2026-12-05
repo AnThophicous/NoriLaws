@@ -74,7 +74,7 @@ The flat version of `examples/html/text-hierarchy.html`, read with the cut test.
 |---|---|---|---|
 | Eyebrow "NEWS" in red | none: the whole page is news | **cut**, then replaced by "City · Summer", a real section of the paper | it failed contrast (4.38:1) and told nothing |
 | h1 "Lido Reopening Update" | name the story | **kept, rewritten** | the job is essential; the words were a label: "The Quay Street lido reopens on 1 June, heated to 24 degrees" |
-| Meta with emoji | who wrote it and when | **kept, emoji cut** | the date is a requirement; the emoji are noise, and the grey failed at 2.66:1 |
+| Meta in pale grey, author last | who wrote it and when | **kept, rewritten** | the date is a requirement; the grey failed at 2.66:1, and the reading time was missing |
 | Heading "Overview" | none: a label | **cut** | it named a section instead of saying something |
 | "We are excited to share..." | none: a warm-up | **cut** | the conclusion moved into the lede: opening time, price, free week |
 | Heading "Details" | none | **cut**, replaced by "Solar panels heat the water" | the new heading carries a fact |

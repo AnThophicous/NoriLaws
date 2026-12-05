@@ -92,10 +92,10 @@ test('treatment without art is a warning, two screens warn', () => {
 
 const slop = src => lintStatic(run(src)).map(s => s.msg).join(' | ');
 test('slop: arrows, emoji, sparkles, arrow icons', () => {
-  assert.match(slop(wrap('<page><h1>Go → now</h1></page>')), /arrow glyph/);
+  assert.match(slop(wrap('<page><h1>Go \u2192 now</h1></page>')), /arrow glyph/);
   assert.match(slop(wrap('<page><p>Hi &rarr; there</p></page>')), /arrow glyph/);
   assert.match(slop(wrap('<page><p>Launch \u{1F680}</p></page>')), /emoji/);
-  assert.match(slop(wrap('<page><p>New ✨</p></page>')), /sparkle/);
+  assert.match(slop(wrap('<page><p>New \u2728</p></page>')), /sparkle/);
   assert.match(slop(wrap('<page><button end="lucide:arrow-right">Go</button></page>')), /arrow\/sparkle icon/);
   assert.equal(slop(wrap('<page><button end="lucide:plus">Go</button></page>')), '');
 });

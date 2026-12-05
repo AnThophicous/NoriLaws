@@ -58,8 +58,8 @@ Ask both inside the stage 01 interview, in the same message as the stack questio
 <routing>
 | The request | Path |
 |---|---|
-| New landing page or site | 01, 02, 02b, 02c, 03, 03b, 04, 05, 05b, 06, 06b, 07, 07b, 08, 08b, 08c if a gradient is considered, 09 with `read/03-heroes.md`, 10, 10b, 12, 12b, 13, 13c, 13b if it uses shaders or 3D, 14, 14b, 14c, 15 |
-| New app or dashboard | 01, 02, 02c, 03, 03b, 04, 05, 06, 06b, 07, 07b, 08, 08b, 11, 12, 12b, 13, 14, 14b, 15 |
+| New landing page or site | 01, 02, 02b, 02c, 03, 03b, 04, 05, 05b, 06, 06b, 07, 07b, 07c, 08, 08b, 08c if a gradient is considered, 09 with `read/03-heroes.md`, 10, 10b, 12, 12b, 13, 13c, 13b if it uses shaders or 3D, 14, 14b, 14c, 15 |
+| New app or dashboard | 01, 02, 02c, 03, 03b, 04, 05, 06, 06b, 07, 07b, 07c, 08, 08b, 11, 12, 12b, 13, 14, 14b, 15 |
 | Desktop app (Electron, Tauri, a PWA in a window) | as app, plus 11b after 11 |
 | Mobile app or mobile-first web app | as app, plus 11c after 11 |
 | Cinematic, Awwwards level, launch, immersive portfolio | 01, 02 (gate), 03 (gate), then [island/ISLAND.md](island/ISLAND.md) from start to end, then 14, 15 |
@@ -69,9 +69,10 @@ Ask both inside the stage 01 interview, in the same message as the stack questio
 | Only a palette | 01, 02b, 02c, 15 |
 | Only a hero | 01, 02 (gate), `read/03-heroes.md`, 05, 06, 06b, 08, 09, 13, 13c, 15 |
 | A reference to follow, or a site to redesign | 01, then `read/READ.md` (weight, essential, heroes), then the path of the job |
-| One component | 12, 12b, 13 if it moves, 15 |
+| One component | 07c, 12, 12b, 13 if it moves, 15 |
 | Icons or images | 08b, 12, 15 |
 | "Everything looks the same", "I don't know where to look" | `read/01-weight.md`, 06b, 07, 07b, 15 |
+| Spacing feels off, something opens under something else | 07, 07c, 15 |
 | "Make it cleaner", "too much on the screen" | `read/02-essential.md`, then 07b, 15 |
 | Only motion | 13, 13c for text, 13b for shaders or 3D, 15 |
 | Search, sharing previews, "people can't find us" | 05, 10b (search intent), 14c, 15 |
@@ -99,6 +100,7 @@ Ask both inside the stage 01 interview, in the same message as the stack questio
 | 06b | [Text hierarchy](stages/06b-text-hierarchy.md) | every text's role, few sizes, the skeleton a scanner reads | What does the skeleton alone tell? How many sizes in the first view? |
 | 07 | [Layout](stages/07-layout.md) | hierarchy, grid, space, adaptation | From the empty space alone, what belongs to what? |
 | 07b | [Hierarchy and style](stages/07b-hierarchy.md) | the order of importance, the main style | Blurred, what is first, second, third? Which style, and why this one? |
+| 07c | [Spacing and layers](stages/07c-spacing-and-layers.md) | who owns each space (padding, gap, margin), the z-index scale, the top layer | Who owns this gap? What stacking context does this z-index compete in? |
 | 08 | [Light](stages/08-light.md) | colour, gradient, glass, texture, image | What does each colour mean? What did each effect earn? |
 | 08b | [Icons and images](stages/08b-icons-and-images.md) | whether an icon or a picture belongs, which, from where | For each one: its job, its source, its alt text? |
 | 08c | [Gradients](stages/08c-gradients.md) | whether a gradient belongs, which kind, where, how often | What light or material in the subject does each gradient come from? |

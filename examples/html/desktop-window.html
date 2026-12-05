@@ -34,7 +34,7 @@
   .lights { display: flex; gap: 8px; } .lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; } .lights i + i { background: #febc2e; } .lights i + i + i { background: #28c840; }
 
   /* ================= ship: one object ================= */
-  .app { display: grid; grid-template-columns: 252px 1fr; height: 100%; background: var(--field); }
+  .app { display: grid; grid-template-columns: minmax(0, min(252px, 40%)) minmax(0, 1fr); height: 100%; background: var(--field); }   /* minmax(0, ...): the window never grows past the screen */
   .side { display: flex; flex-direction: column; background: var(--sunk); border-right: 1px solid var(--line); min-width: 0; }
   .bar { height: var(--bar); flex: none; display: flex; align-items: center; gap: 8px; padding-inline: 18px;
          -webkit-app-region: drag; app-region: drag; }                    /* empty bar space moves the window */
@@ -60,7 +60,7 @@
   .checks li.done { color: var(--ink-2); text-decoration: line-through; } .checks li.done::before { background: var(--accent); box-shadow: none; }
 
   /* ================= reject: three floating islands ================= */
-  .islands { display: grid; grid-template-columns: 252px 1fr; grid-template-rows: auto 1fr; gap: 12px; padding: 12px; height: 100%; background: oklch(.93 .01 85); }
+  .islands { display: grid; grid-template-columns: minmax(0, min(252px, 40%)) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 12px; padding: 12px; height: 100%; background: oklch(.93 .01 85); }
   .islands .lights { grid-column: 1 / -1; padding: 4px 6px 0; }
   .islands .card { background: var(--raised); border-radius: 18px; box-shadow: 0 8px 24px -10px oklch(0 0 0 / .25); }
   .islands .side-card { grid-row: 2; padding-top: 10px; display: flex; flex-direction: column; }

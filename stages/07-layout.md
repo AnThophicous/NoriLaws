@@ -4,6 +4,8 @@
 
 <context>
 A person recognises a kind of page almost at once and then uses what they already know about that kind. The author of this skill calls it **PVBRP**: standardisation by visualisation, based on page recognition. The field's names for its parts are mental model, design convention, Jakob's law (people spend most of their time on other sites) and pattern. It is a force. Decide where to ride it and where to break it.
+
+Who owns each space (padding, gap, margin) and how layers stack (z-index, stacking contexts, the top layer): stage 07c.
 </context>
 
 <where_to_break>

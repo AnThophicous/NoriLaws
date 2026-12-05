@@ -48,17 +48,17 @@ The same content twice, rendered in `examples/html/hierarchy-before-after.html` 
 ```html
 <!-- reject: twelve things at rank one -->
 <article class="before">
-  <div class="badges"><span class="badge">🔥 Popular</span><span class="badge">New</span><span class="badge">Limited</span></div>
+  <div class="badges"><span class="badge">Popular</span><span class="badge">New</span><span class="badge">Limited</span></div>
   <h2>Brahms by Candlelight</h2>
   <p class="sub">The Lindqvist Quartet</p>
-  <div class="meta"><span>📅 Fri 14 March</span><span>⏰ 20:00</span><span>📍 Harbour Hall</span></div>
+  <div class="meta"><span>Fri 14 March</span><span>20:00</span><span>Harbour Hall</span></div>
   <p>An unforgettable evening of chamber music in an intimate setting. Don't miss this amazing experience!</p>
   <p class="price">From €18</p>
   <div class="actions"><button class="btn">Buy tickets</button><button class="btn">Learn more</button></div>
 </article>
 ```
 
-Three badges with no information, a coloured title, a bold subtitle, three meta items with emoji as icons, bold body text, a coloured price and two identical buttons: every element asks to be first, all centred, so the eye has nowhere to start.
+Three badges with no information, a coloured title, a bold subtitle, three meta items in pale grey, bold body text, a coloured price and two identical buttons: every element asks to be first, all centred, so the eye has nowhere to start.
 
 ```html
 <!-- ship: one rank 1, one rank 2, the rest grouped -->

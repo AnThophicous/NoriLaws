@@ -3,7 +3,7 @@
 export const VOID_HTML = new Set('area base br embed hr img input link meta source track wbr'.split(' '));
 const RAW = new Set(['style', 'script', 'textarea']);
 const IMPLIED = { p: new Set('p'.split(' ')), li: new Set(['li']), tr: new Set(['tr']), td: new Set(['td', 'th']), th: new Set(['td', 'th']), dt: new Set(['dt', 'dd']), dd: new Set(['dt', 'dd']), option: new Set(['option']) };
-const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', middot: '·', hellip: '…', copy: '©', reg: '®', times: '×', rarr: '→', larr: '←', uarr: '↑', darr: '↓', check: '✓', bull: '•', deg: '°', laquo: '«', raquo: '»', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', trade: '™', euro: '€', pound: '£', plusmn: '±', minus: '−', thinsp: ' ' };
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', middot: '·', hellip: '…', copy: '©', reg: '®', times: '×', rarr: '\u2192', larr: '\u2190', uarr: '\u2191', darr: '\u2193', check: '\u2713', bull: '•', deg: '°', laquo: '\u00AB', raquo: '\u00BB', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', trade: '™', euro: '€', pound: '£', plusmn: '±', minus: '−', thinsp: ' ' };
 export const decode = s => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : (ENT[e.toLowerCase()] ?? m));
 
 /** @param {string} src @param {Set<string>} [voidTags] extra tags that never take children */

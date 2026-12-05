@@ -11,9 +11,9 @@ const isHead = n => /^h[1-3]$/.test(n.name);
 const hasText = n => textOf(n).trim().length > 0;
 const hueOf = hex => { const c = parseColor(hex); if (!c) return null; const l = lch(c); return { h: l.h, C: l.C, L: l.L }; };
 const isPurple = ({ h, C }) => C > 0.07 && h >= 272 && h <= 335;
-const ARROW = /[←-⇿⟰-⟿⤀-⥿⬀-⯿➔➘-➯➱-➾▶▸►◀◂◄]/;
-const EMOJI = /[\u{1f300}-\u{1faff}\u{2600}-\u{26ff}✅❌✨⭐✳✴❇❗❤]/u;
-const SPARK = /[✦✧✨★☆✶✷✺✻✼✽❇❈❉]/;
+const ARROW = /[\u2190-\u21FF\u27F0-\u27FF\u2900-\u297F\u2B00-\u2BFF\u2794\u2798-\u27AF\u27B1-\u27BE\u25B6\u25B8\u25BA\u25C0\u25C2\u25C4]/;
+const EMOJI = /[\u{1f300}-\u{1faff}\u{2600}-\u{26ff}\u2705\u274C\u2728\u2B50\u2733\u2734\u2747\u2757\u2764]/u;
+const SPARK = /[\u2726\u2727\u2728\u2605\u2606\u2736\u2737\u273A\u273B\u273C\u273D\u2747\u2748\u2749]/;
 
 export function lintStatic(ctx) {
   const out = []; const add = (n, msg) => out.push({ line: n.line, id: label(n), msg });
@@ -71,7 +71,7 @@ export function lintStatic(ctx) {
   // badge pill with dot above headline
   walk(root, n => { if (n.type !== 'el' || n.name !== 'h1') return; const p = n.parent; const sibs = kids(p); const prev = sibs[sibs.indexOf(n) - 1]; if (!prev) return;
     const pill = prev.a.radius === 'full' || prev.a.radius === 'pill' || /badge|pill|chip/.test(prev.a.class || '') || /border-radius\s*:\s*(9999|999)/.test(prev.a.style || '');
-    const dot = has(prev, x => x !== prev && ((x.a.radius === 'full' && +(x.a.w || 99) <= 14) || /●|•|●/.test(textOf(x)) || /border-radius\s*:\s*50%/.test(x.a.style || ''))) || /[●•●]/.test(textOf(prev));
+    const dot = has(prev, x => x !== prev && ((x.a.radius === 'full' && +(x.a.w || 99) <= 14) || /\u25CF|•|\u25CF/.test(textOf(x)) || /border-radius\s*:\s*50%/.test(x.a.style || ''))) || /[\u25CF•\u25CF]/.test(textOf(prev));
     if (pill && dot && hasText(prev)) add(prev, 'badge pill with a dot above the headline: remove it'); });
   // three stats under two buttons
   walk(root, n => { if (n.type !== 'el') return; const k = kids(n);
@@ -92,7 +92,7 @@ export function lintStatic(ctx) {
   if (fams.size > 2) add(root, `${fams.size} font families (${[...fams].join(', ')}): keep two, plus mono as an aside`);
   return out;
 }
-function decodeEntities(s) { return s.replace(/&(#x[0-9a-f]+|#\d+|rarr|larr|uarr|darr|harr|nearr|check|bull);/gi, (m, e) => { if (e[0] === '#') return String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)); return { rarr: '→', larr: '←', uarr: '↑', darr: '↓', harr: '↔', nearr: '↗', check: '✓', bull: '•' }[e.toLowerCase()]; }); }
+function decodeEntities(s) { return s.replace(/&(#x[0-9a-f]+|#\d+|rarr|larr|uarr|darr|harr|nearr|check|bull);/gi, (m, e) => { if (e[0] === '#') return String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)); return { rarr: '\u2192', larr: '\u2190', uarr: '\u2191', darr: '\u2193', harr: '\u2194', nearr: '\u2197', check: '\u2713', bull: '•' }[e.toLowerCase()]; }); }
 
 export function lintRendered(ctx, M, canvasSize) {
   const out = []; if (!M) return out;

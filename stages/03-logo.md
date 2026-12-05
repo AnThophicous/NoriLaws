@@ -71,7 +71,7 @@ The inner radius is half the outer one: the same family. `currentColor`, so the 
 Error: effort was mistaken for identity. Five ideas, so none. Remove the effects and only two letters remain, which is the truth about it.
 </example>
 <example verdict="reject">
-`<div class="logo">✦ Lumina</div>` with gradient text.
+`<div class="logo">` with a four-pointed star character typed before "Lumina", and gradient text.
 Error: a punctuation mark from a font is nobody's property. It is the sparkle of a thousand tools.
 </example>
 </examples>

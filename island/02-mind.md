@@ -79,10 +79,10 @@ Designing in "god mode" means seeing your screen through the visitor's eyes, in 
 
 | Moment | Eye lands on (in order) | They think (in words) | They feel | They want next |
 |---|---|---|---|---|
-| Small Hours, 0 s | "We start at one." → the lit window → the lede | "A bakery that works at night." | curiosity, a little warmth | to scroll |
-| Small Hours, shot 4 | the near-black frame → the line | "Rest for what?" | waiting | the answer |
-| Small Hours, shot 6 | the steam in the light → "Listen." → the sound toggle | "I can almost hear it." | delight | to hear it |
-| Small Hours, end | "Reserve tomorrow's loaf tonight." → price → pick-up hours → button | "€4.80, from six. Fine." | ready | to reserve |
+| Small Hours, 0 s | "We start at one.", then the lit window, then the lede | "A bakery that works at night." | curiosity, a little warmth | to scroll |
+| Small Hours, shot 4 | the near-black frame, then the line | "Rest for what?" | waiting | the answer |
+| Small Hours, shot 6 | the steam in the light, then "Listen.", then the sound toggle | "I can almost hear it." | delight | to hear it |
+| Small Hours, end | "Reserve tomorrow's loaf tonight.", then price, then pick-up hours, then button | "€4.80, from six. Fine." | ready | to reserve |
 
 Then ask the thinking questions:
 - What will they notice first that you did not intend? (A bright spot, a face, a stray animation.) Remove or use it.

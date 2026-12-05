@@ -9,7 +9,7 @@ Linear is not forbidden. Most of the time it is simply too common to say anythin
 
 This stage spends tokens on purpose. Look at all twelve kinds, understand what each one reads as, and decide where a gradient deserves to be, where it does not, and where the person would hate it. Stage 08 holds the anatomy of a gradient that is light (a dark, masses, a slope, a crest, grain) and the shader fields. Stage 02c holds the palette the colours come from.
 
-Awwwards' article on gradients describes the current direction: after their return in backgrounds and images (Spotify's duotone photographs), gradients see "their use extended to secondary elements within the composition, such as hovers, titles, 3D elements, icons, and more", and "with gradient mesh the surface of the gradient is distorted to generate a freeform shape." Its poster names the kinds below; `examples/html/gradients.html` draws them all.
+Awwwards' article on gradients describes the current direction: after their return in backgrounds and images (Spotify's duotone photographs), gradients see "their use extended to secondary elements within the composition, such as hovers, titles, 3D elements, icons, and more", and "with gradient mesh the surface of the gradient is distorted to generate a freeform shape." Its poster names the kinds below; `examples/html/gradients.html` draws eleven of them as circles filled edge to edge, and the twelfth (a gradient over an image) on a photograph, where it belongs.
 </context>
 
 <kinds>
@@ -29,6 +29,23 @@ Awwwards' article on gradients describes the current direction: after their retu
 | **Gradient and image** (a gradient map) | a lit photograph, a printed set | tinting the person's photographs into one family | a coloured veil that hides the photograph |
 </kinds>
 
+<no_neon>
+A gradient that looks like neon has failed even when its kind and place are right. Three things cause it, and each can be measured on the render, in OKLCH.
+
+1. **Chroma too high.** Saturated masses next to each other vibrate. Keep the masses of a gradient at or under about 0.16 of chroma unless the brand's own colour is higher, and lower the rest to meet it. On the example page, the swatches first peaked at 0.27 (retro), 0.24 (radial ramp) and 0.22 (blurred, irregular); after the fix none passes 0.161.
+2. **A white hot spot.** A highlight that loses its colour reads as a bulb, not as light on a surface. Keep the highlight's hue and most of its chroma, and stop short of white. On the volume mesh, the lightest 2% of pixels were at lightness 0.865 with chroma 0.075, about 40% of the body's 0.19: a white spot. After the fix they sit at 0.775 with chroma 0.106, about 80% of the body's 0.131: the same pink, lit.
+3. **One mass jumping out.** In a tricolour, the most saturated mass grabs the eye instead of mixing. Let one colour dominate by area, not by chroma, and make the accent mass the weakest and the widest. On the tricolour, the pink peaked at 1.42 times the median chroma; after the fix, 1.20, and it blends into the blue.
+
+```css
+/* before: a pink that glows and a highlight that turns white */
+.volume { background: radial-gradient(in oklab 75% 75% at 32% 34%, oklch(0.9 0.06 10) 0%, oklch(0.72 0.17 5) 34%, oklch(0.5 0.19 0) 70%, oklch(0.28 0.12 300) 100%); }
+/* after: the same body, lit; chroma held under 0.14 and the highlight keeps its colour */
+.volume { background: radial-gradient(in oklab 75% 75% at 32% 34%, oklch(0.8 0.1 15) 0%, oklch(0.67 0.13 10) 30%, oklch(0.5 0.13 0) 68%, oklch(0.3 0.07 330) 100%); }
+```
+
+Measure it the way the page was measured: screenshot the gradient, convert every pixel to OKLCH, and read the highest chroma, the chroma of the lightest pixels, and the ratio of the strongest mass to the median. Grain is switched off for the measurement; it is texture, not colour.
+</no_neon>
+
 <choosing>
 Walk it in order. Stop at the first "no".
 
@@ -38,7 +55,8 @@ Walk it in order. Stop at the first "no".
 4. **Which colours?** From the palette (stage 02c), unequal in area, with a dark or a paper to rest on (stage 08).
 5. **Which space and which way?** OKLab between close hues; OKLCH between distant hues, choosing the way round the wheel (`<interpolation>`).
 6. **Light or flat?** A crest and grain turn paint into light (stage 08). A gradient in an icon or a hover needs neither.
-7. **Measure.** Text on it is measured on the pixels (`read/01-weight.md`). The gradient must not outweigh the one thing unless it *is* the one thing.
+7. **Not neon** (`<no_neon>`): chroma held down, no white hot spot, no mass jumping out.
+8. **Measure.** Text on it is measured on the pixels (`read/01-weight.md`). The gradient must not outweigh the one thing unless it *is* the one thing.
 </choosing>
 
 <where>

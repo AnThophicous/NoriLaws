@@ -47,11 +47,11 @@ The same hero, loud and heavy. The loud one is what agents write when asked for 
 ```html
 <!-- loud: everything raised, nothing weighs -->
 <section class="hero">
-  <span class="badge">✨ New</span>
+  <span class="badge"><!-- a sparkle emoji --> New</span>
   <h1 class="gradient-text">The Future of Artisan Bread Is Here</h1>
   <p class="lead">Experience revolutionary handcrafted baking with passion in every bite.</p>
-  <div class="actions"><a class="btn glow">Order Now</a><a class="btn ghost">Watch Our Story ▶</a></div>
-  <div class="stats"><b>10K+</b> customers <b>4.9★</b> rating <b>50+</b> recipes</div>
+  <div class="actions"><a class="btn glow">Order Now</a><a class="btn ghost">Watch Our Story <!-- a play-triangle character --></a></div>
+  <div class="stats"><b>10K+</b> customers <b>4.9</b> <!-- a star character --> rating <b>50+</b> recipes</div>
 </section>
 ```
 

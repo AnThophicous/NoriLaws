@@ -17,7 +17,7 @@
  *   structure  house style of the modules: the numbered title, <task> first, <gate> last, balanced tags,
  *              and the law format for laws/01 to laws/04
  *   router     Main.md routes every stage; every module can be reached from SKILL.md
- *   words      forbidden names, e-mail-like strings, text that is not English
+ *   words      forbidden names, emoji, e-mail-like strings, text that is not English
  *   skill      SKILL.md frontmatter against the Agent Skills specification and Anthropic's skill rules
  *   release    SKILL.md, CHANGELOG.md and README.md agree on the version; README lists the 32 laws
  *              and every example page
@@ -63,6 +63,12 @@ const FORBIDDEN = [
   { label: rev('gnissorc'), re: new RegExp(`[-_./]${rev('gnissorc')}\\b|\\b${rev('gnissorc')}[-_./]\\w`, 'i') },
 ];
 /** E-mail-like strings. The domains below are reserved for documentation (RFC 2606, RFC 6761) and cannot be real. */
+/** Emoji, and characters typed in place of icons (arrows, chevrons, ticks, stars, play triangles): forbidden in every
+ *  file (mind/disgust.md, <emoji>). Written as escapes, and reported by code point, so no log ever prints one. */
+const PICTOGRAPH = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2190}-\u{21FF}\u{25A0}-\u{25FF}\u{2300}-\u{23FF}\u{FE0F}\u{200D}\u{2039}\u{203A}]/gu;
+/** The same characters written as HTML entities or JavaScript escapes still reach the screen. */
+const PICTOGRAPH_CODE = /&#(?:x([0-9a-f]{2,6})|(\d{3,7}));|\\u\{?([0-9a-f]{4,6})\}?/gi;
+const isPictograph = (n) => (n >= 0x1F000 && n <= 0x1FAFF) || (n >= 0x2600 && n <= 0x27BF) || (n >= 0x2B00 && n <= 0x2BFF) || (n >= 0x2190 && n <= 0x21FF) || (n >= 0x25A0 && n <= 0x25FF) || (n >= 0x2300 && n <= 0x23FF) || n === 0x2039 || n === 0x203A || n === 0xFE0F;
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
 const SAFE_EMAIL_DOMAIN = /(?:^|\.)(?:example\.(?:com|net|org)|[^.]+\.(?:test|example|invalid|localhost))$|^example\.(?:com|net|org)$/i;
 /** Unambiguous Portuguese function words. The skill is written in English, and its owner speaks Portuguese. */
@@ -403,11 +409,16 @@ defineCheck('router', 'Main.md routes every stage; every module is reachable fro
   info(`${modules.length} modules, ${modules.filter((m) => seen.has(m)).length} reachable`);
 });
 
-defineCheck('words', 'Forbidden names, e-mail-like strings, text that is not English', ({ text, fail, info }) => {
+defineCheck('words', 'Forbidden names, emoji, e-mail-like strings, text that is not English', ({ text, fail, info }) => {
   for (const [rel, body] of text) {
     body.split('\n').forEach((line, i) => {
       const n = i + 1;
-      const excerpt = line.trim().slice(0, 100);
+      const excerpt = line.trim().slice(0, 100).replace(PICTOGRAPH, '?');
+      if (!/^(scripts\/check\.mjs|engine\/lib\/(lint|parse)\.mjs|engine\/test\/)/.test(rel)) for (const m of line.matchAll(PICTOGRAPH_CODE)) {   // the detectors, and the decoder that feeds them, name these code points
+        const cp = m[1] ? parseInt(m[1], 16) : m[2] ? +m[2] : parseInt(m[3], 16);
+        if (isPictograph(cp)) fail(rel, n, `emoji or icon character U+${cp.toString(16).toUpperCase().padStart(4, '0')} written as an entity or escape (forbidden, see mind/disgust.md): ${excerpt}`);
+      }
+      for (const m of line.matchAll(PICTOGRAPH)) fail(rel, n, `emoji or icon character U+${m[0].codePointAt(0).toString(16).toUpperCase().padStart(4, '0')} (forbidden, see mind/disgust.md): ${excerpt}`);
       for (const label of new Set(FORBIDDEN.filter((f) => f.re.test(line)).map((f) => f.label))) fail(rel, n, `forbidden name "${label}": ${excerpt}`);
       for (const m of line.matchAll(EMAIL)) {
         if (!SAFE_EMAIL_DOMAIN.test(m[0].split('@')[1])) fail(rel, n, `e-mail-like string "${m[0]}" (use a reserved domain such as example.com): ${excerpt}`);

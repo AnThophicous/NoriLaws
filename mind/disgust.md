@@ -63,6 +63,18 @@ Take a centred headline, one line below, two buttons, a small row of facts, an i
 | Reason | "it looks modern" | one sentence about the subject |
 </same_skeleton_different_soul>
 
+<emoji irrevocable="true">
+**No emoji. Anywhere. This is not "avoid": it is forbidden.**
+
+Not in the interface: headings, buttons, badges, labels, lists, toasts, empty states, alt text, page titles. Not in code: comments, strings, variable names, test names, console messages, logs, commit messages. Not in documents, reports or replies to the person. Not as icons, not as bullets, not as decoration, not "just one" for warmth.
+
+The only exception: the person says, explicitly, that emoji may be used ("you can use emoji here"). Then only where they said, and nowhere else.
+
+Feel it as revulsion, the way you would find a hair in your food. An emoji is a decision replaced by a sticker. It renders differently on every system, so you do not control what people see. It cannot take the brand's colour, weight or corner logic. Screen readers read it aloud by name ("sparkles", "fire", "rocket"). And it is the cheapest, most recognisable tell of generated work: one sparkle beside a headline and the visitor knows nobody designed the page.
+
+The same rule covers characters typed in place of icons: arrows, chevrons, ticks, crosses, stars, play triangles, bullets as decoration (stage 12). In their place: an icon from the product's set, drawn in SVG; a word; or, most often, nothing. `scripts/check.mjs` fails the repository if one appears.
+</emoji>
+
 <excess_is_not_slop>
 Exaggeration is not slop. Exaggeration without a reason is.
 
@@ -130,7 +142,7 @@ The wrong reasoning: "the hero needs energy". Energy was bought with saturation 
 ```html
 <span class="pill"><i class="dot"></i> Freshly roasted weekly</span>
 <h1>The world's best coffee, <em>delivered to your door.</em></h1>
-<a class="btn">Start your subscription →</a> <a class="btn ghost">▶ Watch our process</a>
+<a class="btn">Start your subscription <!-- an arrow character --></a> <a class="btn ghost"><!-- a play-triangle character --> Watch our process</a>
 <ul class="stats"><li>50k+ <li>4.9/5 <li>120+</ul>
 <img class="beside-the-text" src="box.jpg">
 ```

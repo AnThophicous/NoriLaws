@@ -153,7 +153,7 @@ Error: thirty words and no fact. "Where X meets Y" joins two abstractions; "empo
 Why: a mechanism, a place, a time, a promise that can be broken.
 </example>
 <example verdict="reject">
-"Trusted by 10,000+ happy customers worldwide ⭐⭐⭐⭐⭐"
+"Trusted by 10,000+ happy customers worldwide", followed by five star emoji
 Error: round, unverifiable, and if invented, a lie placed where trust was needed.
 </example>
 <example verdict="ship">
