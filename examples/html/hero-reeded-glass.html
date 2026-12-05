@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halcyon Baths</title>
+<!--
+  REEDED GLASS, earned by the subject.
+  Brief      A public bathhouse under an old textile mill. The visitor wants to be unreachable for two hours.
+  Thought    What is the first thing you touch at a bathhouse? The door: ribbed glass, steam behind it, warm light, no faces.
+             So the page is the door. Move the cursor and it opens a hand's width: the image behind becomes clear there.
+  Type       Round and soft (a calm brand), large, lowercase feeling without forcing lowercase. Photos live INSIDE the
+             sentence as pills, so the headline is also the gallery.
+  Steal      cylinder-lens ribs with mip blur, the opening that follows the pointer, inline photo pills, one live line of fact.
+  Change     the image, the palette, the sentence. Ribbed glass over a subject that has nothing to hide is wallpaper.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&display=swap">
+<style>
+  :root { --ink: #fff4e4; --deep: #06181a; --ease: cubic-bezier(.22, 1, .36, 1); --edge: clamp(1.15rem, .6rem + 2.4vw, 3rem); }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 400 1.0625rem/1.45 Gabarito, system-ui, sans-serif; color: var(--ink); background: var(--deep); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; } :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+  .hero { position: relative; min-height: max(36rem, 100svh); display: grid; grid-template: auto 1fr auto / 100%; padding: max(1.1rem, env(safe-area-inset-top)) var(--edge) var(--edge); isolation: isolate; overflow: clip; }
+  .hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; background: radial-gradient(120% 90% at 70% 20%, #d9a873, #1f5a58 45%, #06181a 85%); }
+  nav { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.2rem); }
+  nav b { margin-inline-end: auto; font-weight: 600; font-size: 1.3rem; letter-spacing: -.02em; } nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+  .say { align-self: center; justify-self: center; text-align: center; display: grid; justify-items: center; gap: clamp(1.2rem, 2.6vw, 2rem); padding-block: 2rem; }
+  h1 { max-width: 17ch; font-weight: 500; font-size: clamp(2.5rem, 1rem + 5.6vw, 6.4rem); line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; text-shadow: 0 .02em .5em rgb(6 24 26 / .35); }
+  .shot { display: inline-block; width: 1.72em; height: .74em; vertical-align: -.06em; margin-inline: .06em; border-radius: 1em; background: linear-gradient(#ffd2a0, #ffd2a0), var(--src) center / cover; background-blend-mode: multiply; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28); }
+  .say p { max-width: 42ch; font-size: clamp(1.0625rem, 1rem + .35vw, 1.3rem); text-wrap: balance; text-shadow: 0 0 1.2em rgb(6 24 26 / .6); }
+  .pill { white-space: nowrap; --py: .72em; --px: 1.35em; display: inline-flex; padding: var(--py) var(--px); border-radius: calc(var(--py) + .5lh); background: var(--ink); color: #10302f; font-weight: 600; transition: scale .16s var(--ease), background-color .2s; }
+  .pill > span { margin-inline: calc((var(--py) + .5lh) * (1 - pi / 4)); } .pill:active { scale: .97; } @media (hover: hover) { .pill:hover { background: #fff; } }
+  footer { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; font-variant-numeric: tabular-nums; } footer span:last-child { opacity: .86; }
+  @media (prefers-reduced-motion: no-preference) { .say > * { animation: in 1s var(--ease) both; animation-delay: calc(.12s * var(--i, 0)); } @keyframes in { from { opacity: 0; filter: blur(8px); } } }
+</style>
+
+<header class="hero">
+  <canvas aria-hidden="true"></canvas>
+  <nav aria-label="Main"><b>Halcyon</b><a href="#rooms">Rooms</a><a href="#find">Find us</a></nav>
+  <div class="say">
+    <h1 style="--i:0">Behind this door <span class="shot" data-s="drape"></span> nobody needs <span class="shot" data-s="dune"></span> anything from you.</h1>
+    <p style="--i:1">Hot water under an old textile mill in Łódź. Phones stay in the lockers.</p>
+    <a style="--i:2" class="pill" href="#book"><span>Reserve an evening</span></a>
+  </div>
+  <footer><span>Tonight at 21:00, four places left</span><span>Sixteen people at a time, never more</span></footer>
+</header>
+
+<script src="lib/nori-gl.js"></script>
+<script>
+  for (const s of document.querySelectorAll('.shot')) s.style.setProperty('--src', `url(${NoriGL.url(s.dataset.s, 480, 220)})`);
+  const photo = NoriGL.subject('drape', 1024, 640);                             // replace with the client's photograph
+  NoriGL.mount(document.querySelector('canvas'), /* glsl */ `
+    vec4 shade(vec2 uv, vec2 p){
+      float n = floor(uRibs * max(.5, min(1.4, uRes.x/uRes.y/1.6)));            // rib width stays physical on narrow screens
+      float x = uv.x*n, id = floor(x), t = fract(x)-.5;                         // t: -.5 .. .5 across one rib
+      float shut = smoothstep(.03, .24, abs(uv.x-uPtr.x));                      // 0 where the door is open
+      float lens = (id + .5 - t*uBend)/n;                                       // a convex rib flips and compresses what is behind it
+      vec2 q = vec2(mix(uv.x, lens, shut), uv.y + .006*shut*sin(t*PI));
+      vec3 a = textureLod(uImg, q, mix(.5, 4.2, shut)).rgb, b = textureLod(uImg, q+vec2(.0,.03), mix(.5, 5.2, shut)).rgb;
+      float l = luma(lin(mix(a, b, .4)));
+      vec3 c = l < .22 ? mixLab(uDeep, uMid, l/.22) : mixLab(uMid, uWarm, (l-.22)/.5);
+      float rib = mix(.66, 1.18, smoothstep(-.5, .42, t));                      // lit from the right
+      float spec = smoothstep(.10, .0, abs(t-.33)), seam = smoothstep(.5, .44, abs(t));
+      c *= mix(1., rib*mix(.42, 1., seam), shut); c += uWarm*spec*.10*shut*(.3+l);
+      c *= mix(1., .30, smoothstep(.92, .05, length(p*vec2(.68, 1.25))));     // a calm pool of dark where the sentence sits
+      c *= mix(.12, 1., smoothstep(1., .76, uv.y));                             // and behind the nav
+      c += (.30*c + .0012)*grain(gl_FragCoord.xy); return vec4(c, 1.); }`,        // grain scales with light: in linear space a flat amount would swamp the blacks
+    { uniforms: { uImg: photo, uRibs: 44, uBend: 5.5, uDeep: '#041314', uMid: '#2c7a73', uWarm: '#ffd29b' }, pointer: true });
+</script>
+</html>

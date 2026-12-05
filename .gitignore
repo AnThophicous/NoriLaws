@@ -1,0 +1,59 @@
+# NoriLaws · files that never belong in the repository.
+
+# Operating systems
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.directory
+.Trash-*
+.fuse_hidden*
+*~
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.history/
+
+# Node (the concept engine and the checker have no dependencies, but a contributor may install tools)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+.eslintcache
+*.tgz
+
+# Logs and scratch output
+*.log
+logs/
+tmp/
+temp/
+scratch/
+.cache/
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# Concept engine: starters and renders go to .nori/, client notes next to the concept file
+.nori/
+*.notes.md
+
+# Secrets and local settings of whoever works here
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+.claude/worktrees/

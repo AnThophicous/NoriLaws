@@ -1,0 +1,49 @@
+# NoriLaws · how git and GitHub treat the files.
+
+# Line endings. Text is LF in the repository and in every working tree, so the shell scripts in
+# island/bin run on every system and a clone on Windows does not turn the prompts into CRLF.
+* text=auto eol=lf
+
+*.md    text eol=lf diff=markdown
+*.html  text eol=lf diff=html
+*.css   text eol=lf diff=css
+*.js    text eol=lf
+*.mjs   text eol=lf
+*.json  text eol=lf
+*.glsl  text eol=lf
+*.svg   text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.sh    text eol=lf
+*.txt   text eol=lf
+
+# Binary files: never normalised, never diffed as text.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.avif  binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.glb   binary
+*.mp4   binary
+*.webm  binary
+*.mp3   binary
+*.wav   binary
+*.pdf   binary
+*.zip   binary
+
+# GitHub language statistics (linguist).
+# This repository is a skill: Markdown prompts, plus example pages and a small optional engine.
+# 1. The example pages teach by being opened; they are documentation, not the product. Without this
+#    the language bar would call the project "HTML". (The top-level examples/ folder is already
+#    documentation by linguist's default; the second line adds the engine's own examples.)
+examples/**         linguist-documentation
+engine/examples/**  linguist-documentation
+# 2. Markdown is a "prose" language and is left out of the bar by default. Here it is the product, so
+#    it is counted. Remove this line if you would rather show only the engine's code.
+*.md                linguist-detectable

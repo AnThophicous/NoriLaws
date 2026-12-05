@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette: three contexts, three decisions, measured</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Atkinson+Hyperlegible+Next:wght@400..800&family=Big+Shoulders+Display:wght@700..900&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Public+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* Three palettes, each decided from a short record (stage 02c): the feeling, the main style, the colour source.
+   Roles, not colours. Light and dark are separate scales, written once with light-dark().
+   Every ratio shown is computed in the browser from the painted colours when the page loads.
+   The brands, names and covers are invented. */
+
+:root { color-scheme: light;
+  --pg-field: oklch(0.975 0.006 90);
+  --pg-ink: oklch(0.25 0.012 70);     --pg-quiet: oklch(0.45 0.014 70);
+  --pg-line: oklch(0.25 0.012 70 / .14);
+  --pg-pass: oklch(0.46 0.12 150);    --pg-fail: oklch(0.5 0.16 28);
+  --serif: "Newsreader", Georgia, serif;  --sans: "Public Sans", system-ui, sans-serif;
+  --small: .8125rem;  --text: 1.0625rem;  --lead: clamp(1.55rem, 1.2rem + 1.2vw, 2.05rem);  --display: clamp(2.4rem, 1.2rem + 4.4vw, 4.2rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--pg-field); color: var(--pg-ink); font: 400 var(--text)/1.55 var(--sans); }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.wrap { max-inline-size: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
+.top { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem); }
+h1 { font: 380 var(--display)/1 var(--serif); font-variation-settings: "opsz" 72; letter-spacing: -.022em; text-wrap: balance; max-inline-size: 18ch; }
+.lede { margin-block-start: 1.25rem; max-inline-size: 62ch; text-wrap: pretty; }
+.jump { margin-block-start: 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-weight: 600; }
+h2 { font: 400 var(--lead)/1.1 var(--serif); font-variation-settings: "opsz" 48; letter-spacing: -.015em; }
+h3 { font: 650 var(--text)/1.3 var(--sans); }
+.what { margin-block-start: .6rem; max-inline-size: 60ch; text-wrap: pretty; }
+.note { margin-block-start: .35rem; font-size: var(--small); color: var(--pg-quiet); max-inline-size: 70ch; }
+.sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* a palette: the record next to the result, then the roles, then the measured contrast */
+.case { padding-block: clamp(2.25rem, 5vw, 4rem); border-block-start: 1px solid var(--pg-line); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 3rem); }
+.case-top { display: grid; gap: 2rem 3rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.case-top > * { min-inline-size: 0; }
+@media (min-width: 1240px) { .case-top { grid-template-columns: minmax(0, 1fr) auto; } }
+.shown { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+.spec-wrap { flex: 0 1 auto; min-inline-size: 0; }
+.spec-wrap figcaption { margin-block-start: .6rem; font-size: var(--small); font-weight: 650; color: var(--pg-quiet); }
+.record { margin-block-start: 1.25rem; display: grid; gap: .5rem; }
+.record div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .75rem; }
+.record dt { font-size: var(--small); font-weight: 650; color: var(--pg-quiet); padding-block-start: .15rem; }
+.record dd { margin: 0; }
+.because { margin-block-start: 1.5rem; padding-inline-start: 1.25rem; display: grid; gap: .75rem; max-inline-size: 64ch; }
+.because li { padding-inline-start: .25rem; text-wrap: pretty; }
+.because li::marker { color: var(--pg-quiet); font-weight: 650; }
+
+/* the roles: each sheet is a palette ground, so its own text is a live test of ink and quiet */
+.roles { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.chipset { background: var(--field); color: var(--ink); border-radius: .9rem; padding: .9rem 1rem 1rem; box-shadow: 0 0 0 1px var(--line); }
+.chipset h3 { margin-block-end: .7rem; font-size: var(--small); }
+.chips { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.1rem, 1fr)); gap: .8rem .6rem; }
+.chips li { display: grid; gap: .1rem; align-content: start; line-height: 1.25; }
+.chips .sw { display: grid; place-items: center; block-size: 2.2rem; border-radius: .5rem; box-shadow: inset 0 0 0 1px oklch(0.5 0 0 / .22); font: 700 .85rem/1 var(--sans); font-style: normal; margin-block-end: .3rem; }
+.chips b { font-size: .8rem; font-weight: 600; }
+.chips small { color: var(--quiet); font-size: .72rem; font-variant-numeric: tabular-nums; }
+
+/* measured contrast */
+.pairs-block h3 { margin-block-end: .1rem; }
+.pairs-wrap { position: relative; margin-block-start: .9rem; max-inline-size: 40rem; overflow-x: auto; }   /* relative: the hidden "passes" words are absolute and must scroll with the table */
+.pairs { inline-size: 100%; border-collapse: collapse; font-size: var(--small); }
+.pairs th, .pairs td { padding: .3rem .5rem .3rem 0; text-align: start; border-block-start: 1px solid var(--pg-line); font-weight: 400; vertical-align: middle; }
+.pairs thead th { font-weight: 650; border-block-start: 0; color: var(--pg-quiet); }
+.pairs tbody th { font-weight: 500; }
+.pairs .need { color: var(--pg-quiet); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pair { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pair .sample { display: inline-grid; place-items: center; inline-size: 2.2rem; block-size: 1.5rem; border-radius: .35rem; font: 700 .8rem/1 var(--sans); margin-inline-end: .5rem; box-shadow: inset 0 0 0 1px oklch(0.5 0 0 / .2); vertical-align: middle; }
+.pair .mark { margin-inline-start: .35rem; font-weight: 700; }
+.pair[data-pass="true"] .mark { color: var(--pg-pass); }
+.pair[data-pass="false"] .mark { color: var(--pg-fail); }
+.compare { margin-block-start: 1rem; font-size: var(--small); }
+.compare .pair { margin-inline: .25rem; }
+.foot { padding-block: 2.5rem 4rem; border-block-start: 1px solid var(--pg-line); font-size: var(--small); color: var(--pg-quiet); max-inline-size: 70ch; }
+@media (max-width: 480px) {
+  .record div { grid-template-columns: 1fr; gap: 0; }
+  .pairs th, .pairs td { padding-inline-end: .3rem; }
+  .pair .sample { inline-size: 1.7rem; margin-inline-end: .3rem; }
+  .pair .mark { margin-inline-start: .2rem; }
+}
+
+/* ---------------- the application screens: only palette tokens, sizes in em ---------------- */
+.spec { inline-size: 22.4em; max-inline-size: 100%; font-size: 15px; background: var(--field); color: var(--ink); box-shadow: 0 0 0 1px var(--line); overflow: clip; }
+.spec :where(h3, h4) { font: inherit; }
+.spec button { font: inherit; cursor: default; }
+.ic { inline-size: 1.15em; block-size: 1.15em; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tag { display: inline-flex; align-items: center; gap: .35em; padding: .28em .7em .28em .5em; border-radius: 999px; font-size: .85em; font-weight: 700; white-space: nowrap; background: var(--t-bg); color: var(--t-ink); }
+.tag--success { --t-bg: var(--success-tint); --t-ink: var(--success); }
+.tag--warning { --t-bg: var(--warning-tint); --t-ink: var(--warning); }
+.tag--danger  { --t-bg: var(--danger-tint);  --t-ink: var(--danger); }
+.tag--info    { --t-bg: var(--info-tint);    --t-ink: var(--info); }
+.btn { border: 0; background: var(--accent); color: var(--on-accent); font-weight: 700; padding: .8em 1.25em; line-height: 1; }
+.btn:hover { background: light-dark(oklch(from var(--accent) calc(l - .04) c h), oklch(from var(--accent) calc(l + .04) c h)); }
+.btn:focus-visible, .is-focus { outline: .2em solid var(--focus); outline-offset: .15em; }
+.spec input { font: inherit; color: var(--ink); background: var(--surface); }
+.spec input::placeholder { color: var(--quiet); opacity: 1; }
+.spec ::selection { background: var(--selection); color: var(--ink); }
+
+/* A: soft modern, calm. Round, concentric, one gentle accent. */
+.spec-a { font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; line-height: 1.4; padding: 1.1em; display: grid; gap: .85em; align-content: start; border-radius: 1.6em; --brand: #48a496; }
+.a-bar { display: flex; align-items: center; gap: .6em; font-size: 1.05em; }
+.a-mark { inline-size: 1.5em; block-size: 1.5em; border-radius: 50%; background: var(--brand); }   /* identity: the brand colour exactly as given */
+.a-avatar { margin-inline-start: auto; inline-size: 2.1em; block-size: 2.1em; border-radius: 50%; background: var(--sunk); color: var(--quiet); display: grid; place-items: center; font-size: .8em; font-weight: 700; }
+.a-card { background: var(--surface); border-radius: 1.15em; padding: 1em; box-shadow: 0 0 0 1px var(--line); display: grid; gap: .3em; }
+.a-card h3 { font-size: 1.2em; font-weight: 700; line-height: 1.25; }
+.a-meta { color: var(--quiet); font-size: .92em; }
+.a-actions { display: flex; flex-wrap: wrap; gap: .5em; margin-block-start: .55em; }
+.spec-a .btn { border-radius: 999px; }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 .1em var(--edge); }
+.btn--ghost:hover { background: var(--sunk); }
+.a-danger { justify-self: start; border: 0; background: none; color: var(--danger); text-decoration: underline; text-underline-offset: .2em; font-weight: 600; padding: .45em 0 .1em; }
+.a-results { list-style: none; padding: 0; display: grid; margin-block-start: .2em; }
+.a-results li { display: flex; align-items: center; justify-content: space-between; gap: .7em; padding-block: .6em; border-block-start: 1px solid var(--line); }
+.a-results li:first-child { border-block-start: 0; }
+.a-results small { display: block; color: var(--quiet); font-size: .85em; }
+.a-field { display: grid; gap: .35em; font-size: .93em; color: var(--ink); font-weight: 600; }
+.a-field input { padding: .75em .9em; border-radius: .85em; border: .1em solid var(--edge); font-weight: 400; }
+.a-error { display: flex; align-items: flex-start; gap: .45em; color: var(--danger); font-size: .92em; font-weight: 600; }
+
+/* B: editorial. Paper and ink; the covers carry the colour. Small radii, hairlines. */
+.spec-b { font-family: "Public Sans", system-ui, sans-serif; line-height: 1.45; padding: 1.1em; display: grid; gap: 1em; align-content: start; border-radius: .45em; }
+.b-bar { display: flex; align-items: baseline; justify-content: space-between; gap: .8em; padding-block-end: .8em; border-block-end: 1px solid var(--line); }
+.b-mark { font: 600 1.4em/1 "Literata", Georgia, serif; letter-spacing: -.01em; }
+.b-nav { display: flex; gap: .8em; font-size: .8em; color: var(--quiet); }
+.b-product { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 1em; align-items: start; }
+.b-cover { aspect-ratio: 2 / 3; border-radius: .2em; padding: .7em .6em; display: flex; flex-direction: column; justify-content: space-between; font-family: "Literata", Georgia, serif; font-size: .78em; line-height: 1.15; box-shadow: .1em .25em .6em oklch(0 0 0 / .22); }
+.b-cover b { font-weight: 700; font-size: 1.15em; }
+.b-cover i { font-style: normal; font-size: .85em; }
+.b-product h3 { font: 600 1.3em/1.15 "Literata", Georgia, serif; }
+.b-by { margin-block-start: .3em; color: var(--quiet); font-size: .85em; }
+.b-blurb { margin-block-start: .65em; font: 400 .92em/1.5 "Literata", Georgia, serif; }
+.b-buy { margin-block-start: .8em; display: flex; flex-wrap: wrap; align-items: center; gap: .5em .7em; }
+.b-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6em 1.1em; }
+.btn-b { border-radius: .3em; font-weight: 600; font-size: .95em; padding: .85em 1.2em; }
+.b-link { color: var(--ink); font-size: .9em; text-decoration: underline; text-underline-offset: .2em; }
+.b-more h4 { font: 600 .95em/1.2 "Literata", Georgia, serif; margin-block-end: .55em; }
+.b-covers { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6em; }
+.cv { display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 2 / 3; padding: .5em .45em; border-radius: .15em; font: 500 .62em/1.15 "Literata", Georgia, serif; box-shadow: .08em .18em .45em oklch(0 0 0 / .2); }
+.cv b { font-weight: 700; } .cv i { font-style: normal; opacity: .9; }
+
+/* C: expressive. The flood is the identity; sharp corners, thick rules, type as the picture. */
+.spec-c { font-family: "Archivo", system-ui, sans-serif; font-weight: 500; line-height: 1.35; padding: 1.1em; display: grid; gap: .9em; align-content: start; border-radius: 0; }
+.c-bar { display: flex; justify-content: space-between; gap: .8em; font-weight: 700; font-size: .82em; padding-block-end: .5em; border-block-end: .16em solid var(--ink); text-transform: uppercase; letter-spacing: .02em; }
+.c-title { font: 900 5.6em/.86 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; letter-spacing: -.005em; color: light-dark(var(--ink), var(--accent)); margin-block: .08em .02em; }
+.c-where { font-size: .95em; color: var(--quiet); font-weight: 600; }
+.btn-c { border-radius: 0; font: 800 1.05em/1 "Archivo", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .02em; padding: 1em 1.1em; text-align: start; }
+.c-lineup { list-style: none; padding: 0; margin-block-start: .2em; font: 800 2em/1.05 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; }
+.c-lineup li { padding-block: .12em; border-block-start: .06em solid var(--line); }
+.c-tickets { list-style: none; padding: 0; display: grid; gap: .45em; font-weight: 700; }
+.c-tickets li { display: flex; justify-content: space-between; align-items: center; gap: .6em; padding: .5em .65em; background: var(--surface); box-shadow: inset 0 0 0 .1em var(--edge); }
+.c-field { display: grid; gap: .3em; font-weight: 700; font-size: .92em; }
+.c-field input { padding: .7em .8em; border: .12em solid var(--edge); font-weight: 500; }
+.c-error { display: flex; gap: .45em; align-items: flex-start; font-weight: 700; font-size: .92em; color: var(--danger); }
+.spec-c .tag { border-radius: 0; }
+
+/* ---------------- tokens ---------------- */
+.pal-alder {
+  --field: light-dark(oklch(0.985 0.006 182), oklch(0.200 0.006 182));
+  --surface: light-dark(oklch(0.998 0.002 182), oklch(0.235 0.003 182));
+  --sunk: light-dark(oklch(0.962 0.007 182), oklch(0.170 0.007 182));
+  --ink: light-dark(oklch(0.250 0.009 182), oklch(0.940 0.009 182));
+  --quiet: light-dark(oklch(0.430 0.013 182), oklch(0.740 0.013 182));
+  --line: light-dark(oklch(0.920 0.008 182), oklch(0.300 0.008 182));
+  --edge: light-dark(oklch(0.616 0.012 182), oklch(0.556 0.012 182));
+  --accent: light-dark(oklch(0.502 0.089 182), oklch(0.656 0.085 182));
+  --on-accent: light-dark(oklch(1.000 0.000 0), oklch(0.170 0.007 182));
+  --focus: light-dark(oklch(0.564 0.100 182), oklch(0.572 0.095 182));
+  --success: light-dark(oklch(0.490 0.130 140), oklch(0.688 0.120 140));
+  --success-tint: light-dark(oklch(0.965 0.035 140), oklch(0.280 0.035 140));
+  --warning: light-dark(oklch(0.504 0.106 75), oklch(0.700 0.120 75));
+  --warning-tint: light-dark(oklch(0.965 0.028 75), oklch(0.280 0.035 75));
+  --danger: light-dark(oklch(0.512 0.130 28), oklch(0.706 0.120 28));
+  --danger-tint: light-dark(oklch(0.965 0.017 28), oklch(0.280 0.035 28));
+  --info: light-dark(oklch(0.498 0.125 245), oklch(0.696 0.120 245));
+  --info-tint: light-dark(oklch(0.965 0.017 245), oklch(0.280 0.035 245));
+  --selection: light-dark(oklch(0.880 0.060 182), oklch(0.380 0.060 182));
+}
+
+.pal-salt {
+  --field: light-dark(oklch(0.975 0.007 85), oklch(0.205 0.007 85));
+  --surface: light-dark(oklch(0.995 0.003 85), oklch(0.240 0.003 85));
+  --sunk: light-dark(oklch(0.945 0.009 85), oklch(0.175 0.009 85));
+  --ink: light-dark(oklch(0.240 0.011 85), oklch(0.930 0.010 85));
+  --quiet: light-dark(oklch(0.484 0.015 85), oklch(0.668 0.015 85));
+  --line: light-dark(oklch(0.900 0.009 85), oklch(0.300 0.009 85));
+  --edge: light-dark(oklch(0.610 0.014 85), oklch(0.560 0.014 85));
+  --accent: light-dark(oklch(0.508 0.128 255), oklch(0.666 0.110 255));
+  --on-accent: light-dark(oklch(1.000 0.000 0), oklch(0.170 0.010 255));
+  --focus: light-dark(oklch(0.564 0.138 255), oklch(0.586 0.120 255));
+  --success: light-dark(oklch(0.484 0.130 150), oklch(0.690 0.120 150));
+  --success-tint: light-dark(oklch(0.960 0.035 150), oklch(0.280 0.035 150));
+  --warning: light-dark(oklch(0.502 0.108 70), oklch(0.702 0.120 70));
+  --warning-tint: light-dark(oklch(0.960 0.029 70), oklch(0.280 0.035 70));
+  --danger: light-dark(oklch(0.510 0.130 25), oklch(0.708 0.120 25));
+  --danger-tint: light-dark(oklch(0.960 0.019 25), oklch(0.280 0.035 25));
+  --info: light-dark(oklch(0.500 0.130 255), oklch(0.700 0.120 255));
+  --info-tint: light-dark(oklch(0.960 0.019 255), oklch(0.280 0.035 255));
+  --selection: light-dark(oklch(0.880 0.059 255), oklch(0.380 0.060 255));
+}
+
+.pal-night {
+  --field: light-dark(oklch(0.890 0.170 95), oklch(0.170 0.018 95));
+  --surface: light-dark(oklch(0.955 0.071 95), oklch(0.220 0.020 95));
+  --sunk: light-dark(oklch(0.840 0.160 95), oklch(0.140 0.016 95));
+  --ink: light-dark(oklch(0.200 0.020 95), oklch(0.950 0.030 95));
+  --quiet: light-dark(oklch(0.408 0.044 95), oklch(0.654 0.044 95));
+  --line: light-dark(oklch(0.740 0.140 95), oklch(0.300 0.020 95));
+  --edge: light-dark(oklch(0.548 0.040 95), oklch(0.546 0.040 95));
+  --accent: light-dark(oklch(0.232 0.020 95), oklch(0.890 0.169 95));
+  --on-accent: light-dark(oklch(0.890 0.170 95), oklch(0.170 0.020 95));
+  --focus: light-dark(oklch(0.486 0.030 95), oklch(0.890 0.173 95));
+  --success: light-dark(oklch(0.434 0.119 150), oklch(0.690 0.120 150));
+  --success-tint: light-dark(oklch(0.955 0.035 150), oklch(0.280 0.035 150));
+  --warning: light-dark(oklch(0.456 0.112 55), oklch(0.704 0.120 55));
+  --warning-tint: light-dark(oklch(0.955 0.026 55), oklch(0.280 0.035 55));
+  --danger: light-dark(oklch(0.460 0.120 25), oklch(0.708 0.120 25));
+  --danger-tint: light-dark(oklch(0.955 0.022 25), oklch(0.280 0.035 25));
+  --info: light-dark(oklch(0.448 0.120 255), oklch(0.700 0.120 255));
+  --info-tint: light-dark(oklch(0.955 0.021 255), oklch(0.280 0.035 255));
+  --selection: light-dark(oklch(0.780 0.060 95), oklch(0.380 0.060 95));
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.6l3.1 3.1L13 4.9"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 16 16"><path d="M8 2.4l6.1 10.8H1.9z"/><path d="M8 6.6v3.1M8 11.5v.2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.1"/><path d="M8 7.3v3.6M8 5v.2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.1"/><path d="M5.7 5.7l4.6 4.6M10.3 5.7l-4.6 4.6"/></symbol>
+  </defs>
+</svg>
+
+<!-- the three application screens, written once; the script clones them into every slot -->
+<template id="spec-alder">
+    <div class="spec spec-a">
+      <div class="a-bar"><i class="a-mark" aria-hidden="true"></i><b>Alder Row</b><span class="a-avatar" aria-hidden="true">MO</span></div>
+      <section class="a-card">
+        <p class="a-meta">Next visit</p>
+        <h3>Tuesday 14 October, 09:40</h3>
+        <p class="a-meta">Nurse Inês Calder · Room 3</p>
+        <div class="a-actions"><button class="btn" type="button">Check in</button><button class="btn btn--ghost" type="button">Reschedule</button></div>
+        <button class="a-danger" type="button">Cancel visit</button>
+      </section>
+      <section class="a-card">
+        <h3>Latest results</h3>
+        <ul class="a-results">
+          <li><span>Blood pressure<small>138/86 mmHg</small></span><span class="tag tag--warning"><svg class="ic" aria-hidden="true"><use href="#i-warning"/></svg>Above range</span></li>
+          <li><span>Cholesterol<small>4.1 mmol/L</small></span><span class="tag tag--success"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>In range</span></li>
+          <li><span>Haemoglobin<small>Waiting for the lab</small></span><span class="tag tag--info"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>Pending</span></li>
+        </ul>
+      </section>
+      <label class="a-field">Message to the clinic<input class="is-focus" type="text" placeholder="Write a message" tabindex="-1"></label>
+      <p class="a-error"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Sending failed. Check your connection.</p>
+    </div>
+</template>
+<template id="spec-salt">
+    <div class="spec spec-b">
+      <div class="b-bar"><b class="b-mark">Salt Lane</b><span class="b-nav"><span>Poetry</span><span>Translation</span><span>Events</span></span></div>
+      <article class="b-product">
+        <!-- covers are content: their colours belong to the books, not to the palette -->
+        <span class="b-cover" style="background:#d9a441;color:#2b1c06"><b>The Low Tide Almanac</b><i>Marta Aranda</i></span>
+        <div>
+          <h3>The Low Tide Almanac</h3>
+          <p class="b-by">Marta Aranda, translated by Colm Reilly</p>
+          <p class="b-blurb">Forty-one poems written between tides, one for each morning the sea left something behind.</p>
+          <p class="b-buy"><b class="b-price">€16.50</b><span class="tag tag--success"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>3 copies in the shop</span></p>
+        </div>
+      </article>
+      <div class="b-actions"><button class="btn btn-b" type="button">Reserve this copy</button><a class="b-link" href="#read">Read the first pages</a></div>
+      <div class="b-more">
+        <h4>More in translation</h4>
+        <ul class="b-covers">
+          <li><span class="cv" style="background:#1f4d3a;color:#e8f0d8"><b>Marsh Hay</b><i>J. Okafor</i></span></li>
+          <li><span class="cv" style="background:#e7a6a1;color:#3a1214"><b>Thin Ice</b><i>L. Verhaag</i></span></li>
+          <li><span class="cv" style="background:#4a5b6a;color:#eef2f5"><b>North Slate</b><i>T. Sund</i></span></li>
+          <li><span class="cv" style="background:#c23a1f;color:#fff4ec"><b>Red Winter</b><i>A. Petrescu</i></span></li>
+        </ul>
+      </div>
+    </div>
+</template>
+<template id="spec-night">
+    <div class="spec spec-c">
+      <div class="c-bar"><b>Dock 9</b><span>Fri 24 Oct · 22:00 to 06:00</span></div>
+      <h3 class="c-title">Night<br>Shift</h3>
+      <p class="c-where">Warehouse 9, Harbour Road. Last ferry 01:10.</p>
+      <button class="btn btn-c" type="button">Get tickets · €22</button>
+      <ul class="c-lineup"><li>Mara Oyelaran</li><li>Kombi Four</li><li>The Dockhands</li><li>Tarn b2b Vesk</li></ul>
+      <ul class="c-tickets">
+        <li><span>Early bird</span><span class="tag tag--danger"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Sold out</span></li>
+        <li><span>General</span><span class="tag tag--warning"><svg class="ic" aria-hidden="true"><use href="#i-warning"/></svg>Few left</span></li>
+        <li><span>On the door</span><span class="tag tag--success"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>On sale</span></li>
+      </ul>
+      <label class="c-field">Email for the waiting list<input class="is-focus" type="text" value="ana@" tabindex="-1"></label>
+      <p class="c-error"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Enter a full email address.</p>
+    </div>
+</template>
+
+<main class="wrap">
+  <header class="top">
+    <h1>Three palettes, each decided from its context</h1>
+    <p class="lede">Each palette started from a short record: the feeling, the main style and where the colour came from. The colours are written in OKLCH, light and dark as separate scales, and every ratio below is computed in this browser from the painted colours. The brands, names and covers are invented.</p>
+    <nav class="jump" aria-label="Palettes"><a href="#alder">Alder Row Clinic</a><a href="#salt">Salt Lane Books</a><a href="#night">Night Shift</a></nav>
+    <noscript><p class="note">This page needs JavaScript: it clones the screens and measures the contrast.</p></noscript>
+  </header>
+
+<section class="case pal-alder" id="alder" aria-labelledby="alder-h">
+  <div class="case-top">
+    <div class="case-intro">
+      <h2 id="alder-h">Alder Row Clinic</h2>
+      <p class="what">A patient app for a family clinic: the next visit, the latest results, a message to the nurse. The clinic already has a colour, so the roles are derived from it and the colour itself is never replaced.</p>
+      <dl class="record">
+        <div><dt>Feeling</dt><dd>calm, looked after, not alarmed</dd></div>
+        <div><dt>Main style</dt><dd>soft modern. Mode: calm</dd></div>
+        <div><dt>Audience</dt><dd>adults of 35 to 85, on phones, in daylight and at bedtime</dd></div>
+        <div><dt>Colour</dt><dd>given: a sea-glass teal, #48a496, kept for the mark</dd></div>
+      </dl>
+      <ol class="because">
+        <li>White on the brand teal measures 2.99:1, so the accent keeps the hue and only its lightness drops, to 0.50: white on it is 5.67:1.</li>
+        <li>Reading text is held to 7:1 because the audience is older: quiet text measures 7.74:1, ink 15.27:1.</li>
+        <li>A result out of range is amber with a triangle and the words "Above range", not red. Red is for cancelling a visit and for a failed send. Every state has an icon and a word, never colour alone.</li>
+        <li>The dark theme is its own scale, for the bedtime reminder: a tinted near-black, a lighter accent with less chroma, no pure white.</li>
+      </ol>
+    </div>
+    <div class="shown">
+      <figure class="spec-wrap"><div class="stage" data-spec="alder" data-scheme="light"></div><figcaption>Light</figcaption></figure>
+      <figure class="spec-wrap"><div class="stage" data-spec="alder" data-scheme="dark"></div><figcaption>Dark</figcaption></figure>
+    </div>
+  </div>
+  <div class="roles">
+      <div class="chipset" style="color-scheme:light">
+        <h3>Light</h3>
+        <ul class="chips">
+          <li><i class="sw" style="background:var(--field)"></i><b>field</b><small>#f6fbfa</small></li>
+          <li><i class="sw" style="background:var(--surface)"></i><b>surface</b><small>#fdfffe</small></li>
+          <li><i class="sw" style="background:var(--sunk)"></i><b>sunk</b><small>#eef4f3</small></li>
+          <li><i class="sw" style="background:var(--ink)"></i><b>ink</b><small>#1d2322</small></li>
+          <li><i class="sw" style="background:var(--quiet)"></i><b>quiet</b><small>#485250</small></li>
+          <li><i class="sw" style="background:var(--line)"></i><b>line</b><small>#dfe6e5</small></li>
+          <li><i class="sw" style="background:var(--edge)"></i><b>edge</b><small>#7e8785</small></li>
+          <li><i class="sw" style="background:var(--accent)"></i><b>accent</b><small>#047468</small></li>
+          <li><i class="sw" style="background:var(--on-accent)"></i><b>on-accent</b><small>#ffffff</small></li>
+          <li><i class="sw" style="background:var(--focus)"></i><b>focus</b><small>#06887a</small></li>
+          <li><i class="sw" style="background:var(--success-tint);color:var(--success)">Aa</i><b>success</b><small>#327122</small></li>
+          <li><i class="sw" style="background:var(--warning-tint);color:var(--warning)">Aa</i><b>warning</b><small>#875a01</small></li>
+          <li><i class="sw" style="background:var(--danger-tint);color:var(--danger)">Aa</i><b>danger</b><small>#a4433a</small></li>
+          <li><i class="sw" style="background:var(--info-tint);color:var(--info)">Aa</i><b>info</b><small>#0167a4</small></li>
+        </ul>
+      </div>
+      <div class="chipset" style="color-scheme:dark">
+        <h3>Dark</h3>
+        <ul class="chips">
+          <li><i class="sw" style="background:var(--field)"></i><b>field</b><small>#131716</small></li>
+          <li><i class="sw" style="background:var(--surface)"></i><b>surface</b><small>#1d1f1e</small></li>
+          <li><i class="sw" style="background:var(--sunk)"></i><b>sunk</b><small>#0c1010</small></li>
+          <li><i class="sw" style="background:var(--ink)"></i><b>ink</b><small>#e5edeb</small></li>
+          <li><i class="sw" style="background:var(--quiet)"></i><b>quiet</b><small>#a2aeab</small></li>
+          <li><i class="sw" style="background:var(--line)"></i><b>line</b><small>#2a2f2e</small></li>
+          <li><i class="sw" style="background:var(--edge)"></i><b>edge</b><small>#6c7674</small></li>
+          <li><i class="sw" style="background:var(--accent)"></i><b>accent</b><small>#4da295</small></li>
+          <li><i class="sw" style="background:var(--on-accent)"></i><b>on-accent</b><small>#0c1010</small></li>
+          <li><i class="sw" style="background:var(--focus)"></i><b>focus</b><small>#1e8a7c</small></li>
+          <li><i class="sw" style="background:var(--success-tint);color:var(--success)">Aa</i><b>success</b><small>#71ad64</small></li>
+          <li><i class="sw" style="background:var(--warning-tint);color:var(--warning)">Aa</i><b>warning</b><small>#ca933e</small></li>
+          <li><i class="sw" style="background:var(--danger-tint);color:var(--danger)">Aa</i><b>danger</b><small>#e18276</small></li>
+          <li><i class="sw" style="background:var(--info-tint);color:var(--info)">Aa</i><b>info</b><small>#57a4e3</small></li>
+        </ul>
+      </div>
+  </div>
+  <div class="pairs-block">
+    <h3>Measured contrast</h3>
+    <p class="note">Computed in this browser from the painted colours. The shades are solved above the line, at 5.4:1 for text and 3.5:1 for controls, so rounding to 8 bits cannot take them under what WCAG 2.2 requires.</p>
+    <div class="pairs-wrap" data-pairs="alder"></div>
+    <p class="compare">For comparison, two colours picked by eye, each against the 4.5:1 it needs: white on the brand teal as given (#48a496) <span class="pair" data-compare="brand-btn"><span class="sample" style="background:#48a496;color:#fff">Aa</span><span class="num"></span><span class="mark"></span></span> and a light grey, #9aa5a2, for quiet text on the field <span class="pair" data-compare="raw-quiet"><span class="sample" style="background:#f6fbfa;color:#9aa5a2">Aa</span><span class="num"></span><span class="mark"></span></span></p>
+  </div>
+</section>
+
+<section class="case pal-salt" id="salt" aria-labelledby="salt-h">
+  <div class="case-top">
+    <div class="case-intro">
+      <h2 id="salt-h">Salt Lane Books</h2>
+      <p class="what">The online shop of an independent bookshop that sells poetry and translations. No brand colour exists and the person said to go ahead, so the colour comes from the subject: paper and ink.</p>
+      <dl class="record">
+        <div><dt>Feeling</dt><dd>quiet, bookish, attentive</dd></div>
+        <div><dt>Main style</dt><dd>editorial. Mode: calm</dd></div>
+        <div><dt>Content</dt><dd>cover photographs dominate; essays are long text</dd></div>
+        <div><dt>Colour</dt><dd>none given: taken from the paper and the ink</dd></div>
+      </dl>
+      <ol class="because">
+        <li>The covers carry the colour, so the interface is paper and ink: neutrals tinted toward the paper's hue (85) at chroma 0.007, ink at 15.25:1.</li>
+        <li>One accent, for one action. Its hue (255) is opposite the paper's (85), so the button reads as the figure: white on it is 5.82:1. Links are ink and underlined.</li>
+        <li>Light is the default for reading. The dark theme follows the system and is tuned as a second palette.</li>
+      </ol>
+    </div>
+    <div class="shown">
+      <figure class="spec-wrap"><div class="stage" data-spec="salt" data-scheme="light"></div><figcaption>Light</figcaption></figure>
+      <figure class="spec-wrap"><div class="stage" data-spec="salt" data-scheme="dark"></div><figcaption>Dark</figcaption></figure>
+    </div>
+  </div>
+  <div class="roles">
+      <div class="chipset" style="color-scheme:light">
+        <h3>Light</h3>
+        <ul class="chips">
+          <li><i class="sw" style="background:var(--field)"></i><b>field</b><small>#f9f6f2</small></li>
+          <li><i class="sw" style="background:var(--surface)"></i><b>surface</b><small>#fefdfb</small></li>
+          <li><i class="sw" style="background:var(--sunk)"></i><b>sunk</b><small>#efece6</small></li>
+          <li><i class="sw" style="background:var(--ink)"></i><b>ink</b><small>#221f19</small></li>
+          <li><i class="sw" style="background:var(--quiet)"></i><b>quiet</b><small>#635e55</small></li>
+          <li><i class="sw" style="background:var(--line)"></i><b>line</b><small>#e1ded7</small></li>
+          <li><i class="sw" style="background:var(--edge)"></i><b>edge</b><small>#87837a</small></li>
+          <li><i class="sw" style="background:var(--accent)"></i><b>accent</b><small>#2a66ad</small></li>
+          <li><i class="sw" style="background:var(--on-accent)"></i><b>on-accent</b><small>#ffffff</small></li>
+          <li><i class="sw" style="background:var(--focus)"></i><b>focus</b><small>#3576c4</small></li>
+          <li><i class="sw" style="background:var(--success-tint);color:var(--success)">Aa</i><b>success</b><small>#097234</small></li>
+          <li><i class="sw" style="background:var(--warning-tint);color:var(--warning)">Aa</i><b>warning</b><small>#8a5702</small></li>
+          <li><i class="sw" style="background:var(--danger-tint);color:var(--danger)">Aa</i><b>danger</b><small>#a3423e</small></li>
+          <li><i class="sw" style="background:var(--info-tint);color:var(--info)">Aa</i><b>info</b><small>#2863ab</small></li>
+        </ul>
+      </div>
+      <div class="chipset" style="color-scheme:dark">
+        <h3>Dark</h3>
+        <ul class="chips">
+          <li><i class="sw" style="background:var(--field)"></i><b>field</b><small>#191714</small></li>
+          <li><i class="sw" style="background:var(--surface)"></i><b>surface</b><small>#201f1e</small></li>
+          <li><i class="sw" style="background:var(--sunk)"></i><b>sunk</b><small>#12100c</small></li>
+          <li><i class="sw" style="background:var(--ink)"></i><b>ink</b><small>#ebe7e0</small></li>
+          <li><i class="sw" style="background:var(--quiet)"></i><b>quiet</b><small>#99948a</small></li>
+          <li><i class="sw" style="background:var(--line)"></i><b>line</b><small>#302e29</small></li>
+          <li><i class="sw" style="background:var(--edge)"></i><b>edge</b><small>#78746b</small></li>
+          <li><i class="sw" style="background:var(--accent)"></i><b>accent</b><small>#6497d6</small></li>
+          <li><i class="sw" style="background:var(--on-accent)"></i><b>on-accent</b><small>#0c1014</small></li>
+          <li><i class="sw" style="background:var(--focus)"></i><b>focus</b><small>#477ec2</small></li>
+          <li><i class="sw" style="background:var(--success-tint);color:var(--success)">Aa</i><b>success</b><small>#60b073</small></li>
+          <li><i class="sw" style="background:var(--warning-tint);color:var(--warning)">Aa</i><b>warning</b><small>#ce9142</small></li>
+          <li><i class="sw" style="background:var(--danger-tint);color:var(--danger)">Aa</i><b>danger</b><small>#e2827b</small></li>
+          <li><i class="sw" style="background:var(--info-tint);color:var(--info)">Aa</i><b>info</b><small>#69a1e8</small></li>
+        </ul>
+      </div>
+  </div>
+  <div class="pairs-block">
+    <h3>Measured contrast</h3>
+    <p class="note">Computed in this browser from the painted colours. The shades are solved above the line, at 5.4:1 for text and 3.5:1 for controls, so rounding to 8 bits cannot take them under what WCAG 2.2 requires.</p>
+    <div class="pairs-wrap" data-pairs="salt"></div>
+    
+  </div>
+</section>
+
+<section class="case pal-night" id="night" aria-labelledby="night-h">
+  <div class="case-top">
+    <div class="case-intro">
+      <h2 id="night-h">Night Shift</h2>
+      <p class="what">A one-night sound-system party in a harbour warehouse. People open it on a phone, at night, in a queue, to buy a ticket and read the line-up. It must be loud.</p>
+      <dl class="record">
+        <div><dt>Feeling</dt><dd>loud, hot, crowded</dd></div>
+        <div><dt>Main style</dt><dd>expressive. Mode: expressive</dd></div>
+        <div><dt>Neighbours</dt><dd>assumed for this example: other nights in town use pink and cyan on black</dd></div>
+        <div><dt>Colour</dt><dd>none given: the venue's own safety paint, #fed835</dd></div>
+      </dl>
+      <ol class="because">
+        <li>The colour comes from the building, not from the genre: the yellow floor lines and forklifts. Black on it measures 13.00:1.</li>
+        <li>In the day flyer the flood is the field and the ink is the action. At night the yellow stays at full chroma and is used large: the title and the button. No gradient and no glow.</li>
+        <li>Yellow cannot be told from a warning colour by hue, so ticket states are words and icons.</li>
+      </ol>
+    </div>
+    <div class="shown">
+      <figure class="spec-wrap"><div class="stage" data-spec="night" data-scheme="light"></div><figcaption>Light</figcaption></figure>
+      <figure class="spec-wrap"><div class="stage" data-spec="night" data-scheme="dark"></div><figcaption>Dark</figcaption></figure>
+    </div>
+  </div>
+  <div class="roles">
+      <div class="chipset" style="color-scheme:light">
+        <h3>Light</h3>
+        <ul class="chips">
+          <li><i class="sw" style="background:var(--field)"></i><b>field</b><small>#fed835</small></li>
+          <li><i class="sw" style="background:var(--surface)"></i><b>surface</b><small>#fff0ba</small></li>
+          <li><i class="sw" style="background:var(--sunk)"></i><b>sunk</b><small>#ebc831</small></li>
+          <li><i class="sw" style="background:var(--ink)"></i><b>ink</b><small>#19160b</small></li>
+          <li><i class="sw" style="background:var(--quiet)"></i><b>quiet</b><small>#514a2e</small></li>
+          <li><i class="sw" style="background:var(--line)"></i><b>line</b><small>#c7a92a</small></li>
+          <li><i class="sw" style="background:var(--edge)"></i><b>edge</b><small>#787157</small></li>
+          <li><i class="sw" style="background:var(--accent)"></i><b>accent</b><small>#201d13</small></li>
+          <li><i class="sw" style="background:var(--on-accent)"></i><b>on-accent</b><small>#fed835</small></li>
+          <li><i class="sw" style="background:var(--focus)"></i><b>focus</b><small>#645f4c</small></li>
+          <li><i class="sw" style="background:var(--success-tint);color:var(--success)">Aa</i><b>success</b><small>#01622a</small></li>
+          <li><i class="sw" style="background:var(--warning-tint);color:var(--warning)">Aa</i><b>warning</b><small>#854202</small></li>
+          <li><i class="sw" style="background:var(--danger-tint);color:var(--danger)">Aa</i><b>danger</b><small>#8f3734</small></li>
+          <li><i class="sw" style="background:var(--info-tint);color:var(--info)">Aa</i><b>info</b><small>#1e5595</small></li>
+        </ul>
+      </div>
+      <div class="chipset" style="color-scheme:dark">
+        <h3>Dark</h3>
+        <ul class="chips">
+          <li><i class="sw" style="background:var(--field)"></i><b>field</b><small>#120f07</small></li>
+          <li><i class="sw" style="background:var(--surface)"></i><b>surface</b><small>#1d1b10</small></li>
+          <li><i class="sw" style="background:var(--sunk)"></i><b>sunk</b><small>#0b0903</small></li>
+          <li><i class="sw" style="background:var(--ink)"></i><b>ink</b><small>#f5efd8</small></li>
+          <li><i class="sw" style="background:var(--quiet)"></i><b>quiet</b><small>#999172</small></li>
+          <li><i class="sw" style="background:var(--line)"></i><b>line</b><small>#312e22</small></li>
+          <li><i class="sw" style="background:var(--edge)"></i><b>edge</b><small>#787156</small></li>
+          <li><i class="sw" style="background:var(--accent)"></i><b>accent</b><small>#fed837</small></li>
+          <li><i class="sw" style="background:var(--on-accent)"></i><b>on-accent</b><small>#120f06</small></li>
+          <li><i class="sw" style="background:var(--focus)"></i><b>focus</b><small>#ffd82e</small></li>
+          <li><i class="sw" style="background:var(--success-tint);color:var(--success)">Aa</i><b>success</b><small>#60b073</small></li>
+          <li><i class="sw" style="background:var(--warning-tint);color:var(--warning)">Aa</i><b>warning</b><small>#d98a52</small></li>
+          <li><i class="sw" style="background:var(--danger-tint);color:var(--danger)">Aa</i><b>danger</b><small>#e2827b</small></li>
+          <li><i class="sw" style="background:var(--info-tint);color:var(--info)">Aa</i><b>info</b><small>#69a1e8</small></li>
+        </ul>
+      </div>
+  </div>
+  <div class="pairs-block">
+    <h3>Measured contrast</h3>
+    <p class="note">Computed in this browser from the painted colours. The shades are solved above the line, at 5.4:1 for text and 3.5:1 for controls, so rounding to 8 bits cannot take them under what WCAG 2.2 requires.</p>
+    <div class="pairs-wrap" data-pairs="night"></div>
+    
+  </div>
+</section>
+  <footer class="foot">
+    <p>Contrast is the WCAG 2.2 relative-luminance ratio (success criteria 1.4.3 and 1.4.11), read from the painted pixels. Colour space: Oklab, by Björn Ottosson.</p>
+  </footer>
+</main>
+<script>
+(() => {
+  const SPECS = { alder: 'spec-alder', salt: 'spec-salt', night: 'spec-night' };
+  // [foreground role, background role, required ratio, label]
+  const PAIRS = [
+    ['ink', 'field', 4.5, 'ink on field'], ['quiet', 'field', 4.5, 'quiet text on field'], ['on-accent', 'accent', 4.5, 'text on the accent'],
+    ['edge', 'field', 3, 'control border on field'], ['focus', 'field', 3, 'focus ring on field'],
+    ['success', 'success-tint', 4.5, 'success on its tint'], ['warning', 'warning-tint', 4.5, 'warning on its tint'],
+    ['danger', 'danger-tint', 4.5, 'danger on its tint'], ['info', 'info-tint', 4.5, 'info on its tint'],
+  ];
+
+  // 1. clone each application screen into its slots (light and dark)
+  document.querySelectorAll('[data-spec]').forEach((slot) => {
+    const node = document.getElementById(SPECS[slot.dataset.spec]).content.firstElementChild.cloneNode(true);
+    node.style.colorScheme = slot.dataset.scheme;
+    slot.replaceChildren(node);
+  });
+
+  // 2. the contrast tables: one row per pair, light and dark side by side
+  const cell = (palette, theme, fg, bg, need) => '<td class="pair" data-palette="' + palette + '" data-theme="' + theme + '" data-pair="' + fg + '/' + bg + '" data-need="' + need + '" style="color-scheme:' + theme + '">'
+    + '<span class="sample" style="color:var(--' + fg + ');background:var(--' + bg + ')">Aa</span><span class="num"></span><span class="mark"></span></td>';
+  document.querySelectorAll('[data-pairs]').forEach((host) => {
+    const palette = host.dataset.pairs;
+    host.innerHTML = '<table class="pairs"><caption class="sr">Contrast measured in the browser</caption><thead><tr><th scope="col">Pair</th><th scope="col">Needs</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody>'
+      + PAIRS.map(([fg, bg, need, label]) => '<tr><th scope="row">' + label + '</th><td class="need">' + need + ':1</td>' + cell(palette, 'light', fg, bg, need) + cell(palette, 'dark', fg, bg, need) + '</tr>').join('')
+      + '</tbody></table>';
+  });
+
+  // 3. measure: read the colours the browser painted, through a 1x1 canvas, then apply the WCAG relative-luminance formula
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+  const cx = cv.getContext('2d', { willReadFrequently: true });
+  const rgb = (css) => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = css; cx.fillRect(0, 0, 1, 1); return [...cx.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+  const verdict = (r, need) => r >= need ? '&#10003;<span class="sr"> passes</span>' : '&#10005;<span class="sr"> fails</span>';
+  window.__measured = [];
+  document.querySelectorAll('td.pair').forEach((c) => {
+    const s = getComputedStyle(c.querySelector('.sample')), need = parseFloat(c.dataset.need);
+    const r = ratio(rgb(s.color), rgb(s.backgroundColor));
+    c.querySelector('.num').textContent = r.toFixed(2) + ':1';
+    c.querySelector('.mark').innerHTML = verdict(r, need);
+    c.dataset.pass = String(r >= need);
+    window.__measured.push({ palette: c.dataset.palette, theme: c.dataset.theme, pair: c.dataset.pair, need, ratio: r });
+  });
+  document.querySelectorAll('[data-compare]').forEach((c) => {
+    const s = getComputedStyle(c.querySelector('.sample')), r = ratio(rgb(s.color), rgb(s.backgroundColor));
+    c.querySelector('.num').textContent = r.toFixed(2) + ':1';
+    c.querySelector('.mark').innerHTML = verdict(r, 4.5);
+    c.dataset.pass = String(r >= 4.5);
+    window.__measured.push({ palette: 'alder', pair: c.dataset.compare, need: 4.5, ratio: r });
+  });
+  document.documentElement.dataset.measured = 'done';
+})();
+</script>
+</body>
+</html>

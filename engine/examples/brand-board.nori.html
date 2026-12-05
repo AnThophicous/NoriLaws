@@ -1,0 +1,24 @@
+<nori name="Low Water" ink="#0d1b1e" paper="#e6ebe7" accent="#ff6b3d" display="Instrument Sans" text="Instrument Sans" canvas="1600x1100" radius="30" seed="7">
+  <mark module="8"><svg viewBox="0 0 64 64"><path fill-rule="evenodd" d="M32 6a26 26 0 1 1 0 52a26 26 0 1 1 0-52ZM6 29h52v7H6Z"/></svg></mark>
+  <board areas="hero hero mark / sea app tide / sea app card" cols="1fr .8fr .9fr" rows="1.25fr 1fr .8fr" gap="14" pad="16">
+    <panel area="hero" art="sea" tone="#071214 #133238 #3f7a7d #cfe3dd" light="200" pan=".25 0" pad="5u" align="between" fg="paper">
+      <div at="0 0" w="100%" h="100%" bg="linear-gradient(100deg,rgb(7 18 20/.86) 30%,rgb(7 18 20/.2) 75%)"/>
+      <logo size="26"/>
+      <h1 size="8xl" w="70%">Swim when the sea says yes.</h1>
+      <row gap="3u" align="center"><button kind="accent">Find my beach</button><p w="40%">Tide, water temperature and swell for 312 beaches, as one sentence each morning.</p></row>
+    </panel>
+    <panel area="mark" bg="accent" pad="5u" align="center"><frame kind="icon" pad="3u" bg="ink" align="center"><logo show="mark" size="150" fg="paper"/></frame></panel>
+    <panel area="tide" bg="ink" fg="paper" pad="3u" align="between"><small>Adraga, Tuesday</small><chart data="2 4 7 9 7 4 2 3 6 8" kind="area"/><metric value="Low water 06:42" label="Swim from 07:10, sea at 15°" size="15"/></panel>
+    <panel area="sea" art="sea" tone="#04090a #0f2a2e #5f9993 #f4efe2" dither="bayer4" inks="3" pad="4u" align="bottom left" fg="paper"><h2 size="4xl" w="80%">Cold. Clear. Yours at seven.</h2></panel>
+    <panel area="app" bg="#d8dfda" pad="3u"><frame kind="phone" bg="paper">
+      <statusbar/>
+      <col pad="3u 3u 0" gap="2u">
+        <small>This morning</small><metric value="3 beaches say yes"/>
+        <item icon="ph:waves" title="Adraga" sub="Low water 06:42" meta="15°" active/>
+        <item icon="ph:waves" title="Ursa" sub="Swell 1.4 m, wait" meta="14°"/>
+        <item icon="ph:waves" title="Magoito" sub="Wind from the north" meta="15°"/>
+      </col>
+    </frame></panel>
+    <panel area="card" bg="#d8dfda" pad="3u" align="center"><frame kind="card" rot="3" bg="accent" pad="5u" align="between"><logo size="30"/><col gap="1u"><h3 size="2xl">Inês Duarte</h3><small>Lifeguard, Adraga</small></col></frame></panel>
+  </board>
+</nori>

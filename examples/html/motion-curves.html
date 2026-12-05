@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion curves: value, speed, and text in time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+<style>
+/* Every easing is drawn twice: the value graph (where the thing is) and the speed graph (how fast it moves).
+   The graphs are computed by the same solver the test compares against the browser's own animations. */
+:root {
+  --field: oklch(0.975 0.006 95);
+  --ink: oklch(0.24 0.015 260);
+  --quiet: oklch(0.47 0.015 260);
+  --line: oklch(0.24 0.015 260 / .14);
+  --accent: oklch(0.56 0.16 30);
+  --sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--field); color: var(--ink); font: 400 1.0625rem/1.5 var(--sans); }
+main { max-inline-size: 76rem; margin-inline: auto; padding: clamp(1.25rem, 4vw, 4rem); }
+h1 { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.5rem); font-weight: 300; line-height: .95; letter-spacing: -.03em; font-variation-settings: "opsz" 96; text-wrap: balance; }
+.intro { max-inline-size: 46ch; margin-block-start: 1rem; color: var(--quiet); }
+h2 { font-size: 1.0625rem; font-weight: 650; margin-block: clamp(3rem, 6vw, 5rem) .35rem; }
+.h2-note { color: var(--quiet); max-inline-size: 60ch; }
+button { font: 600 .9375rem/1 var(--sans); color: var(--field); background: var(--ink); border: 0; border-radius: 999px; padding: .8em 1.2em; cursor: pointer; min-block-size: 44px; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.row-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1.25rem; }
+code { font: .8125rem/1.4 var(--mono); }
+
+.curves { display: grid; gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
+.curve { display: grid; gap: .75rem 1.5rem; grid-template-columns: minmax(12rem, 1.1fr) repeat(2, minmax(9rem, 1fr)); align-items: center; background: var(--field); padding-block: 1.25rem; }
+.curve .name { font-weight: 650; }
+.curve .use { color: var(--quiet); font-size: .9375rem; }
+.curve code { display: block; margin-block-start: .4rem; color: var(--quiet); word-break: break-word; }
+.graph { display: grid; gap: .25rem; }
+.graph small { font: 600 .6875rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); }
+.graph svg { inline-size: 100%; block-size: auto; overflow: visible; }
+.track { grid-column: 1 / -1; position: relative; block-size: 14px; border-radius: 99px; background: var(--line); }
+.dot { position: absolute; inset-block: 0; inline-size: 14px; border-radius: 50%; background: var(--accent); }
+@media (max-width: 40rem) { .curve { grid-template-columns: 1fr 1fr; } .curve .label { grid-column: 1 / -1; } }
+
+.stage { border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.5rem, 5vw, 3.5rem); min-block-size: 14rem; display: grid; align-content: center; }
+.stage .display { font-size: clamp(2.25rem, 1rem + 5vw, 5rem); font-weight: 300; line-height: .98; letter-spacing: -.03em; font-variation-settings: "opsz" 96; }
+.line { display: block; }
+.mask { display: block; overflow: clip; padding-block-end: .08em; }   /* the descenders stay inside the mask */
+.stage .line > span { display: inline-block; }
+
+.timeline svg { inline-size: 100%; block-size: auto; }
+.seq { border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.5rem, 5vw, 3rem); margin-block-start: 1rem; }
+.seq .eyebrow { font: 600 .75rem/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); }
+.seq .display { font-size: clamp(2rem, 1rem + 4vw, 4rem); font-weight: 300; line-height: 1; letter-spacing: -.03em; margin-block-start: .6rem; font-variation-settings: "opsz" 96; }
+.seq .deck { color: var(--quiet); max-inline-size: 40ch; margin-block-start: .9rem; }
+.seq .action { margin-block-start: 1.25rem; background: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Every motion has a shape</h1>
+  <p class="intro">The value graph shows where a thing is at each moment. The speed graph shows how fast it is moving. Steep means fast, flat means slow, below zero means it is coming back.</p>
+
+  <h2 id="curves-title">Six curves, drawn as value and speed</h2>
+  <p class="h2-note">Press play to send six dots across at once, for 1.2 seconds each. Same distance, same duration; only the shape of time changes.</p>
+  <div class="row-actions"><button type="button" id="play-curves">Play the six curves</button></div>
+  <div class="curves" id="curves" aria-labelledby="curves-title"></div>
+
+  <h2 id="styles-title">Text in time: four entrance styles</h2>
+  <p class="h2-note">Each style replays the same two lines. The words are readable at every frame or hidden until they are: that is the rule for text in motion.</p>
+  <div class="row-actions" role="group" aria-labelledby="styles-title">
+    <button type="button" data-style="mask">Line mask</button>
+    <button type="button" data-style="rise">Rise</button>
+    <button type="button" data-style="focus">Focus pull</button>
+    <button type="button" data-style="weight">Weight</button>
+  </div>
+  <div class="stage"><p class="display" id="stage-text"><span class="mask"><span class="line"><span>Every motion</span></span></span><span class="mask"><span class="line"><span>has a shape.</span></span></span></p></div>
+
+  <h2 id="seq-title">A hierarchy in time</h2>
+  <p class="h2-note">The roles of a hero enter in their order of importance, overlapping, in about one second. The bars are the keyframe timeline; the same numbers drive the sequence.</p>
+  <div class="row-actions"><button type="button" id="play-seq">Play the sequence</button></div>
+  <div class="timeline" id="timeline"></div>
+  <div class="seq" id="seq">
+    <p class="eyebrow" data-role="eyebrow">Ceramics · Lisbon</p>
+    <p class="display"><span class="mask"><span class="line" data-role="line1"><span>Fire your</span></span></span><span class="mask"><span class="line" data-role="line2"><span>own cup.</span></span></span></p>
+    <p class="deck" data-role="deck">Evening classes in a wood-fired studio. Your first cup in one night.</p>
+    <button type="button" class="action" data-role="action">Book a trial evening</button>
+  </div>
+</main>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- the curves ---------- */
+const SPRING = 'linear(0, 0.068 4%, 0.227 8%, 0.422 12%, 0.615 16%, 0.783 20%, 0.914 24%, 1.006 28%, 1.062 32%, 1.089 36%, 1.095 40%, 1.086 44%, 1.070 48%, 1.051 52%, 1.033 56%, 1.018 60%, 1.006 64%, 0.998 68%, 0.993 72%, 0.991 76%, 0.991 80%, 0.992 84%, 0.994 88%, 0.995 92%, 0.997 96%, 1)';
+const CURVES = [
+  { name: 'Arrive', use: 'Things entering, answering, settling. Fast start, long soft landing.', css: 'cubic-bezier(.22, 1, .36, 1)' },
+  { name: 'Travel', use: 'Moving from one place on screen to another. Slow, fast, slow.', css: 'cubic-bezier(.77, 0, .175, 1)' },
+  { name: 'Leave', use: 'Only for what leaves for good. It starts late, so never use it to answer.', css: 'cubic-bezier(.55, 0, 1, .45)' },
+  { name: 'Overshoot', use: 'Light things that land past the mark and settle back. Once, at a peak.', css: 'cubic-bezier(.34, 1.56, .64, 1)' },
+  { name: 'Spring', use: 'A damped spring sampled into linear(): it overshoots about 9% and settles. linear() joins its points with straight lines, so its speed is a staircase.', css: SPRING },
+  { name: 'Linear', use: 'Scrubbing, loops, progress. Mechanical anywhere else.', css: 'linear' },
+];
+
+/* solve a CSS easing at time x in [0, 1]: the same maths the browser uses */
+function bezier(x1, y1, x2, y2) {
+  const B = (a, b, s) => 3 * (1 - s) ** 2 * s * a + 3 * (1 - s) * s ** 2 * b + s ** 3;
+  const dB = (a, b, s) => 3 * (1 - s) ** 2 * a + 6 * (1 - s) * s * (b - a) + 3 * s ** 2 * (1 - b);
+  const sAt = (x) => { let lo = 0, hi = 1, s = x; for (let i = 0; i < 40; i++) { s = (lo + hi) / 2; if (B(x1, x2, s) < x) lo = s; else hi = s; } return s; };
+  return {
+    value: (x) => B(y1, y2, sAt(x)),
+    speed: (x) => { const s = sAt(x), dx = dB(x1, x2, s); return dx < 1e-6 ? null : dB(y1, y2, s) / dx; },
+  };
+}
+function linearPoints(css) {
+  const pts = css.slice(7, -1).split(',').map((p) => p.trim().split(/\s+/));
+  return pts.map(([v, at], i) => [at ? parseFloat(at) / 100 : i / (pts.length - 1), parseFloat(v)]);
+}
+function solver(css) {
+  if (css === 'linear') return { value: (x) => x, speed: () => 1 };
+  if (css.startsWith('cubic-bezier')) return bezier(...css.slice(13, -1).split(',').map(Number));   /* the numbers inside the brackets */
+  const P = linearPoints(css);
+  const seg = (x) => { let k = 0; while (k < P.length - 2 && x > P[k + 1][0]) k++; return k; };
+  return {
+    value: (x) => { const k = seg(x), [x0, y0] = P[k], [x1, y1] = P[k + 1]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); },
+    speed: (x) => { const k = seg(x), [x0, y0] = P[k], [x1, y1] = P[k + 1]; return (y1 - y0) / (x1 - x0); },
+  };
+}
+window.__solver = solver; window.__curves = CURVES;
+
+function graph(fn, lo, hi, label) {
+  const W = 240, H = 120, pad = 6, N = 240, pts = [];
+  for (let i = 0; i <= N; i++) { const x = i / N, y = fn(x); if (y == null || !isFinite(y) || y > hi) continue;   /* off the chart: not drawn */
+    pts.push([pad + x * (W - 2 * pad), H - pad - (y - lo) / (hi - lo) * (H - 2 * pad)]); }
+  const zero = H - pad - (0 - lo) / (hi - lo) * (H - 2 * pad), one = H - pad - (1 - lo) / (hi - lo) * (H - 2 * pad);
+  const d = pts.map(([x, y], i) => (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1)).join('');
+  return `<div class="graph"><small>${label}</small><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <line x1="${pad}" x2="${W - pad}" y1="${zero}" y2="${zero}" stroke="var(--line)" stroke-width="1.5"/>
+    ${label === 'value' ? `<line x1="${pad}" x2="${W - pad}" y1="${one}" y2="${one}" stroke="var(--line)" stroke-dasharray="3 4"/>` : ''}
+    <path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.25" stroke-linejoin="round"/></svg></div>`;
+}
+const list = document.getElementById('curves');
+for (const c of CURVES) {
+  const f = solver(c.css);   /* one scale for every speed graph, so they can be compared: linear is the flat line at 1 */
+  const el = document.createElement('div'); el.className = 'curve';
+  el.innerHTML = `<div class="label"><p class="name">${c.name}</p><p class="use">${c.use}</p><code>${c.css}</code></div>
+    ${graph(f.value, -0.15, 1.2, 'value')}${graph(f.speed, -1, 6, 'speed')}
+    <div class="track" aria-hidden="true"><span class="dot"></span></div>`;
+  list.append(el);
+}
+document.getElementById('play-curves').addEventListener('click', () => {
+  document.querySelectorAll('.curve').forEach((row, i) => {
+    const dot = row.querySelector('.dot'), dist = row.querySelector('.track').clientWidth - dot.offsetWidth;
+    dot.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${dist}px)` }],
+      { duration: reduce.matches ? 1 : 1200, easing: CURVES[i].css, fill: 'forwards' });
+  });
+});
+
+/* ---------- text styles ---------- */
+const STYLES = {
+  mask:   { from: { transform: 'translateY(105%)' }, to: { transform: 'translateY(0)' }, duration: 800, stagger: 90, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+  rise:   { from: { opacity: 0, transform: 'translateY(.35em)' }, to: { opacity: 1, transform: 'translateY(0)' }, duration: 600, stagger: 70, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+  focus:  { from: { opacity: 0, filter: 'blur(12px)' }, to: { opacity: 1, filter: 'blur(0px)' }, duration: 700, stagger: 110, easing: 'cubic-bezier(.33, 0, .2, 1)' },
+  weight: { from: { fontVariationSettings: '"opsz" 96, "wght" 300' }, to: { fontVariationSettings: '"opsz" 96, "wght" 640' }, duration: 900, stagger: 0, easing: 'cubic-bezier(.77, 0, .175, 1)', direction: 'alternate', iterations: 2 },
+};
+function playStyle(name) {
+  const s = STYLES[name];
+  document.querySelectorAll('#stage-text .line > span').forEach((el, i) => {
+    el.getAnimations().forEach((a) => a.cancel());
+    if (reduce.matches) return;                                  /* reduced motion: the words are simply there */
+    el.animate([s.from, s.to], { duration: s.duration, delay: i * s.stagger, easing: s.easing, fill: 'backwards', direction: s.direction || 'normal', iterations: s.iterations || 1 });
+  });
+}
+document.querySelectorAll('[data-style]').forEach((b) => b.addEventListener('click', () => playStyle(b.dataset.style)));
+
+/* ---------- a hierarchy in time: one table drives the bars and the sequence ---------- */
+const SEQ = [
+  { role: 'eyebrow', label: 'Eyebrow', start: 0,   dur: 400, from: { opacity: 0 }, to: { opacity: 1 } },
+  { role: 'line1',   label: 'Display, line 1', start: 80,  dur: 800, from: { transform: 'translateY(105%)' }, to: { transform: 'translateY(0)' } },
+  { role: 'line2',   label: 'Display, line 2', start: 170, dur: 800, from: { transform: 'translateY(105%)' }, to: { transform: 'translateY(0)' } },
+  { role: 'deck',    label: 'Deck', start: 520, dur: 500, from: { opacity: 0, transform: 'translateY(.5rem)' }, to: { opacity: 1, transform: 'translateY(0)' } },
+  { role: 'action',  label: 'Action', start: 700, dur: 450, from: { opacity: 0, transform: 'translateY(.5rem)' }, to: { opacity: 1, transform: 'translateY(0)' } },
+];
+const END = Math.max(...SEQ.map((s) => s.start + s.dur));
+window.__seq = { SEQ, END };
+(function bars() {
+  const W = 760, row = 26, pad = 128, H = SEQ.length * row + 30, x = (ms) => pad + ms / END * (W - pad - 10);
+  let s = '';
+  for (let ms = 0; ms <= END; ms += 200) s += `<line x1="${x(ms)}" x2="${x(ms)}" y1="0" y2="${H - 22}" stroke="var(--line)"/><text x="${x(ms)}" y="${H - 6}" font-size="11" text-anchor="middle" fill="var(--quiet)">${ms} ms</text>`;
+  SEQ.forEach((q, i) => { const y = i * row + 4;
+    s += `<text x="0" y="${y + 15}" font-size="12" fill="var(--ink)">${q.label}</text><rect x="${x(q.start)}" y="${y + 3}" width="${x(q.start + q.dur) - x(q.start)}" height="16" rx="8" fill="${q.role === 'action' ? 'var(--accent)' : 'var(--ink)'}" opacity="${q.role.startsWith('line') ? 1 : .55}"/>`; });
+  document.getElementById('timeline').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline: eyebrow from 0 ms, display lines from 80 and 170 ms, deck from 520 ms, action from 700 ms, all done by ${END} ms">${s}</svg>`;
+})();
+document.getElementById('play-seq').addEventListener('click', () => {
+  for (const q of SEQ) {
+    const el = document.querySelector(`#seq [data-role="${q.role}"]`);
+    el.getAnimations().forEach((a) => a.cancel());
+    if (reduce.matches) continue;
+    el.animate([q.from, q.to], { duration: q.dur, delay: q.start, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
+  }
+});
+</script>
+</body>
+</html>

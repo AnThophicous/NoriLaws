@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components with a reason: containers, corners, cards, icons in motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Public+Sans:wght@400..650&display=swap" rel="stylesheet">
+<style>
+/* Clay Street, the pottery school of stages 02b and 03b. Every component here has a job, a place in the
+   hierarchy and the parent's look. Stage 12b explains each section; the numbers in it were measured on this page. */
+:root {
+  --field: oklch(0.955 0.018 75);
+  --surface: oklch(0.985 0.008 75);
+  --ink: oklch(0.235 0.008 60);
+  --quiet: oklch(0.45 0.015 60);
+  --clay: oklch(0.52 0.12 45);
+  --line: oklch(0.235 0.008 60 / .14);
+  --edge: oklch(0.56 0.015 60);            /* control borders: 3:1 or more on the field */
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Public Sans", system-ui, sans-serif;
+  --r-outer: 28px;                         /* the parent's radius: everything inside derives from it */
+  --pad: 12px;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--field); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+main { max-inline-size: 72rem; margin-inline: auto; padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem); display: grid; gap: clamp(3.5rem, 8vw, 6rem); }
+h1 { font: 420 clamp(2.25rem, 1.4rem + 3vw, 3.75rem)/1.02 var(--serif); letter-spacing: -.02em; max-inline-size: 18ch; text-wrap: balance; }
+h2 { font: 600 1.0625rem/1.3 var(--sans); margin-block-end: .5rem; }
+h3 { font: 600 1rem/1.3 var(--sans); }
+.lede, section > p { max-inline-size: 60ch; }
+.cap { font: 400 .8125rem/1.45 var(--sans); color: var(--quiet); margin-block-start: .6rem; max-inline-size: 56ch; }
+.cols { display: grid; gap: clamp(1.5rem, 4vw, 3rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); margin-block-start: 1.5rem; align-items: start; }
+.tag { font: 600 .75rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); margin-block-end: .9rem; }
+
+/* ---------- 1 · one parent, nested children: radius = parent radius − padding ---------- */
+.booking { background: var(--surface); border-radius: var(--r-outer); padding: var(--pad); box-shadow: 0 1px 2px oklch(0.235 0.008 60 / .06), 0 12px 32px oklch(0.235 0.008 60 / .08); max-inline-size: 26rem; }
+.booking .inner { background: var(--field); border-radius: calc(var(--r-outer) - var(--pad)); padding: var(--pad); display: grid; gap: 10px; }
+.booking .head { padding: 6px 6px 2px; }
+.booking .head p { color: var(--quiet); font-size: .875rem; }
+.field { display: grid; gap: 6px; padding-inline: 6px; }
+.field label { font: 600 .8125rem/1.2 var(--sans); }
+.field input { font: inherit; font-size: 1rem; color: var(--ink); background: var(--surface); border: 1px solid var(--edge); border-radius: calc(var(--r-outer) - var(--pad) * 2); padding: .7rem .85rem; min-block-size: 44px; }
+.book { font: 600 1rem/1 var(--sans); color: var(--field); background: var(--ink); border: 0; border-radius: calc(var(--r-outer) - var(--pad) * 2); min-block-size: 48px; cursor: pointer; }
+
+.rescue { background: var(--surface); border-radius: 28px; padding: 18px; display: grid; gap: 10px; max-inline-size: 26rem; border: 1px solid var(--line); }
+.rescue > * { border-radius: 999px; background: var(--field); padding: .55rem 1rem; border: 1px solid var(--line); box-shadow: 0 4px 12px oklch(0 0 0 / .06); }
+.rescue p { font-size: .9375rem; }
+
+/* ---------- 2 · same content, three forms ---------- */
+.cardgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 12px; }
+.cardgrid article { background: var(--surface); border-radius: 18px; padding: 16px; box-shadow: 0 1px 2px oklch(0 0 0 / .05); display: grid; gap: 8px; align-content: start; }
+.cardgrid .ico { inline-size: 40px; block-size: 40px; border-radius: 12px; background: var(--field); display: grid; place-items: center; }
+.cardgrid p { font-size: .875rem; color: var(--quiet); }
+.classes { list-style: none; padding: 0; border-block-start: 1px solid var(--line); }
+.classes li { display: grid; grid-template-columns: 1fr auto auto; gap: .25rem 1.25rem; align-items: baseline; padding-block: .85rem; border-block-end: 1px solid var(--line); }
+.classes b { grid-column: 1; grid-row: 1; }
+.classes .when { color: var(--quiet); font-size: .9375rem; grid-column: 1; grid-row: 2; }
+.classes .price, .classes .left { font-variant-numeric: tabular-nums; grid-row: 1 / span 2; align-self: center; text-align: end; }   /* explicit columns: items with a set row are placed first */
+.classes .price { grid-column: 2; }
+.classes .left { grid-column: 3; color: var(--quiet); font-size: .875rem; min-inline-size: 3.5em; }
+.week { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); grid-auto-flow: dense; }
+.week > * { border-radius: 18px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.week .photo { grid-row: span 2; min-block-size: 15rem; color: oklch(0.985 0.008 75); align-content: end;
+  background: radial-gradient(60% 50% at 50% 70%, oklch(0.62 0.15 50 / .9), transparent 70%), oklch(0.28 0.03 40); }
+.week .note { background: var(--surface); }
+.week .event { background: var(--ink); color: var(--field); }
+.week .event a { color: inherit; }
+.week .cup { background: oklch(0.88 0.04 60); }
+.week small { font-size: .8125rem; opacity: .85; }
+
+/* ---------- 3 · icons in motion: each animation has one job, plays once, and the state is in the markup ---------- */
+.lab { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.lab > div { background: var(--surface); border-radius: 18px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.lab p { font-size: .875rem; color: var(--quiet); }
+.ibtn { display: inline-flex; align-items: center; gap: .5rem; font: 600 .9375rem/1 var(--sans); color: var(--ink); background: var(--field); border: 1px solid var(--edge); border-radius: 999px; padding: 0 1rem 0 .8rem; min-block-size: 44px; cursor: pointer; justify-self: start; }
+.ibtn svg { inline-size: 22px; block-size: 22px; flex: none; overflow: visible; }
+.ibtn svg * { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ibtn[aria-pressed="true"] .mark { fill: var(--clay); stroke: var(--clay); }
+.flame path { fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: round; transition: stroke .2s; }
+#bell svg { transform-origin: 50% 10%; }   /* the bell swings from its hook */
+.flame path.on { stroke: var(--clay); }
+input[type=range] { accent-color: var(--clay); inline-size: 100%; }
+.sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Every component has a job and a parent</h1>
+    <p class="lede">The same pottery school, three times. First a booking form whose corners all come from one parent. Then the same content as cards, as a list and as a board, each right for a different job. Then icons that move only to say something.</p>
+  </header>
+
+  <section aria-labelledby="t-nest">
+    <h2 id="t-nest">One parent gives the look; children inherit it</h2>
+    <p>The panel has a radius of 28 and a padding of 12. The inner well takes 28 − 12 = 16, and the field and the button inside it take 28 − 24 = 4. The corners run parallel, so the panel reads as one object. On the right, the rescue: every line wrapped in its own pill, so nothing belongs to anything.</p>
+    <div class="cols">
+      <figure>
+        <p class="tag">With a parent</p>
+        <form class="booking" id="booking" onsubmit="return false">
+          <div class="inner">
+            <div class="head"><h3>Wheel basics, Tuesday 19:00</h3><p>6 places left · €45 · clay and firing included</p></div>
+            <div class="field"><label for="b-name">Your name</label><input id="b-name" autocomplete="name"></div>
+            <div class="field"><label for="b-mail">E-mail for the confirmation</label><input id="b-mail" type="email" autocomplete="email"></div>
+            <button class="book" type="submit">Book this class</button>
+          </div>
+        </form>
+      </figure>
+      <figure>
+        <p class="tag">The rescue</p>
+        <div class="rescue" aria-hidden="true">
+          <p>✨ New: classes are back</p>
+          <p>Wheel basics, Tuesday 19:00</p>
+          <p>6 places left</p>
+          <p>€45</p>
+          <p>Book now</p>
+        </div>
+        <figcaption class="cap">Five pills, five shadows, one border each: the radius was used to hide that nothing was composed.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-forms">
+    <h2 id="t-forms">Cards, a list or a board: the content decides</h2>
+    <p>Four classes of the same kind, compared by day and price, are a list: the eye runs down one column. A week at the studio, with a photograph, a note, an event and a student's cup, is a set of different things: those are cards, and they can carry the studio's soul. The same four classes as icon cards hide the price in a different place on each.</p>
+    <div class="cols">
+      <figure>
+        <p class="tag">Reflex: identical cards</p>
+        <div class="cardgrid" aria-label="Classes as cards">
+          <article><div class="ico" aria-hidden="true">◎</div><h3>Wheel basics</h3><p>Learn to centre and throw. Tuesdays at 19:00, €45.</p></article>
+          <article><div class="ico" aria-hidden="true">✋</div><h3>Hand-building</h3><p>€40 per evening, Wednesdays 19:00. Pinch, coil and slab.</p></article>
+          <article><div class="ico" aria-hidden="true">◐</div><h3>Glazing</h3><p>Thursdays. Bring your fired pieces. Price: €35.</p></article>
+          <article><div class="ico" aria-hidden="true">🔥</div><h3>Wood firing weekend</h3><p>Two days at the kiln, Saturday and Sunday. €160.</p></article>
+        </div>
+      </figure>
+      <figure>
+        <p class="tag">Homogeneous: a list</p>
+        <ul class="classes" aria-label="Classes this month">
+          <li><b>Wheel basics</b><span class="price">€45</span><span class="left">6 left</span><span class="when">Tuesdays 19:00</span></li>
+          <li><b>Hand-building</b><span class="price">€40</span><span class="left">3 left</span><span class="when">Wednesdays 19:00</span></li>
+          <li><b>Glazing</b><span class="price">€35</span><span class="left">8 left</span><span class="when">Thursdays 19:00</span></li>
+          <li><b>Wood firing weekend</b><span class="price">€160</span><span class="left">2 left</span><span class="when">Sat and Sun, 14 and 15 Dec</span></li>
+        </ul>
+        <figcaption class="cap">Price and places sit in the same column on every row, in tabular figures.</figcaption>
+      </figure>
+    </div>
+    <figure style="margin-block-start: 2rem">
+      <p class="tag">Heterogeneous: cards with a soul</p>
+      <div class="week" aria-label="This week at the studio">
+        <article class="photo"><b>The kiln was opened on Monday</b><small>Photograph: the person's own, of the kiln at 1,280 °C</small></article>
+        <article class="note"><b>A note from Rita</b><small>Bring an apron on Tuesday: we start throwing at once.</small></article>
+        <article class="event"><b>Open studio, Friday 18:00</b><small><a href="#open">Come and watch a firing</a></small></article>
+        <article class="cup"><b>Joana's first cup</b><small>Wood-fired, with the soot line on the lip</small></article>
+      </div>
+    </figure>
+  </section>
+
+  <section aria-labelledby="t-icons">
+    <h2 id="t-icons">Icons that move only to say something</h2>
+    <p>Each animation has one job, plays once (or only while something is happening), and the state is written in the markup, so it is still there when motion is off.</p>
+    <div class="lab">
+      <div>
+        <button class="ibtn" id="save" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="mark" d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>
+          <span>Save this class</span>
+        </button>
+        <p><b>Feedback.</b> It fills and bounces once: the action happened. The state is <code>aria-pressed</code>.</p>
+      </div>
+      <div>
+        <button class="ibtn" id="copy" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <g class="doc"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></g>
+            <path class="check" d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" style="stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0"/>
+          </svg>
+          <span>Copy the address</span>
+        </button>
+        <p role="status" class="cap" id="copy-status"></p>
+        <p><b>State change.</b> The copy icon is replaced by a check that draws itself, and the status line says so in words.</p>
+      </div>
+      <div>
+        <button class="ibtn" id="bell" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>
+          <span id="bell-label">Messages</span>
+        </button>
+        <button class="ibtn" id="arrive" type="button" style="font-weight: 500">Simulate a new message</button>
+        <p><b>Attention, once.</b> A new message makes the bell wiggle one time and the label count it. It never rings on a loop.</p>
+      </div>
+      <div>
+        <svg class="flame" viewBox="0 0 60 24" width="120" height="48" aria-hidden="true">
+          <path d="M6 20v-4"/><path d="M14 20v-7"/><path d="M22 20v-10"/><path d="M30 20v-13"/><path d="M38 20v-16"/>
+        </svg>
+        <label for="temp" class="cap" style="margin: 0">Kiln temperature: <b id="temp-out">900 °C</b></label>
+        <input id="temp" type="range" min="600" max="1300" step="50" value="900">
+        <p><b>A value.</b> Bars light up as the value crosses each threshold, like variable colour. The number is written beside it.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const play = (el, frames, opts) => reduce ? null : el.animate(frames, opts);   // no motion: the state change alone
+
+// feedback: fill + one bounce
+const save = document.getElementById('save');
+save.addEventListener('click', () => {
+  const on = save.getAttribute('aria-pressed') !== 'true';
+  save.setAttribute('aria-pressed', String(on));
+  if (on) play(save.querySelector('svg'), [{ transform: 'scale(1)' }, { transform: 'scale(1.22)' }, { transform: 'scale(.94)' }, { transform: 'scale(1)' }],
+               { duration: 360, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+});
+
+// state change: replace the copy icon with a check that draws on, then back after a pause
+const copy = document.getElementById('copy'), doc = copy.querySelector('.doc'), check = copy.querySelector('.check'), status = document.getElementById('copy-status');
+copy.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('Rua do Sol 12, Lisbon'); } catch {}
+  status.textContent = 'Address copied';
+  doc.style.opacity = 0; check.style.opacity = 1;
+  const a = play(check, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 280, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' });
+  if (!a) check.style.strokeDashoffset = 0;
+  setTimeout(() => { doc.style.opacity = 1; check.style.opacity = 0; check.style.strokeDashoffset = 1; a?.cancel(); status.textContent = ''; }, 1600);
+});
+
+// attention once: a wiggle when something new arrives, never on a loop
+const bell = document.getElementById('bell'), bellLabel = document.getElementById('bell-label'); let count = 0;
+document.getElementById('arrive').addEventListener('click', () => {
+  count += 1; bellLabel.textContent = `Messages (${count} new)`;
+  play(bell.querySelector('svg'), [{ rotate: '0deg' }, { rotate: '14deg' }, { rotate: '-10deg' }, { rotate: '6deg' }, { rotate: '0deg' }],
+       { duration: 480, easing: 'ease-out' });
+});
+
+// a value: bars light by threshold
+const temp = document.getElementById('temp'), out = document.getElementById('temp-out'), bars = [...document.querySelectorAll('.flame path')];
+const steps = [600, 800, 1000, 1150, 1250];
+const show = () => { const v = +temp.value; out.textContent = `${v.toLocaleString('en')} °C`; bars.forEach((b, i) => b.classList.toggle('on', v >= steps[i])); };
+temp.addEventListener('input', show); show();
+</script>
+</body>
+</html>

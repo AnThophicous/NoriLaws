@@ -1,0 +1,30 @@
+<nori name="Fold" ink="#2f2b26" paper="#f7f4ee" accent="#6f9a7c" display="Figtree" text="Figtree" canvas="1600x1100" radius="28" seed="5">
+  <mark module="8"><svg viewBox="0 0 64 64"><path d="M14 10h24l12 12v32H14Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M38 10v12h12" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/></svg></mark>
+  <board areas="hero hero app / note mark app / note type app" cols="1fr .8fr 1fr" rows="1.2fr .9fr .9fr" gap="14" pad="16">
+    <panel area="hero" bg="#ece6dc" pad="6u" align="between">
+      <logo size="26"/>
+      <h1 size="8xl" w="78%">Write it down before it leaves.</h1>
+      <row gap="3u" align="left"><button kind="solid">Start a page</button><p w="44%">A quiet place for everyday notes. Nothing moves while you type.</p></row>
+    </panel>
+    <panel area="mark" bg="accent" pad="5u" align="center"><frame kind="icon" pad="3u" bg="paper" align="center"><logo show="mark" size="140" fg="ink"/></frame></panel>
+    <panel area="note" bg="paper" pad="4u" gap="2u">
+      <small>Today, 08:42</small>
+      <h2 size="3xl">Kitchen, Saturday</h2>
+      <p>Paint the shelf before the tiles arrive. Ask Rui for the sander. Buy two brushes, the wide one too.</p>
+      <item icon="ph:check-circle" title="Ask Rui for the sander" sub="Done at 10:15" radius="14"/>
+      <item icon="ph:circle" title="Two brushes" sub="Hardware store" radius="14"/>
+    </panel>
+    <panel area="type" bg="#ece6dc" pad="3u" align="between"><specimen/></panel>
+    <panel area="app" bg="#e4ddd1" pad="3u"><frame kind="phone" bg="paper">
+      <statusbar/>
+      <col pad="3u 3u 0" gap="2u">
+        <h2 size="3xl">Notes</h2>
+        <field icon="ph:magnifying-glass" value="Search your notes"/>
+        <item icon="ph:note" title="Kitchen, Saturday" sub="Paint the shelf before the tiles" active/>
+        <item icon="ph:note" title="Book club" sub="Chapter nine, the lighthouse"/>
+        <item icon="ph:note" title="Gifts" sub="Mum: the blue scarf"/>
+        <item icon="ph:note" title="Run" sub="Thursday, 6 km, slow"/>
+      </col>
+    </frame></panel>
+  </board>
+</nori>

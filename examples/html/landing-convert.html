@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsroom planning board for small teams · Plotline</title>
+<meta name="description" content="See every story, who has it and when it is due. Plotline is the planning board for newsrooms of 2 to 40 people. €12 per person a month; the first month is free.">
+<link rel="canonical" href="https://plotline.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Plotline: know who has every story, and when it is due">
+<meta property="og:description" content="The planning board for newsrooms of 2 to 40 people. The first month is free.">
+<meta property="og:url" content="https://plotline.example/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Plotline",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "A planning board for newsrooms of 2 to 40 people: every story, who has it and when it is due.",
+  "offers": { "@type": "Offer", "price": "12", "priceCurrency": "EUR", "description": "Per person each month; readers and freelancers are free." }
+}
+</script>
+<style>
+/* A landing page made to convert, in today's style (stage 10b). Plotline is an invented product; the newsroom,
+   the people and every number are invented for the example. With a real brief, each one comes from the person.
+   Composition: the product in context (read/03-heroes.md, composition 4). The order of sections follows the
+   visitor's doubts (stage 10). The product is drawn in HTML, so it is real text, not a picture of text. */
+:root {
+  --field: oklch(0.975 0.003 100); --surface: #fff; --ink: oklch(0.19 0 0); --quiet: oklch(0.44 0.006 100);
+  --line: oklch(0.19 0 0 / .1); --edge: oklch(0.55 0.006 100);
+  --due: oklch(0.5 0.12 60); --due-tint: oklch(0.95 0.04 75); --ok: oklch(0.45 0.1 150); --ok-tint: oklch(0.95 0.035 150);
+  --sans: "Onest", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-padding-block-start: 5rem; }
+body { background: var(--field); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wrap { max-inline-size: 72rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+.num { font-variant-numeric: tabular-nums; }
+.btn { display: inline-flex; align-items: center; min-block-size: 48px; padding-inline: 1.4rem; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.more { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-block-size: 44px; }
+.more:hover { text-decoration: underline; text-underline-offset: .25em; }
+h2 { font: 650 clamp(1.75rem, 1.2rem + 2vw, 2.75rem)/1.05 var(--sans); letter-spacing: -.035em; max-inline-size: 20ch; text-wrap: balance; }
+.deck { color: var(--quiet); font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); max-inline-size: 46ch; margin-block-start: .9rem; text-wrap: pretty; }
+section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+.label { font: 600 1rem/1.3 var(--sans); letter-spacing: 0; color: var(--quiet); max-inline-size: none; margin-block-end: 1rem; }
+
+/* bar */
+.bar { position: sticky; top: .75rem; z-index: 5; display: flex; justify-content: center; padding-inline: 1rem; }
+.pill { display: flex; align-items: center; gap: .25rem; background: rgb(255 255 255 / .92); backdrop-filter: blur(12px); border-radius: 999px; padding: .35rem; box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 8px 24px rgb(0 0 0 / .06); font-size: .9375rem; }
+.pill a { text-decoration: none; padding: 0 .85rem; border-radius: 999px; min-block-size: 44px; display: inline-flex; align-items: center; }
+.pill .brand { font-weight: 700; padding-inline-start: 1rem; margin-inline-end: .5rem; }
+.pill .go { background: var(--ink); color: #fff; font-weight: 600; }
+@media (max-width: 40rem) { .pill .wide { display: none; } }
+
+/* hero */
+.hero { text-align: center; padding-block: clamp(3.5rem, 9vh, 6rem) 0; }
+.hero h1 { font: 650 clamp(2.5rem, 1.2rem + 4.4vw, 5rem)/1 var(--sans); letter-spacing: -.045em; max-inline-size: 16ch; margin-inline: auto; text-wrap: balance; }
+.hero .deck { margin-inline: auto; }
+.hero .act { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem 1.25rem; margin-block-start: 1.75rem; }
+.hero .small { font-size: .875rem; color: var(--quiet); margin-block-start: .75rem; }
+
+/* the product: a week of the newsroom */
+.frame { margin-block-start: clamp(2.5rem, 6vh, 4rem); background: var(--surface); border-radius: 28px 28px 0 0; padding: 12px 12px 0; box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 20px 60px rgb(0 0 0 / .08); overflow: clip; }
+.board { border-radius: 16px 16px 0 0; background: var(--field); padding: 1rem; overflow-x: auto; }
+.board table { inline-size: 100%; min-inline-size: 44rem; border-collapse: separate; border-spacing: 0 6px; text-align: start; font-size: .875rem; }
+.board th { font-weight: 600; color: var(--quiet); text-align: start; padding: .25rem .5rem; }
+.board tbody th { color: var(--ink); white-space: nowrap; }
+.board td { padding: 0 3px; }
+.story { display: block; background: var(--surface); border-radius: 10px; padding: .45rem .6rem; box-shadow: 0 1px 2px rgb(0 0 0 / .06); line-height: 1.3; }
+.story small { display: block; color: var(--quiet); font-size: .75rem; margin-block-start: 2px; }
+.story.due { background: var(--due-tint); }
+.story.due small { color: var(--due); font-weight: 600; }
+.story.done { background: var(--ok-tint); }
+.story.done small { color: var(--ok); font-weight: 600; }
+.icon { inline-size: 1em; block-size: 1em; vertical-align: -.125em; margin-inline-end: .25em; }
+
+/* scene */
+.scene p.big { font: 500 clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem)/1.25 var(--sans); letter-spacing: -.02em; max-inline-size: 30ch; }
+.scene p.big b { font-weight: 700; }
+
+/* how a story moves */
+.steps { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 0; margin-block-start: 2.5rem; border-block-start: 1px solid var(--line); }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 3rem 1fr minmax(0, 18rem); gap: .5rem 1.5rem; padding-block: 1.5rem; border-block-end: 1px solid var(--line); align-items: start; }
+.steps li::before { content: counter(s); font: 650 1.5rem/1 var(--sans); color: var(--quiet); }
+.steps h3 { font: 650 1.25rem/1.25 var(--sans); letter-spacing: -.01em; }
+.steps p { color: var(--quiet); }
+@media (max-width: 48rem) { .steps li { grid-template-columns: 2.25rem 1fr; } .steps li .story { grid-column: 2; } }
+
+/* proof: one long story */
+.proof blockquote { font: 500 clamp(1.375rem, 1rem + 1.4vw, 2rem)/1.3 var(--sans); letter-spacing: -.015em; max-inline-size: 34ch; }
+.proof figcaption { margin-block-start: 1rem; color: var(--quiet); }
+.facts { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-block-start: 2.5rem; padding-block-start: 1.5rem; border-block-start: 1px solid var(--line); }
+.facts p { font-size: .9375rem; color: var(--quiet); max-inline-size: 18ch; }
+.facts b { display: block; font: 650 2rem/1.1 var(--sans); color: var(--ink); letter-spacing: -.03em; }
+
+/* the catch */
+.catch ul { margin-block-start: 1.5rem; padding-inline-start: 1.2rem; display: grid; gap: .6rem; max-inline-size: 60ch; }
+
+/* price */
+.price .calc { margin-block-start: 2.5rem; display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: center; background: var(--surface); border-radius: 28px; padding: clamp(1.25rem, 4vw, 2.5rem); box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+.price label { font-weight: 600; display: block; margin-block-end: .5rem; }
+.price input[type=range] { inline-size: 100%; accent-color: var(--ink); block-size: 28px; }
+.price .amount { font: 650 clamp(3rem, 2rem + 4vw, 5rem)/.95 var(--sans); letter-spacing: -.045em; }
+.price .after { color: var(--quiet); font-size: .9375rem; margin-block: .6rem 1.25rem; max-inline-size: 36ch; }
+
+/* questions */
+.qa { margin-block-start: 2rem; display: grid; gap: 0; border-block-start: 1px solid var(--line); max-inline-size: 48rem; }
+.qa details { border-block-end: 1px solid var(--line); }
+.qa summary { font: 600 1.125rem/1.3 var(--sans); padding-block: 1.1rem; cursor: pointer; min-block-size: 44px; }
+.qa p { padding-block-end: 1.25rem; color: var(--quiet); max-inline-size: 60ch; }
+
+/* end */
+.end { text-align: center; }
+.end h2 { margin-inline: auto; }
+.end .deck { margin-inline: auto; }
+footer { border-block-start: 1px solid var(--line); padding-block: 2.5rem; font-size: .875rem; color: var(--quiet); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <nav class="pill" aria-label="Main">
+    <a class="brand" href="/">Plotline</a>
+    <a class="wide" href="#how">How it works</a><a class="wide" href="#price">Price</a><a class="wide" href="#questions">Questions</a>
+    <a href="/sign-in">Sign in</a><a class="go" href="#start">Start free</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap" aria-labelledby="h1">
+    <h1 id="h1">Know who has every story, and when it is due</h1>
+    <p class="deck">Plotline is the planning board for newsrooms of 2 to 40 people. One week on one screen, updated when a reporter files.</p>
+    <div class="act">
+      <a class="btn" href="#start" id="start">Start a free month</a>
+      <a class="more" href="#how">See how a story moves ›</a>
+    </div>
+    <p class="small">No card needed. Your whole newsroom, free for 30 days.</p>
+    <div class="frame" role="img" aria-label="The Plotline board: one week of a newsroom, with each reporter's stories by day, two of them due today and one filed">
+      <div class="board" aria-hidden="true">
+        <table>
+          <thead><tr><th></th><th>Mon 9</th><th>Tue 10</th><th>Wed 11</th><th>Thu 12</th><th>Fri 13</th></tr></thead>
+          <tbody>
+            <tr><th>Rita</th><td><span class="story done">Council budget<small>Filed 15:40</small></span></td><td><span class="story due">Bus strike<small>Due 16:00 · 820 words</small></span></td><td></td><td><span class="story">Market hall reopens<small>Photos with Ana</small></span></td><td></td></tr>
+            <tr><th>Tomás</th><td></td><td><span class="story">School meals audit<small>Interview 11:00</small></span></td><td><span class="story">School meals audit<small>Draft</small></span></td><td></td><td><span class="story">Weekend listings<small>Due 12:00</small></span></td></tr>
+            <tr><th>Ana</th><td><span class="story">Harbour photos<small>Shoot 07:30</small></span></td><td></td><td><span class="story due">Flood map<small>Due 18:00 · graphic</small></span></td><td><span class="story">Market hall reopens<small>Photos</small></span></td><td></td></tr>
+            <tr><th>Unassigned</th><td></td><td><span class="story">Council vote on trams<small>Pitched by the editor</small></span></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene wrap" aria-labelledby="t-scene">
+    <h2 id="t-scene" class="label">Is it for a newsroom like yours?</h2>
+    <p class="big">Tuesday, 16:00. The council vote on trams has <b>no one on it</b>, and the editor finds out at 17:30, from the spreadsheet nobody updated.</p>
+    <p class="deck">If your planning lives in a shared sheet, a group chat and the editor's memory, Plotline replaces all three with one board everyone can see.</p>
+  </section>
+
+  <section class="wrap" id="how" aria-labelledby="t-how">
+    <h2 id="t-how">How a story moves</h2>
+    <ol class="steps">
+      <li><div><h3>The editor pitches it</h3><p>It lands in "Unassigned", with a date and a length.</p></div><span class="story">Council vote on trams<small>Pitched · Tue 10</small></span></li>
+      <li><div><h3>A reporter takes it</h3><p>One click moves it to their row. Everyone sees who has it.</p></div><span class="story">Council vote on trams<small>Rita · due Wed 16:00</small></span></li>
+      <li><div><h3>It turns amber on its last day</h3><p>Nobody has to ask. The board says what is due today.</p></div><span class="story due">Council vote on trams<small>Due today 16:00</small></span></li>
+      <li><div><h3>It turns green when it is filed</h3><p>Filing in your publishing system updates the board.</p></div><span class="story done">Council vote on trams<small>Filed 15:52</small></span></li>
+    </ol>
+  </section>
+
+  <section class="proof wrap" aria-labelledby="t-proof">
+    <h2 id="t-proof" class="label">One newsroom, six months in</h2>
+    <figure>
+      <blockquote><p>“We stopped having the 9:00 meeting about who has what. We still meet, but now it is about the stories.”</p></blockquote>
+      <figcaption>Inês Prado, editor, Diário da Ribeira (6 reporters, 2 photographers)</figcaption>
+    </figure>
+    <div class="facts">
+      <p><b class="num">0</b>stories missed in the last quarter, against 4 the quarter before</p>
+      <p><b class="num">25 min</b>saved each morning, the length of the old meeting</p>
+      <p><b class="num">8</b>people on the board, €96 a month</p>
+    </div>
+  </section>
+
+  <section class="catch wrap" aria-labelledby="t-catch">
+    <h2 id="t-catch">What Plotline does not do</h2>
+    <p class="deck">Better you know now than in the third week.</p>
+    <ul>
+      <li>It does not write or edit stories. Your publishing system stays where it is.</li>
+      <li>It is built for up to 40 people. Larger newsrooms need roles and desks we do not have yet.</li>
+      <li>It works in a browser. There is no offline mode for reporters in the field.</li>
+    </ul>
+  </section>
+
+  <section class="price wrap" id="price" aria-labelledby="t-price">
+    <h2 id="t-price">One price, by the size of your newsroom</h2>
+    <p class="deck">€12 per person each month. Readers and freelancers are free. The first month costs nothing.</p>
+    <div class="calc">
+      <div>
+        <label for="people">People who plan stories: <span id="people-out" class="num">8</span></label>
+        <input id="people" type="range" min="2" max="40" value="8">
+      </div>
+      <div aria-live="polite">
+        <p class="amount num" id="amount">€96</p>
+        <p class="after" id="after">a month for 8 people, after the free month. That is €4.57 a working day for the whole newsroom.</p>
+        <a class="btn" href="#start">Start a free month</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="questions" aria-labelledby="t-q">
+    <h2 id="t-q">Questions editors ask us</h2>
+    <div class="qa">
+      <details><summary>What happens when the free month ends?</summary><p>Nothing, unless you choose. We send an e-mail five days before. If you do not add a card, the board becomes read-only and your plans stay there.</p></details>
+      <details><summary>Does it work with our publishing system?</summary><p>It updates from WordPress and Arc when a story is published. For other systems, a reporter marks the story as filed with one click.</p></details>
+      <details><summary>Can freelancers see the board?</summary><p>Yes, for free. They see the stories assigned to them and their deadlines, not the whole plan.</p></details>
+      <details><summary>Where is our data kept?</summary><p>In the European Union. You can export the whole board as a spreadsheet at any time.</p></details>
+    </div>
+  </section>
+
+  <section class="end wrap" aria-labelledby="t-end">
+    <h2 id="t-end">Next Tuesday at 16:00, the board will already know</h2>
+    <p class="deck">Set up your newsroom in ten minutes, and keep it free for the first month.</p>
+    <p style="margin-block-start: 1.75rem"><a class="btn" href="#start">Start a free month</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Plotline · Rua das Flores 21, Porto · <a href="/contact">Contact</a></p>
+    <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+  </div>
+</footer>
+
+<script>
+const RATE = 12, WORKING_DAYS = 21;   // a month has about 21 working days
+const people = document.getElementById('people'), out = document.getElementById('people-out'), amount = document.getElementById('amount'), after = document.getElementById('after');
+const euro = (v, d = 0) => '€' + v.toLocaleString('en', { minimumFractionDigits: d, maximumFractionDigits: d });
+function update() {
+  const n = +people.value, month = n * RATE;
+  out.textContent = n; amount.textContent = euro(month);
+  after.textContent = `a month for ${n} people, after the free month. That is ${euro(month / WORKING_DAYS, 2)} a working day for the whole newsroom.`;
+}
+people.addEventListener('input', update); update();
+</script>
+</body>
+</html>

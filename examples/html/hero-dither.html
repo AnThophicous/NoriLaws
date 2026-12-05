@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sahra 250</title>
+<!--
+  ORDERED DITHER + POSTERIZATION + SCROLL DISSOLVE, earned by the subject.
+  Brief      A self-supported race across the desert: 250 km, six stages, no signal. The visitor is tempted and afraid.
+  Thought    What does a desert do to a picture? It erases it, grain by grain. So the landscape is made of grains (a Bayer
+             screen, three inks: a posterised night, sand, light) and when the visitor scrolls, the threshold rises and the
+             image blows away from the top until only the footline is left. The tiny runner is the only soft shape.
+  Type       Condensed, heavy, enormous, cropped by the horizon: the number IS the landscape's scale.
+  Steal      linear-light luminance before thresholding, cells snapped to device pixels, posterise before dither,
+             threshold driven by scroll, one narrative object.
+  Trap       Dither on the interface. Type and controls stay crisp: only the art layer is screened.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,400..900&family=Schibsted+Grotesk:wght@400..700&display=swap">
+<style>
+  :root { --night: #3a0d12; --sand: #f0b27a; --light: #fff3df; --edge: clamp(1.15rem, .6rem + 2.4vw, 3rem); --ease: cubic-bezier(.22, 1, .36, 1); }
+  * { box-sizing: border-box; margin: 0; } html { background: var(--night); } body { font: 450 1.0625rem/1.42 "Schibsted Grotesk", system-ui, sans-serif; color: var(--light); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; } :focus-visible { outline: 2px solid var(--light); outline-offset: 3px; }
+  .stage { height: 185svh; } .hero { position: sticky; top: 0; isolation: isolate; height: max(37rem, 100svh); overflow: clip; padding: max(1.1rem, env(safe-area-inset-top)) var(--edge) var(--edge); display: grid; grid-template: auto 1fr auto / 1fr auto; background: var(--night); }
+  .hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; image-rendering: pixelated; } canvas[data-nogl] { background: linear-gradient(var(--night) 40%, var(--sand) 60%); }
+  nav { grid-column: 1 / -1; display: flex; gap: clamp(1rem, 2.4vw, 2.1rem); } nav b { margin-inline-end: auto; font-weight: 700; letter-spacing: -.02em; } nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+  h1 { grid-column: 1 / -1; align-self: start; font: 800 clamp(9rem, 35vw, 34rem)/.72 "Big Shoulders", Impact, sans-serif; letter-spacing: -.035em; margin: clamp(1rem, 4vh, 2.4rem) 0 0 -.04em; z-index: -2; color: var(--light); text-box: trim-both cap alphabetic; }  /* BEHIND the canvas: the sky is transparent, the dunes are not */
+  .ask { align-self: end; max-width: 27rem; padding: 1.15rem 1.25rem; background: var(--night); display: grid; gap: .9rem; justify-items: start; } .ask p { text-wrap: pretty; } .ask strong { font-weight: 650; }
+  .go { padding: .72em 1.2em; background: var(--light); color: var(--night); font-weight: 650; } .go:active { translate: 0 1px; } @media (hover: hover) { .go:hover { background: var(--sand); } }
+  .next { padding: 18vh var(--edge); font-size: clamp(1.6rem, 1rem + 2.4vw, 3.2rem); line-height: 1.12; letter-spacing: -.02em; max-width: 22ch; text-wrap: balance; }
+  @media (max-width: 40rem) { .hero { grid-template: auto auto 1fr / 1fr; } h1 { font-size: 31vw; white-space: nowrap; } }
+</style>
+<div class="stage"><header class="hero">
+  <canvas aria-hidden="true"></canvas>
+  <nav aria-label="Main"><b>Sahra</b><a href="#stages">Six stages</a><a href="#kit">What you carry</a></nav>
+  <h1>250 km</h1>
+  <div class="ask"><p><strong>Six days on foot across the erg.</strong> You carry your food. We carry water and a doctor. Your phone will not work.</p><a class="go" href="#bib">Ask for a bib</a></div>
+</header></div>
+<p class="next">Last year, 212 people started and 139 saw the sixth morning.</p>
+<script src="lib/nori-gl.js"></script>
+<script>
+  const f = NoriGL.mount(document.querySelector('canvas'), /* glsl */ `
+    vec4 shade(vec2 uv, vec2 p){
+      vec2 cell = floor(gl_FragCoord.xy/uPx); vec2 c = (cell+.5)*uPx/uRes; float k = uRes.x/uRes.y, s = 1440./900.;
+      vec2 q = k > s ? vec2(c.x, (c.y-.5)*s/k+.535) : vec2((c.x-.5)*k/s+.52, c.y); q.y = q.y*.86+.02;                          // object-fit: cover, horizon low enough to crop only the foot of the type
+      vec3 t = lin(textureLod(uImg, q, 1.2).rgb); float l = luma(t); l = pow(clamp(l*1.35,0.,1.), .82); l *= 1.-smoothstep(.50, .565, q.y);              // the sky is night down to the dune line, so the number stands in it
+      float b = bayer8(cell); float wind = noise(c*vec2(5.,14.)+vec2(0.,uGone*3.));
+      float gone = smoothstep(0.,1., uGone*1.9 - (1.-c.y)*.75 - wind*.30);                                                   // erased from the top, unevenly, like wind
+      if(b < gone) return vec4(uNight, q.y > .50 ? 0. : 1.);
+      float steps = 2.; float v = l*steps, lo = floor(v), on = step(b+.008, fract(v));   // +half a level: at v = 0 the first Bayer cell would still light and pepper the night
+      float lev = min(lo+on, steps);             // posterise to three inks, dither between them
+      vec3 col = lev < .5 ? uNight : lev < 1.5 ? uSand : uLight;
+      return vec4(col, q.y > .50 && lev < .5 ? 0. : 1.); }`,                                                                  // night pixels of the sky are holes: type shows through
+    { uniforms: { uImg: NoriGL.subject('dune', 1440, 900), uPx: Math.max(2, Math.round(2.5 * (devicePixelRatio || 1))), uGone: 0, uNight: '#3a0d12', uSand: '#f0b27a', uLight: '#fff3df' }, dpr: devicePixelRatio || 1, maxPixels: 3e6 });
+  // the dissolve belongs to the scroll, not to a timer: it stops when the hand stops, and reverses
+  let raf = 0; addEventListener('scroll', () => { raf ||= requestAnimationFrame(() => { raf = 0; f.set({ uGone: Math.min(1, scrollY / (innerHeight * .8)) }); }); }, { passive: true });
+</script>
+</html>

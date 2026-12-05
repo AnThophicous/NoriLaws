@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero compositions: four skeletons from four references</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Caveat:wght@500..700&family=Geist:wght@300..700&family=Onest:wght@300..700&display=swap" rel="stylesheet">
+<style>
+/* Four hero compositions read from four references (read/03-heroes.md), rebuilt with invented businesses.
+   The references are described in words; nothing of theirs is copied but the composition.
+   Every "media" area is a CSS stand-in marked with data-placeholder: in real work it is the person's photograph or film,
+   and the contrast must be measured again over it. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #e9e7e2; font-family: "Geist", system-ui, sans-serif; }
+a { color: inherit; }
+.comp-label { font: 600 .75rem/1 "Geist", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #4a4843; padding: 2.5rem clamp(1rem, 4vw, 3rem) 1rem; }
+.hero { position: relative; min-block-size: 100svh; overflow: clip; isolation: isolate; }
+.media { position: absolute; inset: 0; z-index: -1; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* ---------- 1 · Centred statement over film ---------- */
+.h-film { background: #0b0a09; color: #f4efe6; }
+.h-film .media { background:
+  linear-gradient(to right, rgb(244 239 230 / .09) 1px, transparent 1px) 0 0 / 25% 100%,   /* the hairline grid */
+  radial-gradient(55% 45% at 64% 60%, oklch(0.42 0.07 60 / .85), transparent 70%),
+  radial-gradient(35% 30% at 28% 32%, oklch(0.3 0.03 40 / .55), transparent 70%), #0b0a09; }
+.h-film .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 1.25rem clamp(1rem, 3vw, 2.5rem); }
+.h-film .menu { inline-size: 44px; block-size: 44px; display: grid; place-content: center; gap: 6px; }
+.h-film .menu span { display: block; inline-size: 22px; block-size: 1.5px; background: currentColor; }
+.h-film .wordmark { font: 600 .9375rem/1 "Geist", sans-serif; letter-spacing: .32em; text-decoration: none; }
+.h-film .contact { justify-self: end; background: #f4efe6; color: #0b0a09; font-weight: 600; font-size: .875rem; text-decoration: none; padding: .9rem 1.2rem; }
+.h-film .rail { position: absolute; inset-inline-start: clamp(1rem, 3vw, 2.5rem); inset-block-start: 50%; translate: 0 -50%; display: grid; gap: .9rem;
+  font: 500 .75rem/1 "Bodoni Moda", serif; letter-spacing: .1em; }
+.h-film .rail a { text-decoration: none; color: rgb(244 239 230 / .62); }
+.h-film .rail a[aria-current] { color: #f4efe6; }
+.h-film .statement { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 6rem 1rem; z-index: -1; }
+.h-film h1 { font: 500 clamp(3rem, .6rem + 8.6vw, 9.5rem)/.88 "Bodoni Moda", serif; font-variation-settings: "opsz" 96; text-transform: uppercase; letter-spacing: .005em; }
+.h-film .sub { margin-block-start: 1.75rem; font-size: 1rem; letter-spacing: .04em; color: rgb(244 239 230 / .82); }
+@media (max-width: 48rem) { .h-film .rail { display: none; } .h-film .contact { padding: .8rem .9rem; } }
+
+/* ---------- 2 · A desk of objects ---------- */
+.h-desk { background: #1c1c1e radial-gradient(circle, rgb(255 255 255 / .13) 1px, transparent 1.6px) 0 0 / 22px 22px; color: #f2f2f0; font-family: "Geist", sans-serif; display: grid; place-content: center; text-align: center; padding: 6rem 1.25rem; }
+.h-desk .row { position: absolute; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; padding: 1.5rem clamp(1rem, 3vw, 2.5rem); font-size: .9375rem; }
+.h-desk .row .role { justify-self: end; color: #c9c9c4; }
+.h-desk .objects { position: absolute; inset: 0; z-index: -1; }
+/* the props are dimmer than the sentence: paper under a desk lamp, not lit panels (the weight map, read/01-weight.md) */
+.h-desk .obj { position: absolute; inset-inline-start: var(--x); inset-block-start: var(--y); rotate: var(--r); max-inline-size: 15rem; text-align: start;
+  font-size: .875rem; line-height: 1.35; padding: .9rem 1rem; box-shadow: 0 1px 1px rgb(0 0 0 / .3), 0 12px 30px rgb(0 0 0 / .35); }
+.h-desk .note { background: #bcb8ad; color: #26251f; font-family: ui-monospace, Menlo, monospace; font-size: .8125rem; }
+.h-desk .sticky { background: #c48c9c; color: #3a1622; font: 600 1.375rem/1.1 "Caveat", cursive; inline-size: 10rem; block-size: 10rem; }
+.h-desk .ticket { background: #b2ac9d; color: #2c2a22; border-radius: 4px; }
+.h-desk .quote { background: #2c2c30; color: #f2f2f0; border-radius: 14px; }
+.h-desk .quote small { display: block; margin-block-start: .4rem; color: #b4b4ae; font-size: max(.75rem, .85em); }
+.h-desk h1 { font: 500 clamp(2.25rem, 1rem + 4.6vw, 5.25rem)/1.14 "Geist", sans-serif; letter-spacing: -.035em; max-inline-size: 14ch; margin-inline: auto; text-wrap: balance; }
+.h-desk .insert { position: relative; display: inline-block; inline-size: .35em; block-size: .66em; }   /* an empty box on the baseline, as tall as the capitals */
+.h-desk .hand { position: absolute; inset-block-end: 92%; inset-inline-start: 50%; translate: -50% 0; rotate: -7deg; white-space: nowrap;
+  font: 700 .62em/1 "Caveat", cursive; letter-spacing: 0; color: #f7b7c9; }
+.h-desk .caret { position: absolute; inset-block-end: -.08em; inset-inline-start: 50%; translate: -50% 0; font: 700 .55em/1 "Caveat", cursive; color: #f7b7c9; }
+.h-desk .cta { display: inline-block; margin-block-start: 2.25rem; font-weight: 600; text-underline-offset: .25em; }
+@media (max-width: 48rem) { .h-desk .row .mark { display: none; } .h-desk .row { grid-template-columns: 1fr 1fr; } .h-desk .obj { font-size: .75rem; max-inline-size: 8.5rem; padding: .6rem .7rem; }
+  .h-desk .sticky, .h-desk .ticket { display: none; }   /* on a phone, two props: the problem (31% leave) and the answer (40 seconds) */
+  .h-desk .quote { inset-inline: auto 5%; inset-block-start: 74%; } }
+
+/* ---------- 3 · A statement across the bottom of a place ---------- */
+.h-place { color: #fbf8f2; font-family: "Archivo", sans-serif; display: flex; flex-direction: column; }
+.h-place .media { background:
+  linear-gradient(180deg, rgb(10 12 20 / .3) 0%, transparent 16%, transparent 28%, rgb(10 12 20 / .62) 52%, rgb(10 12 20 / .8) 100%),   /* the scrim: measured, see read/03-heroes.md */
+  radial-gradient(70% 40% at 70% 48%, oklch(0.72 0.12 55 / .7), transparent 70%),
+  linear-gradient(180deg, oklch(0.5 0.07 255) 0%, oklch(0.6 0.08 300) 45%, oklch(0.42 0.05 260) 70%, oklch(0.22 0.03 260) 100%); }
+.h-place .bar { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem clamp(1rem, 3vw, 2.5rem); }
+.h-place .wordmark { font: 600 .875rem/1 "Archivo", sans-serif; font-variation-settings: "wdth" 125; letter-spacing: .42em; text-transform: uppercase; text-decoration: none; }
+.h-place .menu { font: 600 .8125rem/1 "Archivo", sans-serif; letter-spacing: .14em; text-transform: uppercase; min-block-size: 44px; }
+.h-place .low { margin-block-start: auto; display: grid; grid-template-columns: 1fr minmax(0, 24rem); gap: 1.5rem; align-items: end; padding: 0 clamp(1rem, 3vw, 2.5rem) 1.5rem;
+  font: 600 .8125rem/1.45 "Archivo", sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.h-place .kinds { list-style: none; display: grid; gap: .2rem; }
+.h-place .what { justify-self: end; }
+.h-place .what a { display: inline-block; margin-block-start: .5rem; text-underline-offset: .3em; }
+.h-place h1 { font: 650 clamp(2.4rem, .2rem + 8.8vw, 10.5rem)/.86 "Archivo", sans-serif; font-variation-settings: "wdth" 125; text-transform: uppercase; letter-spacing: -.01em;
+  padding: 0 clamp(1rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.25rem); display: grid; }
+.h-place h1 span:nth-child(2), .h-place h1 span:nth-child(3) { justify-self: end; }
+@media (max-width: 48rem) { .h-place .low { grid-template-columns: 1fr; } .h-place .what { justify-self: start; } }
+
+/* ---------- 4 · The product in context ---------- */
+.h-product { background: #f4f4f2; color: #141414; font-family: "Onest", sans-serif; display: flex; flex-direction: column; align-items: center; padding: 1.25rem clamp(1rem, 3vw, 2.5rem) 0; }
+.h-product .pill { display: flex; align-items: center; gap: .25rem; background: #fff; border-radius: 999px; padding: .35rem .35rem .35rem 1.1rem; box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 8px 24px rgb(0 0 0 / .06); font-size: .9375rem; }
+.h-product .pill a { text-decoration: none; padding: .6rem .8rem; border-radius: 999px; }
+.h-product .pill .brand { font-weight: 650; padding-inline-start: 0; margin-inline-end: .75rem; }
+.h-product .pill .go { background: #141414; color: #fff; font-weight: 600; }
+.h-product .pill a { white-space: nowrap; }
+@media (max-width: 30rem) { .h-product .pill .wide { display: none; } }   /* on a phone: the name, sign in, start */
+.h-product .intro { text-align: center; margin-block: clamp(3.5rem, 9vh, 6.5rem) clamp(2rem, 5vh, 3.5rem); }
+.h-product h1 { font: 600 clamp(2.5rem, 1.2rem + 4vw, 4.75rem)/1 "Onest", sans-serif; letter-spacing: -.04em; }
+.h-product .intro p { margin: 1rem auto 0; max-inline-size: 34ch; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.45; color: #55554f; text-wrap: balance; }
+.h-product .more { display: inline-block; margin-block-start: 1.25rem; font-weight: 600; text-decoration: none; }
+.h-product .frame { position: relative; inline-size: min(100%, 68rem); flex: 1 0 22rem; border-radius: 28px 28px 0 0; overflow: clip; }
+.h-product .scene { position: absolute; inset: 0; background:
+  radial-gradient(40% 55% at 24% 70%, #8d8d88, transparent 70%), radial-gradient(50% 40% at 72% 30%, #c9c9c4, transparent 70%),
+  radial-gradient(30% 30% at 60% 80%, #6f6f6a, transparent 70%), linear-gradient(180deg, #d9d9d5, #a9a9a4); filter: grayscale(1); }
+.h-product .bubble { position: absolute; background: rgb(255 255 255 / .94); color: #141414; border-radius: 18px; padding: .8rem 1rem; font-size: .9375rem; box-shadow: 0 10px 30px rgb(0 0 0 / .12); max-inline-size: 18rem; }
+.h-product .b1 { inset-block-start: 12%; inset-inline-start: 8%; }
+.h-product .b2 { inset-block-start: 30%; inset-inline-end: 7%; }
+.h-product .b2 span { color: #55554f; }
+</style>
+</head>
+<body>
+
+<p class="comp-label">1 · Centred statement over film (from a music and sports management firm's reference)</p>
+<section class="hero h-film" aria-labelledby="h1-film">
+  <!-- placeholder: the person's film, a slow dark close shot with one warm light. Measure contrast again over it. -->
+  <div class="media" data-placeholder="the person's film" aria-hidden="true"></div>
+  <header class="bar">
+    <button class="menu" type="button" aria-label="Menu"><span></span><span></span></button>
+    <a class="wordmark" href="#">LOW TIDE</a>
+    <a class="contact" href="#book">Book a room</a>
+  </header>
+  <nav class="rail" aria-label="Sections"><a href="#i" aria-current="true">I</a><a href="#ii">II</a><a href="#iii">III</a><a href="#iv">IV</a><a href="#v">V</a></nav>
+  <div class="statement">
+    <h1 id="h1-film">Made for <br>the long <br>take</h1>
+    <p class="sub">Recording, mixing and rooms by the hour, in Porto.</p>
+  </div>
+</section>
+
+<p class="comp-label">2 · A desk of objects (from a designer's portfolio reference)</p>
+<section class="hero h-desk" aria-labelledby="h1-desk">
+  <header class="row"><span class="name">Inês Duarte</span><span class="mark" aria-hidden="true">✕</span><span class="role">Product designer, forms and flows</span></header>
+  <div class="objects" aria-hidden="true">
+    <div class="obj note" style="--x: 7%; --y: 16%; --r: -5deg">checkout_v3.fig<br>step 2: 31% leave here</div>
+    <div class="obj sticky" style="--x: 76%; --y: 13%; --r: 6deg">ask for the postcode last</div>
+    <div class="obj ticket" style="--x: 10%; --y: 70%; --r: 4deg">Usability test · 14 people · Tuesday</div>
+    <div class="obj quote" style="--x: 70%; --y: 68%; --r: -4deg">“Oh, that was it?”<small>Participant 9, finishing in 40 seconds</small></div>
+  </div>
+  <div>
+    <h1 id="h1-desk">I make forms people <span class="insert"><span class="hand">actually</span><span class="caret" aria-hidden="true">^</span></span> finish</h1>
+    <a class="cta" href="#work">See three case studies</a>
+  </div>
+</section>
+
+<p class="comp-label">3 · A statement across the bottom of a place (from a commercial property firm's reference)</p>
+<section class="hero h-place" aria-labelledby="h1-place">
+  <!-- placeholder: the person's photograph, the riverfront at dusk seen from inside an office. Measure contrast again over it. -->
+  <div class="media" data-placeholder="the person's photograph" aria-hidden="true"></div>
+  <header class="bar"><a class="wordmark" href="#">Norte Yards</a><button class="menu" type="button">Menu</button></header>
+  <div class="low">
+    <ul class="kinds" aria-label="What we broker"><li>Retail</li><li>Industrial</li><li>Office</li></ul>
+    <p class="what">We broker, value and track commercial property along the river.<br><a href="#talk">Talk to a broker</a></p>
+  </div>
+  <h1 id="h1-place"><span>Norte Yards</span> <span>knows</span> <span>the river</span></h1>   <!-- spaces between the spans: the heading reads as a sentence -->
+</section>
+
+<p class="comp-label">4 · The product in context (from an AI marketing tool's reference)</p>
+<section class="hero h-product" aria-labelledby="h1-product">
+  <nav class="pill" aria-label="Main"><a class="brand" href="#">Plotline</a><a class="wide" href="#features">Features</a><a class="wide" href="#pricing">Pricing</a><a href="#signin">Sign in</a><a class="go" href="#start">Start free</a></nav>
+  <div class="intro">
+    <h1 id="h1-product">Plotline</h1>
+    <p>The planning board for small newsrooms: every story, who has it, and when it is due.</p>
+    <a class="more" href="#week">See how a newsroom plans a week ›</a>
+  </div>
+  <figure class="frame" aria-label="The board in use">
+    <!-- placeholder: the person's own product, shown in use over a calm picture. -->
+    <div class="scene" data-placeholder="the person's product in use" aria-hidden="true"></div>
+    <p class="bubble b1">Who has the council story?</p>
+    <p class="bubble b2"><b>Rita</b> <span>· draft due 16:00 · 820 words</span></p>
+  </figure>
+</section>
+
+</body>
+</html>

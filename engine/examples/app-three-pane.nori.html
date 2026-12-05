@@ -1,0 +1,14 @@
+<nori name="Harbour Desk" ink="#16171a" paper="#f3f3f1" accent="#e4572e" display="Instrument Sans" text="Instrument Sans" canvas="1440x900" radius="26">
+  <page art="sea" dither="bayer4" inks="3" zoom="1.3" tone="#0a2a3a #2f7f8a #d9efe9" fg="paper">
+    <panel bg="#0c0c0e" pad="8" at="right 4u bottom 4u" w="84%" h="84%" radius="2xl">
+      <panel bg="paper" pad="0" h="100%">
+        <row h="100%">
+          <rail><icon name="ph:anchor-simple" class="on"/><icon name="ph:users-three"/><icon name="ph:package"/><icon name="ph:magnifying-glass"/></rail>
+          <sidebar><small>Harbour Desk</small><item icon="ph:boat" title="Sailings" meta="12" active/><item icon="ph:clock-countdown" title="Delayed" meta="2"/><item icon="ph:users-three" title="Crew"/><item icon="ph:package" title="Cargo"/></sidebar>
+          <col w="330" pad="2u" gap="1u" bg="#fafaf8"><h3>Today</h3><item title="07:30 to Ilha" sub="212 seats, 3 car spaces left" meta="on time" active/><item title="09:15 to Ponta" sub="Swell 1.8 m, check at 08:30" meta="watch"/><item title="11:00 to Ilha" sub="Freight first, 40 seats" meta="on time"/><item title="13:45 to Cais Velho" sub="Crew change at the pier" meta="on time"/><item title="16:20 to Ilha" sub="School group, 38 children" meta="on time"/></col>
+          <col pad="5u" gap="2u"><small>Sailing 0730</small><h2 size="3xl">07:30 to Ilha</h2><metric value="212 of 240" label="seats sold" delta="3 car spaces"/><chart kind="line" data="20 60 110 150 180 200 212" h="140"/><button kind="solid">Close boarding</button></col>
+        </row>
+      </panel>
+    </panel>
+  </page>
+</nori>

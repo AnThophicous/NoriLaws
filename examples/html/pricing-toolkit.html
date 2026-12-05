@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing without three glowing cards: six ways to show a price</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&family=Public+Sans:wght@400..650&display=swap" rel="stylesheet">
+<style>
+/* Six ways to present a price, for two invented brands: Clay Street (a pottery school, evening classes) and
+   Plotline (a planning board for small newsrooms). Stage 10b says when each fits and the research behind it.
+   Every price is invented for the example; with a real brief, every number comes from the person. */
+:root {
+  --page: oklch(0.975 0.004 90); --ink: oklch(0.2 0.005 90); --quiet: oklch(0.45 0.008 90); --line: oklch(0.2 0.005 90 / .14); --edge: oklch(0.55 0.008 90);
+  --clay-field: oklch(0.955 0.018 75); --clay-ink: oklch(0.235 0.008 60); --clay-quiet: oklch(0.45 0.015 60); --clay: oklch(0.52 0.12 45);
+  --plot-field: oklch(0.965 0.003 100); --plot-ink: oklch(0.19 0 0); --plot-quiet: oklch(0.44 0.006 100);
+  --sans: "Public Sans", system-ui, sans-serif; --onest: "Onest", system-ui, sans-serif; --serif: "Newsreader", Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+main { max-inline-size: 70rem; margin-inline: auto; padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem); display: grid; gap: clamp(3rem, 7vw, 5rem); }
+h1 { font: 420 clamp(2.25rem, 1.4rem + 3vw, 3.75rem)/1.02 var(--serif); letter-spacing: -.02em; max-inline-size: 20ch; text-wrap: balance; }
+.lede { max-inline-size: 60ch; margin-block-start: 1rem; }
+.way > header { display: grid; gap: .25rem; margin-block-end: 1rem; }
+.way > header p { color: var(--quiet); font-size: .9375rem; max-inline-size: 62ch; }
+.n { font: 600 .75rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); }
+h2 { font: 600 1.25rem/1.25 var(--sans); }
+.screen { border-radius: 24px; padding: clamp(1.25rem, 4vw, 2.5rem); }
+.num { font-variant-numeric: tabular-nums; }
+.btn { display: inline-flex; align-items: center; min-block-size: 48px; padding-inline: 1.4rem; border-radius: 999px; font: 600 1rem/1 var(--sans); text-decoration: none; }
+
+/* Clay Street screens */
+.clay { background: var(--clay-field); color: var(--clay-ink); }
+.clay .quiet { color: var(--clay-quiet); }
+.clay .btn { background: var(--clay-ink); color: var(--clay-field); }
+.one { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); align-items: end; }
+.one .price { font: 450 clamp(3.5rem, 2rem + 5vw, 6rem)/.9 var(--serif); letter-spacing: -.02em; margin-block-start: .6rem; }
+.one ul { list-style: none; padding: 0; display: grid; gap: .35rem; }
+.one li::before { content: ""; display: inline-block; inline-size: .5em; block-size: .5em; border-radius: 50%; background: var(--clay); margin-inline-end: .6em; vertical-align: .1em; }
+.ledger { inline-size: 100%; border-collapse: collapse; }
+.ledger th, .ledger td { text-align: start; padding: 1rem .75rem 1rem 0; border-block-end: 1px solid oklch(0.235 0.008 60 / .14); vertical-align: baseline; }
+.ledger thead th { font: 600 .8125rem/1.2 var(--sans); color: var(--clay-quiet); }
+.ledger td.r, .ledger th.r { text-align: end; }
+.ledger tbody th { font: 450 1.375rem/1.2 var(--serif); }
+.ledger .per { font-weight: 600; }
+.free { display: grid; gap: .75rem; }
+.free .big { font: 450 clamp(2rem, 1.3rem + 2.6vw, 3.25rem)/1.05 var(--serif); letter-spacing: -.015em; max-inline-size: 20ch; }
+
+/* Plotline screens */
+.plot { background: var(--plot-field); color: var(--plot-ink); font-family: var(--onest); border: 1px solid var(--line); }
+.plot .quiet { color: var(--plot-quiet); }
+.plot .btn { background: var(--plot-ink); color: #fff; font-family: var(--onest); }
+.calc { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: center; }
+.calc label { font-weight: 600; display: block; margin-block-end: .5rem; }
+.calc input[type=range] { inline-size: 100%; accent-color: var(--plot-ink); block-size: 28px; }
+.seg { display: inline-flex; border: 1px solid var(--edge); border-radius: 999px; padding: 3px; gap: 2px; margin-block-start: 1rem; }
+.seg button { font: 600 .9375rem/1 var(--onest); border: 0; background: none; color: var(--plot-ink); border-radius: 999px; min-block-size: 44px; padding-inline: 1rem; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--plot-ink); color: #fff; }
+.out .price { font: 650 clamp(3rem, 2rem + 4vw, 5rem)/.95 var(--onest); letter-spacing: -.04em; }
+.out p { margin-block-start: .5rem; }
+.versus { display: grid; gap: 1rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.versus div { display: grid; gap: .4rem; align-content: start; padding-block-start: 1rem; border-block-start: 2px solid var(--line); }
+.versus div:last-child { border-color: var(--plot-ink); }
+.versus .amount { font: 650 1.75rem/1.1 var(--onest); letter-spacing: -.02em; }
+.perday .big { font: 650 clamp(2.25rem, 1.4rem + 3vw, 3.75rem)/1 var(--onest); letter-spacing: -.035em; }
+.perday p { margin-block-start: .75rem; max-inline-size: 48ch; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Six ways to show a price that keep people reading</h1>
+    <p class="lede">Three cards with a glowing middle is one validated method, not the only one, and rarely the most beautiful. Each way below fits a different offer and rests on a different finding (stage 10b). The prices are invented for the example.</p>
+  </header>
+
+  <section class="way" aria-labelledby="w1">
+    <header><span class="n">1 · One price, with what it includes</span><h2 id="w1">When there is one offer, say it once, plainly</h2><p>A single class. The price is large, what it includes is listed, and what happens after paying is said before the button.</p></header>
+    <div class="screen clay one">
+      <div><p class="quiet">Wheel basics · Tuesdays 19:00 to 22:00</p><p class="price num">€45</p></div>
+      <div>
+        <ul><li>Clay, glazes and the firing</li><li>Six people at the wheels, one teacher</li><li>Your cup, ready to collect in two weeks</li></ul>
+        <p class="quiet" style="margin-block: 1rem 1.25rem; font-size: .9375rem">You pay when you book. Cancel up to 48 hours before and we refund it.</p>
+        <a class="btn" href="#book">Book Tuesday's class</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="way" aria-labelledby="w2">
+    <header><span class="n">2 · A ladder, as a ledger</span><h2 id="w2">Real options in one table, compared by the price of one class</h2><p>Three ways to buy the same class. The column people compare (the price of one class) is set in tabular figures, so the saving reads at a glance. Nothing glows: the middle option gains share on its own.</p></header>
+    <div class="screen clay">
+      <table class="ledger">
+        <thead><tr><th scope="col">How you buy</th><th scope="col" class="r">You pay</th><th scope="col" class="r">One class costs</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One class</th><td class="r num">€45</td><td class="r num per">€45</td></tr>
+          <tr><th scope="row">A card of five</th><td class="r num">€200</td><td class="r num per">€40</td></tr>
+          <tr><th scope="row">A card of ten</th><td class="r num">€360</td><td class="r num per">€36</td></tr>
+        </tbody>
+      </table>
+      <p class="quiet" style="margin-block-start: 1rem; font-size: .9375rem">Cards last six months and work for any evening class.</p>
+    </div>
+  </section>
+
+  <section class="way" aria-labelledby="w3">
+    <header><span class="n">3 · A calculator</span><h2 id="w3">The visitor enters their situation and sees their price</h2><p>The price stops being a list to decode and becomes one answer for their newsroom. The result is announced to screen readers.</p></header>
+    <div class="screen plot calc">
+      <div>
+        <label for="people">People in your newsroom: <span id="people-out" class="num">8</span></label>
+        <input id="people" type="range" min="2" max="40" value="8" aria-describedby="rate">
+        <p id="rate" class="quiet" style="font-size: .9375rem">€12 per person each month. Readers and freelancers are free.</p>
+        <div class="seg" role="group" aria-label="Billing"><button type="button" aria-pressed="true" data-bill="month">Monthly</button><button type="button" aria-pressed="false" data-bill="year">Yearly, two months free</button></div>
+      </div>
+      <div class="out" aria-live="polite">
+        <p class="price num" id="calc-price">€96</p>
+        <p class="quiet" id="calc-note">a month for 8 people</p>
+        <p style="margin-block-start: 1.25rem"><a class="btn" href="#start">Start a free month</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="way" aria-labelledby="w4">
+    <header><span class="n">4 · Against the real alternative</span><h2 id="w4">Compare with what they use today, not with an invented "regular price"</h2><p>The anchor is the visitor's own current cost, in money and in time.</p></header>
+    <div class="screen plot versus">
+      <div><p class="quiet">Today: a shared spreadsheet</p><p class="amount num">€0, and 2 hours a week</p><p class="quiet">chasing who has which story, every Tuesday and Thursday</p></div>
+      <div><p class="quiet">With Plotline</p><p class="amount num">€96 a month</p><p class="quiet">for 8 people; the board updates when a reporter files</p></div>
+    </div>
+  </section>
+
+  <section class="way" aria-labelledby="w5">
+    <header><span class="n">5 · Per day, with the total beside it</span><h2 id="w5">Reframe the yearly price as a small daily one, and never hide the total</h2><p>The daily figure invites comparison with small daily costs; the total and the billing are written in the same breath.</p></header>
+    <div class="screen plot perday">
+      <p class="big num" id="per-day">€2.63 a day</p>
+      <p class="quiet">for a newsroom of 8: <span class="num" id="per-year">€960</span> a year, billed once, the yearly price with two months free.</p>
+    </div>
+  </section>
+
+  <section class="way" aria-labelledby="w6">
+    <header><span class="n">6 · A free first step</span><h2 id="w6">When trying is the decision, make the first step free</h2><p>Free is not a small price; it changes the choice. The free step is real, limited and leads to the paid one.</p></header>
+    <div class="screen clay free">
+      <p class="big">Your first hour at the wheel is free, every Friday at 18:00.</p>
+      <p class="quiet">Six places each Friday. If you want to continue, classes are €45.</p>
+      <p><a class="btn" href="#friday">Take a free place on Friday</a></p>
+    </div>
+  </section>
+</main>
+
+<script>
+// the calculator: €12 per person a month; yearly = ten months for twelve
+const RATE = 12;
+const people = document.getElementById('people'), peopleOut = document.getElementById('people-out');
+const price = document.getElementById('calc-price'), note = document.getElementById('calc-note');
+const perDay = document.getElementById('per-day'), perYear = document.getElementById('per-year');
+const euro = (v, d = 0) => '€' + v.toLocaleString('en', { minimumFractionDigits: d, maximumFractionDigits: d });
+let bill = 'month';
+function update() {
+  const n = +people.value, month = n * RATE, year = month * 10;
+  peopleOut.textContent = n;
+  price.textContent = bill === 'month' ? euro(month) : euro(year);
+  note.textContent = bill === 'month' ? `a month for ${n} people` : `a year for ${n} people (${euro(year / 12, Number.isInteger(year / 12) ? 0 : 2)} a month)`;
+  perDay.textContent = `${euro(year / 365, 2)} a day`; perYear.textContent = euro(year);
+}
+people.addEventListener('input', update);
+document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+  bill = b.dataset.bill; document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); update();
+}));
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+name: check
+
+# Runs scripts/check.mjs on every push and pull request: links, the house style of the
+# modules, forbidden names, the SKILL.md frontmatter, and the version in three places.
+# The checker needs Node.js 18 or newer and nothing else; the runner image already has it.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Show the Node.js version
+        run: node --version
+      - name: Run the checker
+        run: node scripts/check.mjs

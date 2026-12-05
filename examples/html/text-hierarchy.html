@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text hierarchy: the same story, flat and ordered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Public+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* A city paper's story, set twice with the same words where possible.
+   Left: what agents usually ship (two levels, labels for headings, grey meta).
+   Right: nine text roles on three sizes, told apart by face, weight, case, colour and space.
+   Words live in HTML, never inside the scaled SVG: at 390px a 13px SVG label shrank to about 8px. */
+:root {
+  --field: oklch(0.975 0.008 90);
+  --ink: oklch(0.25 0.02 250);
+  --quiet: oklch(0.46 0.02 250);
+  --accent: oklch(0.5 0.13 235);
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Public Sans", system-ui, sans-serif;
+  --small: .8125rem;
+  --text: clamp(1.0625rem, 1rem + .3vw, 1.1875rem);
+  --display: clamp(2.5rem, 1.3rem + 4.4vw, 4.25rem);
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--field); color: var(--ink); font-family: var(--sans); }
+.compare { display: grid; gap: clamp(2.5rem, 5vw, 5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 36rem), 1fr));
+  max-inline-size: 84rem; margin-inline: auto; padding: clamp(1.25rem, 4vw, 4rem); }
+.tag { font: 600 .75rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--quiet);
+  border-block-end: 1px solid oklch(0.25 0.02 250 / .15); padding-block-end: .75rem; margin-block-end: 2rem; }
+
+/* ---------- flat: the reflex ---------- */
+.flat { font: 16px/1.5 system-ui, sans-serif; color: #333; }
+.flat .eyebrow { color: #e11d48; font-weight: 700; }
+.flat h1 { font-size: 2rem; line-height: 1.25; font-weight: 700; margin-block: .25rem .5rem; }
+.flat .meta { color: #999; }
+.flat h2 { font-size: 1.25rem; font-weight: 700; margin-block: 1.25rem .25rem; }
+.flat p { margin-block: .5rem; }
+.flat figure { margin-block: 1rem; }
+.flat figcaption { color: #333; }
+.flat .btn { display: inline-block; background: #2563eb; color: #fff; padding: 8px 16px; border-radius: 6px; font-size: 14px; text-decoration: none; margin-block-start: .5rem; }
+.flat .micro { color: #999; font-size: 14px; }
+
+/* ---------- ordered: roles on three sizes ---------- */
+.ordered { font: 400 var(--text)/1.55 var(--serif); }
+.ordered .eyebrow { font: 600 var(--small)/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); }
+.ordered h1 { font: 380 var(--display)/1 var(--serif); font-variation-settings: "opsz" 72; letter-spacing: -.022em;
+  text-wrap: balance; margin-block-start: .875rem; }
+.ordered .deck { font-style: italic; font-variation-settings: "opsz" 24; max-inline-size: 34ch; margin-block-start: 1.25rem; line-height: 1.45; }
+.ordered .meta { font: 500 var(--small)/1.4 var(--sans); color: var(--quiet); font-variant-numeric: tabular-nums; margin-block-start: 1.5rem; }
+.ordered .body { margin-block-start: 2.25rem; }
+.ordered p { max-inline-size: 60ch; text-wrap: pretty; }
+.ordered p + p { margin-block-start: .9em; }
+.ordered h2 { font: 650 var(--text)/1.3 var(--sans); letter-spacing: -.005em; margin-block: 2.25em .45em; }
+.ordered figure { margin-block: 2rem; }
+.ordered figure svg { display: block; inline-size: 100%; block-size: auto; }
+.ordered figcaption { font: 400 var(--small)/1.45 var(--sans); color: var(--quiet); margin-block-start: .6rem; max-inline-size: 48ch; }
+.ordered .act { margin-block-start: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.ordered .action { font: 600 var(--text)/1 var(--sans); color: white; background: var(--accent); text-decoration: none;
+  padding: .95em 1.35em; border-radius: 999px; }
+.ordered .action:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.ordered .micro { font: 400 var(--small)/1.4 var(--sans); color: var(--quiet); }
+</style>
+</head>
+<body>
+<main class="compare">
+
+  <section aria-labelledby="flat-tag">
+    <p class="tag" id="flat-tag">Flat: the reflex</p>
+    <article class="flat">
+      <p class="eyebrow">NEWS</p>
+      <h1>Lido Reopening Update</h1>
+      <p class="meta">📅 May 28, 2026 · ✍️ Marta Sousa</p>
+      <h2>Overview</h2>
+      <p>We are excited to share some great news with the community! After a long period of renovation works, the much-loved Quay Street lido is finally getting ready to welcome swimmers back.</p>
+      <h2>Details</h2>
+      <p>The pool opens at 7:00 on Monday 1 June. A swim costs €4, or €2 for under-16s, and the first week is free for residents with a library card. The water is now heated to 24 degrees by solar panels on the roof of the old tram shed.</p>
+      <figure>
+        <svg viewBox="0 0 600 220" role="img" aria-label="Plan of the pool's six lanes"><rect x="1" y="1" width="598" height="218" rx="10" fill="#dbeafe" stroke="#93c5fd"/><g stroke="#60a5fa" stroke-dasharray="6 8"><line x1="20" y1="37" x2="580" y2="37"/><line x1="20" y1="73" x2="580" y2="73"/><line x1="20" y1="110" x2="580" y2="110"/><line x1="20" y1="146" x2="580" y2="146"/><line x1="20" y1="183" x2="580" y2="183"/></g></svg>
+        <figcaption>The pool's six lanes. The slow lane is the one nearest the café.</figcaption>
+      </figure>
+      <h2>Hours</h2>
+      <p>Monday to Friday, 7:00 to 21:00. Weekends, 8:00 to 20:00. The slow lane runs every morning until 10:00.</p>
+      <a class="btn" href="#timetable">Learn more</a>
+      <p class="micro">Updated every Friday.</p>
+    </article>
+  </section>
+
+  <section aria-labelledby="ordered-tag">
+    <p class="tag" id="ordered-tag">Ordered: nine roles, three sizes</p>
+    <article class="ordered">
+      <header>
+        <p class="eyebrow">City · Summer</p>
+        <h1>The Quay Street lido reopens on 1 June, heated to 24 degrees</h1>
+        <p class="deck">After three years of repairs, the 1930s pool is back, with solar heating, later evenings and a lane kept for slow swimmers.</p>
+        <p class="meta">By Marta Sousa · 28 May 2026 · 3 min read</p>
+      </header>
+      <div class="body">
+        <p class="lede">The pool opens at 7:00 on Monday 1 June. A swim costs €4, or €2 for under-16s, and the first week is free for residents with a library card.</p>
+        <h2>Solar panels heat the water</h2>
+        <p>The concrete tank was relined and the 1930s changing rooms were kept. On the roof of the old tram shed, 180 solar panels now heat the pool; on grey days a heat pump does the rest.</p>
+        <figure>
+          <svg viewBox="0 0 600 220" role="img" aria-label="Plan of the pool's six lanes, the slow lane on the side of the café"><rect x="1" y="1" width="598" height="218" rx="10" fill="oklch(0.9 0.04 235)" stroke="oklch(0.5 0.13 235 / .35)"/><rect x="2" y="183" width="596" height="35" fill="oklch(0.84 0.07 235)"/><g stroke="oklch(0.5 0.13 235 / .55)" stroke-dasharray="6 8"><line x1="20" y1="37" x2="580" y2="37"/><line x1="20" y1="73" x2="580" y2="73"/><line x1="20" y1="110" x2="580" y2="110"/><line x1="20" y1="146" x2="580" y2="146"/><line x1="20" y1="183" x2="580" y2="183"/></g></svg>
+          <figcaption>The six lanes from above. The darker one, nearest the café, is the slow lane, kept until 10:00 every morning.</figcaption>
+        </figure>
+        <h2>Open until 21:00 on weekdays</h2>
+        <p>Monday to Friday, 7:00 to 21:00. Weekends, 8:00 to 20:00. The slow lane runs every morning until 10:00.</p>
+        <div class="act">
+          <a class="action" href="#timetable">See this week's timetable</a>
+          <span class="micro">Updated every Friday</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+</main>
+</body>
+</html>

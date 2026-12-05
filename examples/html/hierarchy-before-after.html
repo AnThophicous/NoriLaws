@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hierarchy · before and after · NoriLaws</title>
+<!--
+  NoriLaws · stages/07b-hierarchy.md
+  The same content twice. Left: what agents write when every element is "important". Right: one rank 1,
+  one rank 2, the rest quiet, grouped by what belongs together. Same font, same colours, same words.
+  Everything is fictional: the hall, the quartet, the prices.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --field: oklch(.975 .006 80); --raised: #fff; --ink: oklch(.24 .015 60); --ink-2: oklch(.45 .012 60);
+    --line: oklch(.24 .015 60 / .12); --accent: oklch(.5 .13 28);
+    font-family: "Hanken Grotesk", system-ui, sans-serif; color: var(--ink); background: var(--field);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px; max-width: 1080px; margin-inline: auto; }
+  .verdict { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 10px; }
+
+  /* ---------- reject: everything raised, so nothing stands out ---------- */
+  .before { background: var(--raised); border-radius: 16px; padding: 28px; text-align: center; box-shadow: 0 0 0 1px var(--line); }
+  .before .badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .before .badge { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: oklch(.93 .03 28); color: oklch(.4 .12 28); }
+  .before h2 { font-size: 26px; font-weight: 800; margin: 14px 0 6px; color: var(--accent); }
+  .before .sub { font-size: 20px; font-weight: 700; margin: 0 0 12px; }
+  .before .meta { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; font-size: 17px; font-weight: 700; margin: 0 0 12px; }
+  .before p { font-size: 17px; font-weight: 600; line-height: 1.45; margin: 0 0 16px; }
+  .before .price { font-size: 24px; font-weight: 800; color: var(--accent); margin: 0 0 16px; }
+  .before .actions { display: flex; gap: 10px; justify-content: center; }
+  .before .btn { font: inherit; font-size: 16px; font-weight: 700; padding: 12px 18px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; }
+
+  /* ---------- ship: one rank 1, one rank 2, the rest quiet and grouped ---------- */
+  .after { background: var(--raised); border-radius: 16px; padding: 32px; box-shadow: 0 0 0 1px var(--line); display: grid; gap: 24px; }
+  .after .when { font-size: 15px; font-weight: 600; margin: 0; }
+  .after .when span { color: var(--ink-2); font-weight: 400; }
+  .after h2 { font-size: clamp(34px, 4.4vw, 46px); line-height: 1.02; letter-spacing: -.025em; font-weight: 700; margin: 6px 0 0; text-wrap: balance; }
+  .after p { font-size: 16px; line-height: 1.55; color: var(--ink-2); margin: 0; max-width: 46ch; }
+  .after .buy { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .after .price { font-size: 15px; margin: 0; } .after .price b { font-size: 20px; font-weight: 600; }
+  .after .btn { font: inherit; font-size: 15px; font-weight: 600; padding: 12px 20px; border-radius: 999px; border: 0; background: var(--ink); color: #fff; white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div class="pair">
+    <section>
+      <p class="verdict">Reject · twelve things at rank one</p>
+      <article class="before">
+        <div class="badges"><span class="badge">🔥 Popular</span><span class="badge">New</span><span class="badge">Limited</span></div>
+        <h2>Brahms by Candlelight</h2>
+        <p class="sub">The Lindqvist Quartet</p>
+        <div class="meta"><span>📅 Fri 14 March</span><span>⏰ 20:00</span><span>📍 Harbour Hall</span></div>
+        <p>An unforgettable evening of chamber music in an intimate setting. Don't miss this amazing experience!</p>
+        <p class="price">From €18</p>
+        <div class="actions"><button class="btn">Buy tickets</button><button class="btn">Learn more</button></div>
+      </article>
+    </section>
+    <section>
+      <p class="verdict">Ship · one rank 1, one rank 2, the rest grouped</p>
+      <article class="after">
+        <div>
+          <p class="when">Friday 14 March, 20:00 <span>· Harbour Hall</span></p>
+          <h2>Brahms by candlelight</h2>
+        </div>
+        <p>The Lindqvist Quartet plays the String Quartet in C minor and, with Ana Varela on clarinet, the Clarinet Quintet. Two hundred candles, seventy seats.</p>
+        <div class="buy">
+          <p class="price"><b>€18</b> · €9 for students</p>
+          <button class="btn">Choose seats</button>
+        </div>
+      </article>
+    </section>
+  </div>
+</body>
+</html>

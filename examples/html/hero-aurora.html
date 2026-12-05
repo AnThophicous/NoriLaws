@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaamos</title>
+<!--
+  AURORA, earned by the subject.
+  Brief      Aurora alerts for people who do not want to stand in the cold waiting. The visitor has missed it twice.
+  Thought    An aurora behind a fintech is a mood. An aurora behind an aurora alert is the product. So it must behave like
+             one: curtains with a hard lower edge and rays that climb, green low and violet only at the top of the tallest
+             rays (that is the real physics: oxygen below, nitrogen/oxygen above), stars that dim where it is bright, and a
+             small lit window at the foot of the hill: the person who was woken up in time.
+  Trap       Green-to-purple blobs with blur(120px). No edge, no rays, no ground = screensaver.
+  Steal      sharp base + exponential climb, ray noise on x only, palette by height, silhouette that gives scale.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&display=swap">
+<style>
+  :root { --night: #041019; --ink: #eef7f2; --ease: cubic-bezier(.22, 1, .36, 1); --edge: clamp(1.15rem, .6rem + 2.4vw, 3rem); }
+  * { box-sizing: border-box; margin: 0; } body { font: 400 1.0625rem/1.45 Figtree, system-ui, sans-serif; color: var(--ink); background: var(--night); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; } :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+  .hero { position: relative; isolation: isolate; height: max(37rem, 100svh); overflow: clip; padding: max(1.1rem, env(safe-area-inset-top)) var(--edge) var(--edge); display: flex; flex-direction: column; }
+  .hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; } canvas[data-nogl] { background: linear-gradient(#041019, #0b3a35 60%, #04120f 72%); }
+  nav { display: flex; gap: clamp(1rem, 2.4vw, 2.1rem); align-items: baseline; } nav b { margin-inline-end: auto; font-weight: 650; font-size: 1.2rem; letter-spacing: -.02em; } nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+  .say { margin-block: auto clamp(1.5rem, 7vh, 4rem); display: grid; justify-items: start; gap: clamp(1.6rem, 4vh, 2.6rem); }
+  h1 { max-width: 11ch; font-weight: 340; font-size: clamp(3rem, 1rem + 7.2vw, 8rem); line-height: .93; letter-spacing: -.05em; text-wrap: balance; }
+  .row { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; } .row p { max-width: 36ch; color: rgb(238 247 242 / .88); text-wrap: pretty; }
+  .pill { --py: .72em; --px: 1.35em; display: inline-flex; white-space: nowrap; padding: var(--py) var(--px); border-radius: calc(var(--py) + .5lh); background: var(--ink); color: #062019; font-weight: 600; transition: scale .16s var(--ease), background-color .2s; }
+  .pill > span { margin-inline: calc((var(--py) + .5lh) * (1 - pi / 4)); } .pill:active { scale: .97; } @media (hover: hover) { .pill:hover { background: #fff; } }
+  @media (prefers-reduced-motion: no-preference) { .say > * { animation: up 1.1s var(--ease) both; animation-delay: calc(.1s * var(--i, 0)); } @keyframes up { from { opacity: 0; translate: 0 1rem; } } }
+</style>
+<header class="hero">
+  <canvas aria-hidden="true"></canvas>
+  <nav aria-label="Main"><b>kaamos</b><a href="#how">How we know</a><a href="#places">Places</a></nav>
+  <div class="say">
+    <h1 style="--i:0">We wake you when the sky does.</h1>
+    <div class="row" style="--i:1"><a class="pill" href="#alarm"><span>Set my alarm</span></a><p>Sleep. If it starts above your village, your phone rings ten minutes before it peaks.</p></div>
+  </div>
+</header>
+<script src="lib/nori-gl.js"></script>
+<script>
+  NoriGL.mount(document.querySelector('canvas'), /* glsl */ `
+    vec3 curtain(vec2 q, float k, float t){                                     // one sheet of light
+      float x = q.x + .16*noise(vec2(q.x*1.6+k*9., t*.5)) ; float base = .02+.10*k + .13*sin(x*1.5+k*2.3+t*.35) + .06*sin(x*3.7-k*1.7-t*.5) + .03*noise(vec2(x*6.,k+t*.3));
+      float h = q.y - base; float fold = .55+.45*sin(x*9.+k*4.+2.*noise(vec2(x*3.,t*.4+k)));
+      float ray = .10 + 1.1*pow(noise(vec2(x*13.+k*31.+fold*.6, t*.35)), 2.6) + .28*noise(vec2(x*66.+k*7., t*.5))*noise(vec2(x*9.,k));
+      float here = smoothstep(.34,.66, noise(vec2(x*1.15+k*4.3, t*.12+k*2.)));     // curtains are not everywhere: the dark is half of the picture
+      float tall = mix(.05,.24, noise(vec2(x*2.1+k*5., t*.18+k)));                // some rays climb, most do not
+      float a = smoothstep(-.010, .010, h) * exp(-max(h,0.)/tall) * ray * mix(.5,1.15,fold) * mix(.06,1.,here);
+      a += .42*exp(-abs(h-.004)*95.)*ray*mix(.12,1.,here);                        // the bright hem
+      vec3 c = mixLab(uLow, uHigh, smoothstep(.06, .46, h)); return c*a; }
+    vec4 shade(vec2 uv, vec2 p){
+      float t = uTime*.35; vec2 q = vec2(p.x, p.y+.10); vec3 c = mixLab(uNight*1.0, uHaze, smoothstep(.40,-.22,p.y)*.30);
+      vec2 g = floor(gl_FragCoord.xy/1.6); float s = fract(sin(dot(g,vec2(127.1,311.7)))*43758.5453); c += step(.9988,s)*(.06+.5*fract(s*9731.))*smoothstep(-.22,.35,p.y);
+      vec3 a = curtain(q,0.,t)*.80 + curtain(q*vec2(1.25,1.)-vec2(.35,.10),1.,t)*.42 + curtain(q*vec2(.8,1.)+vec2(.5,-.17),2.,t)*.22;
+      a += uLow*.030*exp(-abs(q.y-.03)*4.2); c = c*(1.-.6*clamp(luma(a),0.,1.)) + a;
+      float far = -.185+.085*fbm(vec2(p.x*1.6+2.,1.))+.05*noise(vec2(p.x*5.,3.)), near = -.33+.12*fbm(vec2(p.x*1.1+9.,4.));
+      vec3 snow = mixLab(uNight*.7, uLow*.22, smoothstep(far-.10,far,p.y)*(.4+.6*fbm(p*9.))); c = mix(c, snow+a*.04, smoothstep(.0015,-.0015,p.y-far));
+      c = mix(c, uNight*.35, smoothstep(.0015,-.0015,p.y-near));
+      vec2 w = p-vec2(.46*uRes.x/uRes.y*.62, near+.004); float box = max(abs(w.x)-.0038, abs(w.y)-.0036); c += uLamp*smoothstep(.0012,-.0012,box)*1.3 + uLamp*.16*exp(-length(w)*46.);  // somebody is up
+      c *= mix(.45,1.,smoothstep(.05,.55,length((uv-vec2(.16,.42))*vec2(1.,1.1))));   // the sky is darker where the sentence stands
+      c += (.16*c+.0009)*grain(gl_FragCoord.xy); return vec4(c/(1.+.28*luma(c)), 1.); }`,
+    { uniforms: { uNight: '#05131f', uHaze: '#0d4a4a', uLow: '#4dffb0', uHigh: '#6f58e8', uLamp: '#ffb45e' }, live: true });
+</script>
+</html>

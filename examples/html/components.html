@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts, built to be restyled</title>
+<!--
+  THE BASICS, MADE RIGHT. A reference for agents, not a kit to paste.
+  Read the "why" under each part, then build yours in your project's stack, or take the behaviour from a headless
+  library (shadcn, Base UI, Radix, React Aria) and restyle it until nobody recognises it.
+
+  Everything visual is a token at the top. Change ~10 variables and the whole set changes brand.
+  Motion follows four rules:
+    1. answer on pointer-down, finish fast (press 100 ms, hover 150 ms, pop 180 ms, panel 260 ms)
+    2. things enter from where they come from, and leave faster than they came
+    3. the same object MOVES between states; nothing blinks from one place to another
+    4. reduced motion keeps every state change, it only drops the travel
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.5/dist/iconify-icon.min.js"></script>
+<style>
+  /* ============ tokens: the only place to restyle ============ */
+  :root {
+    --font: Onest, system-ui, sans-serif;
+    --field: #f2f2ef;  --raised: #fff;  --ink: #17181a;  --ink-2: #55585e;  --ink-3: #6a6d73;
+    --line: rgb(20 22 26 / .10);  --wash: rgb(20 22 26 / .055);  --press: rgb(20 22 26 / .09);
+    --accent: #2f5bff;  --on-accent: #fff;  --bad: #b3261e;  --good: #1d7a46;
+    --r: 12px;                                   /* base radius; nested ones derive from it */
+    --pad: 6px;                                  /* padding of floating surfaces */
+    --shadow: 0 0 0 1px var(--line), 0 2px 4px -2px rgb(20 22 26 / .10), 0 18px 40px -12px rgb(20 22 26 / .22);
+    --out: cubic-bezier(.22, 1, .36, 1);  --in-out: cubic-bezier(.77, 0, .175, 1);  --drawer: cubic-bezier(.32, .72, 0, 1);
+    --t-press: 100ms;  --t-hover: 150ms;  --t-pop: 180ms;  --t-panel: 260ms;
+  }
+  @media (prefers-reduced-motion: reduce) { :root { --t-panel: 120ms; --t-pop: 100ms; } .travel { translate: none !important; } }
+
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 400 16px/24px var(--font); color: var(--ink); background: var(--field); -webkit-font-smoothing: antialiased; }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  iconify-icon { display: inline-flex; flex: none; font-size: 18px; }
+  main { max-width: 1060px; margin: 0 auto; padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 40px) 120px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+  header { grid-column: 1 / -1; margin-bottom: 18px; } header h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; }
+  header p { max-width: 62ch; color: var(--ink-2); margin-top: 8px; }
+  section { background: var(--raised); border-radius: calc(var(--r) + 8px); padding: 22px; display: grid; gap: 18px; align-content: start; box-shadow: 0 0 0 1px var(--line); min-width: 0; }
+  section.wide { grid-column: 1 / -1; }
+  section > h2 { font-size: 15px; font-weight: 600; letter-spacing: -.005em; }
+  .demo { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; min-height: 48px; }
+  .why { font-size: 14px; line-height: 21px; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 14px; }
+  .why b { color: var(--ink); font-weight: 600; }
+
+  /* ============ 1 · button ============ */
+  .btn { --h: 40px; --px: 16px; position: relative; display: inline-grid; place-items: center; height: var(--h); padding-inline: var(--px); border: 0; border-radius: var(--r);
+    font-weight: 550; white-space: nowrap; background: var(--ink); color: #fff; cursor: pointer; user-select: none;
+    transition: scale var(--t-press) var(--out), background-color var(--t-hover), box-shadow var(--t-hover); }
+  .btn > * { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 8px; transition: opacity var(--t-pop), filter var(--t-pop), scale var(--t-pop) var(--out); }
+  .btn:active:not([aria-disabled=true]) { scale: .97; }
+  @media (hover: hover) { .btn:hover { background: #2c2e32; } .btn.soft:hover { background: var(--press); } .btn.quiet:hover { background: var(--wash); } }
+  .btn.soft { background: var(--wash); color: var(--ink); } .btn.quiet { background: transparent; color: var(--ink); }
+  .btn.accent { background: var(--accent); color: var(--on-accent); } @media (hover: hover) { .btn.accent:hover { background: color-mix(in oklch, var(--accent), #000 12%); } }
+  .btn.danger { background: transparent; color: var(--bad); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--bad) 35%, transparent); }
+  .btn.icon { --px: 0; width: var(--h); } .btn.sm { --h: 32px; --px: 12px; font-size: 14px; border-radius: calc(var(--r) - 3px); }
+  .btn [data-state] { opacity: 0; filter: blur(3px); scale: .8; }                         /* hidden states wait in the same cell */
+  .btn[data-s=loading] .label, .btn[data-s=done] .label { opacity: 0; filter: blur(3px); scale: .96; }
+  .btn[data-s=loading] [data-state=loading], .btn[data-s=done] [data-state=done] { opacity: 1; filter: none; scale: 1; }
+  .btn[aria-disabled=true] { cursor: default; }
+  .spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
+  @keyframes spin { to { rotate: 1turn; } }
+
+  /* ============ 2 · menu (dropdown) ============ */
+  .float { position: fixed; inset: auto; margin: 0; border: 0; padding: var(--pad); border-radius: calc(var(--r) + var(--pad)); background: var(--raised); color: var(--ink); box-shadow: var(--shadow);
+    transform-origin: var(--ox, 20px) var(--oy, 0); opacity: 0; scale: .96;
+    transition: opacity calc(var(--t-pop) * .7), scale calc(var(--t-pop) * .7) var(--out), display var(--t-pop) allow-discrete, overlay var(--t-pop) allow-discrete; }   /* leave faster */
+  .float:popover-open { opacity: 1; scale: 1; transition-duration: var(--t-pop); }
+  @starting-style { .float:popover-open { opacity: 0; scale: .96; } }
+  .menu { width: 236px; }
+  .menu .hl { position: absolute; left: var(--pad); right: var(--pad); top: 0; height: 36px; border-radius: calc(var(--r) - 4px); background: var(--wash); opacity: 0; translate: 0 var(--y, 0); pointer-events: none;
+    transition: translate var(--t-hover) var(--out), opacity var(--t-hover); }
+  .menu.lit .hl { opacity: 1; }
+  .menu [role=menuitem] { position: relative; display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; align-items: center; width: 100%; height: 36px; padding-inline: 8px 10px; border: 0;
+    border-radius: calc(var(--r) - 4px); background: none; text-align: start; font-size: 15px; cursor: pointer; outline: none; }
+  .menu [role=menuitem] iconify-icon { justify-self: center; color: var(--ink-2); } .menu kbd { font: inherit; font-size: 13px; color: var(--ink-3); }
+  .menu hr { border: 0; height: 1px; background: var(--line); margin: var(--pad) 8px; } .menu .bad, .menu .bad iconify-icon { color: var(--bad); }
+
+  /* ============ 3 · select ============ */
+  .trigger { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; height: 40px; min-width: 210px; padding-inline: 12px 10px; border: 0; border-radius: var(--r);
+    background: var(--raised); box-shadow: inset 0 0 0 1px rgb(20 22 26 / .22); cursor: pointer; transition: box-shadow var(--t-hover); }
+  @media (hover: hover) { .trigger:hover { box-shadow: inset 0 0 0 1px rgb(20 22 26 / .4); } }
+  .trigger iconify-icon { color: var(--ink-3); transition: rotate var(--t-pop) var(--out); } .trigger[aria-expanded=true] iconify-icon { rotate: 180deg; }
+  .list { width: var(--w, 210px); max-height: 280px; overflow: auto; } .list [role=option] { display: grid; grid-template-columns: 1fr 18px; align-items: center; height: 36px; padding-inline: 10px 8px;
+    border-radius: calc(var(--r) - 4px); cursor: pointer; font-size: 15px; } .list [role=option][data-active] { background: var(--wash); }
+  .list [role=option] iconify-icon { opacity: 0; scale: .5; transition: opacity var(--t-hover), scale var(--t-pop) var(--out); } .list [aria-selected=true] iconify-icon { opacity: 1; scale: 1; }
+
+  /* ============ 4 · segmented + tabs: one thumb that travels ============ */
+  .seg { --n: 3; --i: 0; position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); padding: 3px; border: 0; border-radius: var(--r); background: var(--press); }
+  .seg:has(label:nth-of-type(2) input:checked) { --i: 1; } .seg:has(label:nth-of-type(3) input:checked) { --i: 2; }
+  .seg::before { content: ""; position: absolute; inset: 3px auto 3px 3px; width: calc((100% - 6px) / var(--n)); border-radius: calc(var(--r) - 3px); background: var(--raised);
+    box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(20 22 26 / .12); translate: calc(100% * var(--i)); transition: translate var(--t-panel) var(--out); }
+  .seg label { position: relative; display: grid; place-items: center; height: 34px; padding-inline: 16px; font-size: 15px; font-weight: 500; cursor: pointer; transition: color var(--t-hover); }
+  .seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .seg label:not(:has(:checked)) { color: var(--ink-2); } .seg label:has(:focus-visible) { outline: 2px solid var(--ink); border-radius: 8px; }
+  .tabs { position: relative; display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+  .tabs [role=tab] { height: 38px; padding-inline: 10px; border: 0; background: none; font-weight: 500; color: var(--ink-2); cursor: pointer; border-radius: 8px 8px 0 0; transition: color var(--t-hover); }
+  .tabs [aria-selected=true] { color: var(--ink); } .tabs .bar { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100px; background: var(--ink); transform-origin: 0 0;
+    transform: translateX(var(--x, 0)) scaleX(var(--k, .5)); transition: transform var(--t-panel) var(--out); }   /* transform only: no layout per frame */
+  .panel-text { color: var(--ink-2); font-size: 15px; min-height: 48px; }
+
+  /* ============ 5 · switch ============ */
+  .switch { --w: 44px; --h: 26px; --g: 3px; position: relative; width: var(--w); height: var(--h); border-radius: var(--h); border: 0; background: rgb(20 22 26 / .2); cursor: pointer; transition: background-color var(--t-pop); }
+  .switch::after { content: ""; position: absolute; top: var(--g); left: var(--g); width: calc(var(--h) - 2 * var(--g)); aspect-ratio: 1; border-radius: var(--h); background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .25);
+    transition: translate var(--t-panel) var(--out), width var(--t-press) var(--out); }
+  .switch:active::after { width: calc(var(--h) - 2 * var(--g) + 5px); }                    /* the thumb stretches toward where it will go */
+  .switch[aria-checked=true] { background: var(--good); } .switch[aria-checked=true]::after { translate: calc(var(--w) - var(--h)); }
+  .switch[aria-checked=true]:active::after { translate: calc(var(--w) - var(--h) - 5px); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; } .row span { font-size: 15px; }
+
+  /* ============ 6 · accordion: animate the row, not a guessed height ============ */
+  .acc { border-top: 1px solid var(--line); } .acc > div { border-bottom: 1px solid var(--line); }
+  .acc button { display: flex; justify-content: space-between; align-items: center; width: 100%; height: 48px; border: 0; background: none; font-weight: 500; text-align: start; cursor: pointer; }
+  .acc button iconify-icon { color: var(--ink-3); transition: rotate var(--t-panel) var(--out); } .acc [aria-expanded=true] iconify-icon { rotate: 45deg; }
+  .acc .body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-panel) var(--out); } .acc .body > div { overflow: hidden; }
+  .acc .body p { padding-bottom: 14px; color: var(--ink-2); font-size: 15px; opacity: 0; translate: 0 -4px; transition: opacity var(--t-pop), translate var(--t-panel) var(--out); }
+  .acc [aria-expanded=true] + .body { grid-template-rows: 1fr; } .acc [aria-expanded=true] + .body p { opacity: 1; translate: 0; transition-delay: 60ms; }
+
+  /* ============ 7 · tooltip ============ */
+  .tip { position: fixed; z-index: 10; pointer-events: none; padding: 5px 9px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 13px; line-height: 18px; white-space: nowrap;
+    opacity: 0; scale: .97; translate: 0 2px; transform-origin: 50% 100%; transition: opacity 125ms, scale 125ms var(--out), translate 125ms var(--out); }
+  .tip.on { opacity: 1; scale: 1; translate: 0; } .tip.instant { transition-duration: 0ms; }
+
+  /* ============ 8 · toast stack ============ */
+  .toasts { position: fixed; right: 20px; bottom: 20px; width: 340px; height: 120px; z-index: 20; pointer-events: none; }
+  .toast { position: absolute; right: 0; bottom: 0; width: 100%; display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: start; padding: 14px; border-radius: calc(var(--r) + 2px);
+    background: var(--raised); box-shadow: var(--shadow); font-size: 15px; pointer-events: auto; transform-origin: 50% 100%;
+    translate: 0 calc(var(--i) * -10px); scale: calc(1 - var(--i) * .05); opacity: calc(1 - var(--i) * .25); transition: translate 400ms var(--drawer), scale 400ms var(--drawer), opacity 300ms; }
+  .toasts:hover .toast { translate: 0 calc(var(--i) * -100% - var(--i) * 8px); scale: 1; opacity: 1; }  /* hover: the stack opens into a list */
+  .toast iconify-icon { color: var(--good); font-size: 20px; } .toast b { font-weight: 600; display: block; } .toast small { color: var(--ink-2); font-size: 14px; }
+  .toast button { border: 0; background: none; color: var(--ink-3); cursor: pointer; padding: 2px; border-radius: 6px; }
+
+  /* ============ 9 · card stack ============ */
+  .deck { position: relative; height: 250px; touch-action: pan-y; } .card { position: absolute; inset: 0 0 26px; border-radius: calc(var(--r) + 6px); padding: 20px; display: grid; align-content: space-between;
+    color: #fff; background: var(--c); box-shadow: 0 1px 2px rgb(0 0 0 / .1), 0 14px 30px -14px rgb(0 0 0 / .45); user-select: none; cursor: grab; will-change: transform;
+    transform: translate3d(var(--dx, 0px), calc(var(--depth) * 13px), 0) rotate(var(--rot, 0deg)) scale(calc(1 - var(--depth) * .06));
+    transition: transform 420ms var(--out), opacity 300ms; } .card.drag { transition: none; cursor: grabbing; }
+  .card b { font-size: 22px; letter-spacing: -.02em; font-weight: 600; } .card small { opacity: .8; font-size: 14px; }
+  .deck-actions { display: flex; gap: 8px; }
+
+  /* ============ 10 · field ============ */
+  .field { display: grid; gap: 6px; width: 100%; } .field label { font-weight: 500; font-size: 15px; }
+  .field input { height: 44px; padding-inline: 14px; border: 0; border-radius: var(--r); background: var(--raised); box-shadow: inset 0 0 0 1px rgb(20 22 26 / .45); transition: box-shadow var(--t-hover); }
+  .field input:focus { outline: 2px solid var(--ink); outline-offset: 1px; } .field small { font-size: 14px; line-height: 20px; min-height: 20px; color: var(--ink-2); }
+  .field input[aria-invalid=true] { box-shadow: inset 0 0 0 1.5px var(--bad); animation: nudge 260ms var(--out); } .field input[aria-invalid=true] + small { color: var(--bad); }
+  @keyframes nudge { 30% { translate: -3px; } 60% { translate: 2px; } }
+  @media (prefers-reduced-motion: reduce) { .field input[aria-invalid=true] { animation: none; } }
+</style>
+
+<main>
+  <header>
+    <h1>Parts, built to be restyled</h1>
+    <p>The basics, done carefully. Change the tokens at the top of the file and every part changes brand. Use them to learn the behaviour, then build your own or restyle a headless library until it is yours.</p>
+  </header>
+
+  <section>
+    <h2>Button</h2>
+    <div class="demo">
+      <button class="btn" data-demo="save"><span class="label">Save changes</span><span data-state="loading"><i class="spin"></i></span><span data-state="done"><iconify-icon icon="ph:check-bold"></iconify-icon>Saved</span></button>
+      <button class="btn soft">Cancel</button><button class="btn quiet">Skip</button>
+      <button class="btn soft icon" aria-label="Archive" data-tip="Archive  E"><iconify-icon icon="ph:archive"></iconify-icon></button>
+      <button class="btn soft icon" aria-label="Share" data-tip="Share"><iconify-icon icon="ph:export"></iconify-icon></button>
+      <button class="btn danger sm">Delete order</button>
+    </div>
+    <p class="why"><b>Press</b> answers on pointer-down with a 3% shrink in 100 ms, so the hand feels heard before the network answers. <b>Loading</b> keeps the width: the label, spinner and "Saved" share one grid cell and cross-fade with a 3px blur that hides the seam. A button that changes width makes the layout jump under the cursor. <b>Hover</b> exists only where hover exists. Hover the two icon buttons: the first tooltip waits, the second is instant.</p>
+  </section>
+
+  <section>
+    <h2>Menu</h2>
+    <div class="demo"><button class="btn soft" popovertarget="m1" aria-haspopup="menu"><span class="label">Order 1184 <iconify-icon icon="ph:caret-down"></iconify-icon></span></button></div>
+    <div class="float menu" id="m1" popover role="menu" aria-label="Order 1184">
+      <i class="hl"></i>
+      <button role="menuitem"><iconify-icon icon="ph:pencil-simple"></iconify-icon>Rename<kbd>R</kbd></button>
+      <button role="menuitem"><iconify-icon icon="ph:copy"></iconify-icon>Duplicate<kbd>D</kbd></button>
+      <button role="menuitem"><iconify-icon icon="ph:printer"></iconify-icon>Print the label<kbd>P</kbd></button>
+      <hr>
+      <button role="menuitem" class="bad"><iconify-icon icon="ph:trash"></iconify-icon>Cancel order</button>
+    </div>
+    <p class="why">It grows <b>from the trigger</b> (origin set by script) in 180 ms and closes in 126. <b>One highlight</b> slides between items instead of each item lighting up. Fixed icon column, shortcuts in their own column, the destructive item last and in words. Arrow keys, Home and End move focus, Escape closes and focus returns to the button. The Popover API puts it on the top layer and closes it on an outside click for free.</p>
+  </section>
+
+  <section>
+    <h2>Select</h2>
+    <div class="demo"><button class="trigger" id="s1" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="s1l s1"><span id="s1v">Day</span><iconify-icon icon="ph:caret-down"></iconify-icon></button><span id="s1l" hidden>Range</span></div>
+    <div class="float list" id="l1" popover role="listbox" aria-labelledby="s1l" tabindex="-1">
+      <div role="option" aria-selected="true">Day<iconify-icon icon="ph:check"></iconify-icon></div><div role="option" aria-selected="false">Week<iconify-icon icon="ph:check"></iconify-icon></div>
+      <div role="option" aria-selected="false">Month<iconify-icon icon="ph:check"></iconify-icon></div><div role="option" aria-selected="false">Quarter<iconify-icon icon="ph:check"></iconify-icon></div><div role="option" aria-selected="false">Year<iconify-icon icon="ph:check"></iconify-icon></div>
+    </div>
+    <p class="why">The list is as wide as its trigger and opens <b>where the eye already is</b>. Typing a letter jumps to the option, so "m" goes to Month. The check grows in rather than appearing, so the choice is confirmed in the corner of the eye. For long lists or plain forms, a native <code>&lt;select&gt;</code> is still the best select: restyle its box and keep it.</p>
+  </section>
+
+  <section>
+    <h2>Segmented control and tabs</h2>
+    <fieldset class="seg" aria-label="Range"><label>Day<input type="radio" name="r" checked></label><label>Week<input type="radio" name="r"></label><label>Month<input type="radio" name="r"></label></fieldset>
+    <div><div class="tabs" role="tablist" aria-label="Order"><button role="tab" aria-selected="true">Pieces</button><button role="tab" aria-selected="false" tabindex="-1">Firing</button><button role="tab" aria-selected="false" tabindex="-1">Notes from the studio</button><i class="bar"></i></div>
+      <p class="panel-text" role="tabpanel">Three items, 84 pieces, two thrown again after the bisque.</p></div>
+    <p class="why"><b>The thumb is one object that travels</b>, so the eye follows the change instead of searching for it. The segmented control has no JS at all: radio inputs plus <code>:has()</code>. The tab bar moves by transform only, translate and scaleX, so nothing is laid out again on each frame.</p>
+  </section>
+
+  <section>
+    <h2>Switch and accordion</h2>
+    <div class="row"><span id="sw1">Email me when a firing ends</span><button class="switch" role="switch" aria-checked="true" aria-labelledby="sw1"></button></div>
+    <div class="row"><span id="sw2">Show prices with tax</span><button class="switch" role="switch" aria-checked="false" aria-labelledby="sw2"></button></div>
+    <div class="acc">
+      <div><button aria-expanded="false">What if a piece cracks?<iconify-icon icon="ph:plus"></iconify-icon></button><div class="body"><div><p>We throw it again and ship it with the next firing. You are told the new date the same day.</p></div></div></div>
+      <div><button aria-expanded="false">Can I pick up at the studio?<iconify-icon icon="ph:plus"></iconify-icon></button><div class="body"><div><p>Yes, Tuesday to Saturday from 10 to 18. Bring the order number.</p></div></div></div>
+    </div>
+    <p class="why">Press and hold the switch: the thumb <b>stretches toward where it is going</b> before it gets there. That is anticipation, the oldest animation principle, at 100 ms. The accordion animates a grid row from <code>0fr</code> to <code>1fr</code>, the real height, with no measured pixels. Its text arrives 60 ms after the box, so the box leads and the content follows.</p>
+  </section>
+
+  <section>
+    <h2>Toasts</h2>
+    <div class="demo"><button class="btn soft" id="toast-go"><span class="label">Mark as packed</span></button></div>
+    <p class="why">Toasts <b>stack</b> like cards: the newest in front, older ones smaller behind it. Hover opens the stack into a list and pauses the timers, so nobody loses a message while reading. Enter uses a drawer curve (400 ms). It is announced politely to screen readers. Use a toast only for things that leave the screen; a change you can already see needs no toast.</p>
+  </section>
+
+  <section class="wide">
+    <h2>Card stack</h2>
+    <div style="display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:28px;align-items:center" class="stackwrap">
+      <div><div class="deck" id="deck" aria-live="polite"></div><div class="deck-actions"><button class="btn soft sm" data-deck="keep"><span class="label">Keep</span></button><button class="btn soft sm" data-deck="skip"><span class="label">Skip</span></button></div></div>
+      <p class="why" style="border:0;padding:0">Drag the top card. It follows the hand <b>1:1 from the grab point</b> and leans slightly with the distance. Let go: the release speed decides the result, not only the distance. A fast short flick throws the card, a slow long drag snaps it back. The card underneath rises as soon as you start dragging, so the next thing is already on its way. The buttons do the same without a pointer: no gesture should be the only way.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Field</h2>
+    <div class="field"><label for="mail">Work email</label><input id="mail" type="email" autocomplete="email" aria-describedby="mh"><small id="mh" aria-live="polite">We send the firing date here.</small></div>
+    <p class="why"><b>Late to complain, early to forgive</b>: it checks on blur and clears the error while you type. The message line is reserved, so nothing jumps. The error is said in words with the fix, never only in red. The 3px nudge is the only playful motion here, and it disappears with reduced motion.</p>
+  </section>
+</main>
+<div class="toasts" aria-live="polite"></div>
+<div class="tip" role="tooltip" id="tip"></div>
+
+<script>
+/* ---------- shared: place a popover under its trigger, origin at the trigger ---------- */
+function place(pop, trigger, gap = 6) {
+  const r = trigger.getBoundingClientRect(), w = pop.offsetWidth || 240, h = pop.offsetHeight || 200;
+  const x = Math.max(8, Math.min(r.left, innerWidth - w - 8)), below = r.bottom + gap + h < innerHeight || r.top < h;
+  pop.style.left = x + 'px'; pop.style.top = below ? r.bottom + gap + 'px' : ''; pop.style.bottom = below ? '' : innerHeight - r.top + gap + 'px';
+  pop.style.setProperty('--ox', r.left + r.width / 2 - x + 'px'); pop.style.setProperty('--oy', below ? '0px' : '100%');
+}
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- button: idle -> loading -> done -> idle ---------- */
+document.querySelector('[data-demo=save]').addEventListener('click', (e) => {
+  const b = e.currentTarget; if (b.dataset.s) return;
+  b.dataset.s = 'loading'; b.setAttribute('aria-disabled', 'true'); b.setAttribute('aria-busy', 'true');
+  setTimeout(() => { b.dataset.s = 'done'; b.removeAttribute('aria-busy'); setTimeout(() => { delete b.dataset.s; b.removeAttribute('aria-disabled'); }, 1400); }, 1100);
+});
+
+/* ---------- menu ---------- */
+const menu = document.querySelector('#m1'), mt = document.querySelector('[popovertarget=m1]'), items = [...menu.querySelectorAll('[role=menuitem]')], hl = menu.querySelector('.hl');
+const light = (el) => { if (!el) { menu.classList.remove('lit'); return; } menu.style.setProperty('--y', el.offsetTop + 'px'); menu.classList.add('lit'); };
+menu.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') { place(menu, mt); menu.classList.remove('lit'); hl.style.transition = 'none'; } });
+menu.addEventListener('toggle', (e) => { if (e.newState === 'open') { items[0].focus({ preventScroll: true }); requestAnimationFrame(() => { hl.style.transition = ''; }); } else mt.focus(); });
+items.forEach((it) => { it.addEventListener('pointerenter', () => it.focus({ preventScroll: true })); it.addEventListener('focus', () => light(it)); it.addEventListener('click', () => menu.hidePopover()); });
+menu.addEventListener('pointerleave', () => { light(null); });
+menu.addEventListener('keydown', (e) => { const i = items.indexOf(document.activeElement), n = items.length;
+  const k = { ArrowDown: (i + 1) % n, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key]; if (k !== undefined) { e.preventDefault(); items[k].focus(); } if (e.key === 'Tab') menu.hidePopover(); });
+
+/* ---------- select ---------- */
+const sel = document.querySelector('#s1'), list = document.querySelector('#l1'), opts = [...list.querySelectorAll('[role=option]')], val = document.querySelector('#s1v');
+let act = 0;
+const activate = (i) => { act = (i + opts.length) % opts.length; opts.forEach((o, j) => o.toggleAttribute('data-active', j === act)); opts[act].scrollIntoView({ block: 'nearest' }); };
+const choose = (i) => { opts.forEach((o, j) => o.setAttribute('aria-selected', j === i)); val.textContent = opts[i].textContent; list.hidePopover(); };
+sel.addEventListener('click', () => list.togglePopover());
+sel.addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); list.showPopover(); } });
+list.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') { list.style.setProperty('--w', sel.offsetWidth + 'px'); place(list, sel); } });
+list.addEventListener('toggle', (e) => { const open = e.newState === 'open'; sel.setAttribute('aria-expanded', open); if (open) { list.focus(); activate(opts.findIndex((o) => o.getAttribute('aria-selected') === 'true')); } else sel.focus(); });
+opts.forEach((o, i) => { o.addEventListener('pointermove', () => act !== i && activate(i)); o.addEventListener('click', () => choose(i)); });
+list.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') activate(act + 1); else if (e.key === 'ArrowUp') activate(act - 1); else if (e.key === 'Home') activate(0); else if (e.key === 'End') activate(opts.length - 1);
+  else if (e.key === 'Enter' || e.key === ' ') choose(act); else if (e.key === 'Tab') list.hidePopover();
+  else if (e.key.length === 1) { const s = opts.findIndex((o, j) => j > act - 1 && o.textContent.toLowerCase().startsWith(e.key.toLowerCase())); const t = s >= 0 ? s : opts.findIndex((o) => o.textContent.toLowerCase().startsWith(e.key.toLowerCase())); if (t >= 0) activate(t === act ? opts.findIndex((o, j) => j > act && o.textContent.toLowerCase().startsWith(e.key.toLowerCase())) >= 0 ? opts.findIndex((o, j) => j > act && o.textContent.toLowerCase().startsWith(e.key.toLowerCase())) : t : t); }
+  else return; e.preventDefault();
+});
+
+/* ---------- tabs ---------- */
+const tabs = [...document.querySelectorAll('[role=tab]')], bar = document.querySelector('.tabs .bar'), copy = ['Three items, 84 pieces, two thrown again after the bisque.', 'Glaze firing Thursday at 09:00, big kiln, cone 6.', 'Ingrid: same glaze batch as March, heavier speckle.'];
+const moveBar = (t) => { bar.style.setProperty('--x', t.offsetLeft + 'px'); bar.style.setProperty('--k', t.offsetWidth / 100); };
+tabs.forEach((t, i) => { t.addEventListener('click', () => pickTab(i)); t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) pickTab((i + d + tabs.length) % tabs.length, true); }); });
+function pickTab(i, focus) { tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; }); if (focus) tabs[i].focus(); moveBar(tabs[i]); document.querySelector('.panel-text').textContent = copy[i]; }
+document.fonts.ready.then(() => { bar.style.transition = 'none'; moveBar(tabs[0]); requestAnimationFrame(() => (bar.style.transition = '')); });
+addEventListener('resize', () => moveBar(tabs.find((t) => t.getAttribute('aria-selected') === 'true')));
+
+/* ---------- switch + accordion ---------- */
+document.querySelectorAll('.switch').forEach((s) => s.addEventListener('click', () => s.setAttribute('aria-checked', s.getAttribute('aria-checked') !== 'true')));
+document.querySelectorAll('.acc button').forEach((b) => { b.nextElementSibling.querySelector('div').inert = true;
+  b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', open); b.nextElementSibling.querySelector('div').inert = !open; }); });
+
+/* ---------- tooltip: first waits 500 ms, neighbours within 300 ms are instant ---------- */
+const tip = document.querySelector('#tip'); let showT = 0, warmUntil = 0;
+document.querySelectorAll('[data-tip]').forEach((el) => {
+  const show = () => { tip.textContent = el.dataset.tip; const r = el.getBoundingClientRect(); tip.style.left = r.left + r.width / 2 - tip.offsetWidth / 2 + 'px'; tip.style.top = r.top - tip.offsetHeight - 8 + 'px'; tip.classList.add('on'); };
+  el.addEventListener('pointerenter', () => { const warm = performance.now() < warmUntil; tip.classList.toggle('instant', warm); clearTimeout(showT); showT = setTimeout(show, warm ? 0 : 500); });
+  el.addEventListener('focus', () => { tip.classList.add('instant'); show(); });
+  const hide = () => { clearTimeout(showT); if (tip.classList.contains('on')) warmUntil = performance.now() + 300; tip.classList.remove('on'); };
+  el.addEventListener('pointerleave', hide); el.addEventListener('blur', hide); el.addEventListener('pointerdown', hide);
+});
+
+/* ---------- toasts ---------- */
+const box = document.querySelector('.toasts'); let n = 0;
+const restack = () => [...box.children].reverse().forEach((t, i) => { t.style.setProperty('--i', i); t.style.zIndex = 10 - i; t.hidden = i > 2; });
+function toast(title, sub) {
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status');
+  t.innerHTML = `<iconify-icon icon="ph:check-circle-fill"></iconify-icon><div><b>${title}</b><small>${sub}</small></div><button aria-label="Dismiss"><iconify-icon icon="ph:x" style="color:inherit;font-size:16px"></iconify-icon></button>`;
+  box.append(t); restack();
+  if (!reduce.matches) t.animate([{ translate: '0 110%', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 400, easing: 'cubic-bezier(.32,.72,0,1)' });
+  let left = 4000, start = performance.now(), timer;
+  const run = () => { start = performance.now(); timer = setTimeout(close, left); }, pause = () => { clearTimeout(timer); left -= performance.now() - start; };
+  const close = () => { clearTimeout(timer); const a = reduce.matches ? null : t.animate([{ opacity: 1 }, { opacity: 0, scale: .96 }], { duration: 200, easing: 'ease-in' }); const gone = () => { t.remove(); restack(); }; a ? (a.onfinish = gone) : gone(); };
+  t.querySelector('button').onclick = close; box.addEventListener('pointerenter', pause); box.addEventListener('pointerleave', run); run();
+}
+document.querySelector('#toast-go').addEventListener('click', () => toast(`Order ${1184 + n++} packed`, 'Café Lindqvist is told by email.'));
+
+/* ---------- card stack ---------- */
+const deck = document.querySelector('#deck'), data = [['Café Lindqvist', '40 espresso cups', '#2f5bff'], ['Hana Sato', 'Wedding set, 8 settings', '#17181a'], ['Mira Okafor', '12 breakfast bowls', '#b4532a'], ['Studio Ahn', 'Sample tiles', '#1d7a46'], ['Ruth Adeyemi', 'Planter, 30 cm', '#6b4bb8']];
+let pile = [];
+function deal() { deck.innerHTML = ''; pile = data.map(([a, b, c], i) => { const d = document.createElement('div'); d.className = 'card'; d.style.setProperty('--c', c); d.innerHTML = `<small>Order ${1201 + i}</small><div><b>${a}</b><br><small>${b}</small></div>`; deck.prepend(d); return d; }).reverse(); depth(); bind(); }
+function depth(lift = 0) { pile.forEach((c, i) => { c.style.setProperty('--depth', Math.max(0, Math.min(i, 3) - (i ? lift : 0))); c.style.opacity = i > 3 ? 0 : 1; c.style.zIndex = 99 - i; }); }
+function fling(dir) { const c = pile.shift(); if (!c) return; c.style.setProperty('--dx', dir * (deck.offsetWidth * 1.4) + 'px'); c.style.setProperty('--rot', dir * 18 + 'deg'); c.style.opacity = 0;
+  setTimeout(() => c.remove(), 420); depth(); bind(); if (!pile.length) setTimeout(deal, 600); }
+function bind() { const c = pile[0]; if (!c || c.bound) return; c.bound = true; let x0 = 0, x = 0, hist = [];
+  c.addEventListener('pointerdown', (e) => { c.setPointerCapture(e.pointerId); c.classList.add('drag'); x0 = e.clientX - x; hist = [[e.clientX, e.timeStamp]]; });
+  c.addEventListener('pointermove', (e) => { if (!c.classList.contains('drag')) return; x = e.clientX - x0; hist.push([e.clientX, e.timeStamp]); if (hist.length > 5) hist.shift();
+    c.style.setProperty('--dx', x + 'px'); c.style.setProperty('--rot', x / 22 + 'deg'); depth(Math.min(1, Math.abs(x) / 160)); });
+  const end = () => { if (!c.classList.contains('drag')) return; c.classList.remove('drag'); const [a, b] = [hist[0], hist[hist.length - 1]]; const v = (b[0] - a[0]) / Math.max(1, b[1] - a[1]); // px per ms
+    if (Math.abs(v) > .45 || Math.abs(x) > deck.offsetWidth * .45) fling(Math.sign(v || x)); else { x = 0; c.style.setProperty('--dx', '0px'); c.style.setProperty('--rot', '0deg'); depth(); } };
+  c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end); }
+document.querySelector('[data-deck=keep]').onclick = () => fling(1); document.querySelector('[data-deck=skip]').onclick = () => fling(-1);
+deal();
+
+/* ---------- field ---------- */
+const mail = document.querySelector('#mail'), hint = document.querySelector('#mh'), okText = hint.textContent;
+const check = () => { const bad = mail.value && !mail.validity.valid; mail.setAttribute('aria-invalid', !!bad); hint.textContent = bad ? 'Add the part after the @, like name@example.com.' : okText; };
+mail.addEventListener('blur', check); mail.addEventListener('input', () => mail.getAttribute('aria-invalid') === 'true' && check());
+</script>
+</html>

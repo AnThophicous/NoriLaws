@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mitti Attar</title>
+<!--
+  LIVING GRADIENT + LENS, earned by the subject.
+  Brief      A perfumer in Kannauj who distils the smell of first rain on dry clay. The visitor has never smelled it bottled.
+  Thought    You cannot show a smell. You can show oil moving in a warm vessel, slowly, with a bright crest where light bends.
+             The drop is the interface: it follows the hand and magnifies the field, like holding the vial to the light.
+  Trap       A mesh gradient with four brand colours. It has no light in it. A gradient becomes delicious because of the
+             CREST (a narrow bright band on the slope of the field), the dark it comes out of, and the grain on top.
+  Steal      domain warping, crest from the field's own derivative, OKLab palette with a true black, refracting drop.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+  :root { --ink: #fbf3e6; --edge: clamp(1.15rem, .6rem + 2.4vw, 3rem); --ease: cubic-bezier(.22, 1, .36, 1); }
+  * { box-sizing: border-box; margin: 0; } body { font: 400 1rem/1.4 "Rethink Sans", system-ui, sans-serif; color: var(--ink); background: #080605; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; } :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+  .hero { position: relative; isolation: isolate; height: max(36rem, 100svh); overflow: clip; padding: max(1.1rem, env(safe-area-inset-top)) var(--edge) var(--edge); display: grid; grid-template: auto 1fr auto / 1fr auto; }
+  .hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; } canvas[data-nogl] { background: radial-gradient(90% 120% at 30% 80%, #b5622f, #4a3b25 40%, #080605 75%); }
+  b { font-weight: 600; font-size: 1.2rem; letter-spacing: -.02em; } nav { display: grid; justify-items: end; gap: .2rem; font-size: .9375rem; } nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+  h1 { grid-column: 1 / -1; align-self: center; justify-self: center; text-align: center; max-width: 15ch; font-weight: 440; font-size: clamp(2.4rem, 1.2rem + 4.2vw, 5.6rem); line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+  p { max-width: 34ch; align-self: end; color: rgb(251 243 230 / .88); text-wrap: pretty; } .pill { align-self: end; --py: .7em; --px: 1.35em; display: inline-flex; white-space: nowrap; padding: var(--py) var(--px); border-radius: calc(var(--py) + .5lh); background: var(--ink); color: #241309; font-weight: 600; transition: scale .16s var(--ease); } .pill > span { margin-inline: calc((var(--py) + .5lh) * (1 - pi / 4)); } .pill:active { scale: .97; }
+  @media (max-width: 40rem) { .hero { grid-template: auto 1fr auto auto / 1fr auto; gap: 1rem 0; } p { grid-column: 1 / -1; } .pill { justify-self: start; } }
+</style>
+<header class="hero">
+  <canvas aria-hidden="true"></canvas>
+  <b>Mitti</b>
+  <nav aria-label="Main"><a href="#still">The still</a><a href="#clay">The clay</a><a href="#order">Order</a></nav>
+  <h1>The smell of rain on dry ground, bottled.</h1>
+  <p>Distilled in Kannauj from baked clay and sandalwood oil, in the two weeks before the monsoon.</p>
+  <a class="pill" href="#order"><span>Order the 2 ml vial</span></a>
+</header>
+<script src="lib/nori-gl.js"></script>
+<script>
+  NoriGL.mount(document.querySelector('canvas'), /* glsl */ `
+    float field(vec2 q, float t){ vec2 w = vec2(noise(q*1.1+vec2(0.,t)), noise(q*1.1+vec2(5.2,-t*.8))); w += .5*vec2(noise(q*2.2+3.*w+t*.6), noise(q*2.2+3.*w+8.3)); return noise(q*.9+1.75*w); }   // fbm of fbm = liquid
+    vec3 paint(vec2 q, float t){
+      float e = .012, f = field(q,t), fx = field(q+vec2(e,0.),t), fy = field(q+vec2(0.,e),t); vec3 n = normalize(vec3((f-fx)/e, (f-fy)/e, 1.35));
+      float b = .5+.5*sin(f*13.-.1); b *= sqrt(b); vec3 c = mixLab(uDeep, uMoss, smoothstep(.10,.52,b)); c = mixLab(c, uClay, smoothstep(.56,.96,b));   // bands of the field, not stops on a line
+      float lit = max(dot(n, normalize(vec3(-.55,.62,.55))), 0.); c *= .16+1.25*lit*lit;
+      c += uCrest*pow(max(dot(reflect(vec3(0.,0.,-1.),n), normalize(vec3(-.5,.6,.62))),0.), 22.)*.50*smoothstep(.15,.6,b);      // the crest: this is what makes it feel like light
+      return c; }
+    vec4 shade(vec2 uv, vec2 p){
+      float t = uTime*.05; vec2 q = rot(.5)*p*1.15; vec2 m = (uPtr-.5)*vec2(uRes.x/uRes.y,1.); if(uPtr==vec2(.5)) m = vec2(.36,.02); vec2 d = p-m; float R = .40, r = length(d);
+      vec3 c;
+      if(r<R){ float z = sqrt(R*R-r*r)/R; vec2 bend = d*(1.-pow(z,.55))*1.35; vec3 a = paint(rot(.5)*(p-bend)*1.15, t);       // the drop: bend more toward the rim
+        float rim = pow(1.-z,3.2); a = a*(1.-.62*rim) + uCrest*.34*rim*smoothstep(-.3,.9,dot(normalize(d),normalize(vec2(-.6,.75))));
+        c = mix(a, paint(q,t), smoothstep(R-.003,R,r)); }
+      else { c = paint(q,t); c *= 1.-.35*exp(-(r-R)*16.)*smoothstep(.6,-.6,dot(normalize(d),vec2(-.6,.75))); }
+      c *= mix(.30,1.,smoothstep(.0,.62,length(p*vec2(.52,1.5)))); c *= mix(.42,1.,smoothstep(1.,.80,uv.y)); c *= mix(.42,1.,smoothstep(0.,.34,uv.y+.5*smoothstep(.2,.7,uv.x))); c += (.42*c+.0025)*grain(gl_FragCoord.xy); return vec4(c,1.); }`,
+    { uniforms: { uDeep: '#0a0705', uMoss: '#3f5442', uClay: '#d27a45', uCrest: '#ffe2bd' }, live: true, pointer: true, dpr: 1, maxPixels: 9e5 });
+</script>
+</html>
