@@ -9,7 +9,7 @@ This module teaches three readings, in order:
 
 1. **Weight** (`01-weight.md`): what the eye sees first, measured and blurred, compared with what should be seen first.
 2. **Essential or heavy** (`02-essential.md`): for every element, does it meet the requirements? Cut what does not, keep what does, and never cut what the person needs to do their task.
-3. **Heroes** (`03-heroes.md`): four first screens the author collected, each read as a skeleton you can rebuild with the person's content, brand and stack.
+3. **Heroes** (`03-heroes.md`): five first screens the author collected, each read as a skeleton you can rebuild with the person's content, brand and stack.
 
 The laws behind the readings (`laws/`): 1 (the first glance is a verdict), 17 (if everything shouts, nothing is heard), 18 (three sizes, two big things), 21 (every element pays rent), 22 (minimal means few elements, not little meaning).
 </context>

@@ -25,3 +25,32 @@ No third-party artwork is included. Techniques were studied and rewritten; brand
 **Libraries and tools named in the code.** GSAP (with ScrollTrigger, SplitText, CustomEase), Lenis, three.js, React Three Fiber, drei, postprocessing, OGL, Curtains.js, glTF Transform, Motion, Rive, Spline, SplitType, Barba, Taxi, Matter.js, Rapier, @use-gesture, Tempus, Howler, React, Vite, Tailwind CSS, TypeScript, fontTools, Electron, Tauri. Versions are stated where they are used.
 
 **Typefaces in the examples.** Newsreader, Public Sans, Archivo, Bodoni Moda, Caveat, Geist, Onest, Figtree, Atkinson Hyperlegible Next, Big Shoulders Display, Literata and others from Google Fonts, under their open licences.
+
+## Observed sites (Awwwards study)
+
+- Garcy Studio, https://www.garcy.studio/, accessed 2026-12-06: observed for study; no assets reproduced
+- Monet 100, https://100yearsmonet.com, accessed 2026-12-06: observed for study; no assets reproduced
+- PDA Architecture, https://pda.archi/en, accessed 2026-12-06: observed for study; no assets reproduced
+- Kiss Branding, https://kissbranding.co.uk/, accessed 2026-12-06: observed for study; no assets reproduced
+- Casa Momo, https://www.casamomo.at/, accessed 2026-12-06: observed for study; no assets reproduced
+- Arc's Portfolio, https://www.arcmarumo.com/, accessed 2026-12-06: observed for study; no assets reproduced
+- Where Opportunity Takes Root, https://opportunity.waltonfamilyfoundation.org/, accessed 2026-12-06: observed for study; no assets reproduced
+- Prägen Hätlen, https://www.pragenhatlen.com/, accessed 2026-12-06: observed for study; no assets reproduced
+- Huxley Saga, https://www.huxleysaga.com/, accessed 2026-12-06: observed for study; no assets reproduced
+- Polpharma Biologics, https://www.polpharmabiologics.com/, accessed 2026-12-06: observed for study; no assets reproduced
+- Two26 Studio, https://two26.studio/, accessed 2026-12-06: observed for study; no assets reproduced
+- La boite à slides, https://laboiteaslides.fr/, accessed 2026-12-06: observed for study; no assets reproduced
+- Artemii Lebedev, https://artemiilebedev.com, accessed 2026-12-06: observed for study; no assets reproduced
+- 197 Historias Ilustradas, https://www.197historiasilustradas.com/, accessed 2026-12-06: observed for study; no assets reproduced
+- Carter Ogunsola, https://carterogunsola.com, accessed 2026-12-06: observed for study; no assets reproduced
+- PSP Production, https://productionportugal.com/, accessed 2026-12-06: observed for study; no assets reproduced
+- Sweet Tape, https://sweet-tape.com/, accessed 2026-12-06: observed for study; no assets reproduced
+- Bulletproof, https://www.wearebulletproof.com/, accessed 2026-12-06: observed for study; no assets reproduced
+- Santal Architecture, https://santalarch.com, accessed 2026-12-06: observed for study; no assets reproduced
+- Preymaker, https://preymaker.com/, accessed 2026-12-06: observed for study; no assets reproduced
+- Delta Cafes, https://deltacafes.com/en, accessed 2026-12-06: observed for study; no assets reproduced
+- AUGE Experience, https://auge-xp.com/, accessed 2026-12-06: observed for study; no assets reproduced
+- ZIRKA Interceptor, https://www.zrk.technology/, accessed 2026-12-06: observed for study; no assets reproduced
+- Extrafazant, https://www.extrafazant.nl/, accessed 2026-12-06: observed for study; no assets reproduced
+- Justin Jefferson, https://jjettas.com, accessed 2026-12-06: observed for study; no assets reproduced
+- ViV (artist management and production), https://vivmgmt.com/, accessed 2026-12-06: observed for study; no assets reproduced

@@ -6,6 +6,34 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+Work toward 1.1.0, driven by a real test on 2026-12-06: with the skill loaded, a weaker model asked nothing and built the cream and terminal generations at once; a stronger model interviewed the person, reviewed its own first draft and shipped.
+
+### Added
+
+- **A protocol in `SKILL.md`** that every agent reads: name the files read, interview before any code, bind the brand's colours as tokens, draft, review the draft in writing against `mind/disgust.md`, then deliver. Starting points when the person has not decided (dark theme, one accent, one family, light motion, the subject as hero), a rule for empty space, no invented facts, and five questions answered in writing before delivery.
+- **The intensity dial** (`Main.md`, `<intensity>`): Still, Light (the default), Guided and Cinematic. "Cinematic" or "Awwwards" now opens a question, not `island/` directly.
+- **Words that are directions, not ingredients** (`Main.md`, `<words>`): concentric, cinematic, minimal, dither, mono and expressive, with what each does not mean.
+- **The studio generation** (`mind/disgust.md`): the real failure, always paired with the authored answer from the same brief, and six new tells (invented numbers, decorative coordinates and status strips, rotating text rings, icon-in-a-card filler, a second accent from another colour family).
+- **The effect is the argument** (stage 09): five current hero patterns where the treatment proves the claim, read as moves to rebuild, with the line between data and costume for mono captions.
+- **A worked run** (`mind/worked-run.md`, always loaded): one request from the first reply to the delivery, with each visible step (the first reply and its interview, the decision record, the written review of the draft, the delivery) shown rejected and shipped.
+- **Stage 14d, code craft**: fourteen pairs of rejected and shipped code, from a div that pretends to be a button to a grid column that grows past a phone's edge, several of them caught while building this version's examples.
+- **Authority and grounding** (`Main.md`): which source wins when instructions disagree, what to do with a step that cannot be done, and quoting the line of the skill or of the person each decision rests on.
+- **No pill or badge above the headline, ever** (`SKILL.md`, `mind/disgust.md`, stages 09 and 12b), with a dot, a glow, a sparkle or a true sentence: struck out by the author on the first draft of `landing-atmosphere.html`.
+- **A fifth hero reference** (`read/03-heroes.md`): a sheet laid over a world, the author's example of the current web, rebuilt as `landing-atmosphere.html`.
+- **More of what looking finds** (`mind/seeing.md`): seven defects found by rendering this version's examples, and one the agent's own review missed.
+- **The eval** (`eval/`): 28 cases with facts, palettes, scripted answers and traps; `checks.mjs` (contrast measured on the pixels behind each line of text, overflow at 360, 390 and 1440, a pill above the headline, colours outside the brand, invented claims, motion under reduced motion, and the basics of stage 14d); `transcript.mjs` (files named, interview before code, recommendations, intensity asked, the written review, the five answers); a rubric of seven criteria with anchors; a calibrated blind judge; `report.mjs` with the release gate, including the gap between a weak and a strong model; a self-test; and `reviews/`, the author's verdicts as a database, each with the file where it became part of the skill.
+- **Examples**: `landing-atmosphere.html`, `hero-pixel-dissolve.html`, `cards-generated.html`, `logo-delivery.html`, `poster-system.html` and `app-glance-faces.html`, each checked with the eval at 360, 390 and 1440.
+- **Stage 08d, pixel field**, with the example `hero-pixel-field.html`: a grid whose cells come from the subject's rule, two or three inks, perfect squares, no words on the field, built once and then still.
+
+### Fixed
+
+- Defects the new eval found in the examples, each fixed and checked again: grey text under 4.5:1 on the drawn landscape of `landing-atmosphere.html` (the zones darkened in the picture itself), cream at partial opacity on rust in `cards-generated.html`, the note pane of `desktop-window.html` growing past its window on a phone instead of scrolling, an author's name at 90% opacity on a red cover in `palette.html`, and a spinner in `components.html` that kept turning under reduced motion.
+
+### Changed
+
+- Examples that show a rejected version on purpose mark it with `data-demo` (`CONTRIBUTING.md`, convention 4), and every example passes the page checks of the eval.
+- `mind/disgust.md` asks to read the generations twice: to learn the smell, and again in the review step beside the agent's own render.
+
 ## [1.0.0] - 2026-12-05
 
 First version of the skill.

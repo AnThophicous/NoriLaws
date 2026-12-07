@@ -49,9 +49,9 @@
   .row { display: grid; gap: 1px; padding: 8px 12px; border-radius: var(--r-row); font-size: 14px; }
   .row b { font-weight: 600; } .row span { color: var(--ink-2); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row[aria-current="true"] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
-  .main { display: flex; flex-direction: column; min-width: 0; }
+  .main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }   /* min-height: 0, or the note grows past the window instead of scrolling */
   .main .bar { justify-content: flex-end; border-bottom: 1px solid transparent; }
-  .note { padding: 18px 56px 40px; max-width: 70ch; overflow: auto; }
+  .note { padding: 18px 56px 40px; max-width: 70ch; overflow: auto; flex: 1; min-height: 0; }
   .note time { font-size: 13px; color: var(--ink-2); }
   .note h1 { font-size: 28px; font-weight: 600; letter-spacing: -.015em; margin: 6px 0 14px; }
   .note p { font-size: 16px; line-height: 1.6; margin: 0 0 14px; }
@@ -109,7 +109,7 @@
   <figure>
     <figcaption>Reject · three islands that do not belong to one window</figcaption>
     <div class="window">
-      <div class="islands">
+      <div class="islands" data-demo="rejected">
         <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
         <aside class="card side-card" aria-label="Notes (reject)">
           <input class="search" type="search" placeholder="Search notes" aria-label="Search notes (reject)">

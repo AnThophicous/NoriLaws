@@ -126,4 +126,8 @@ Newly means recent: older devices exist. Check before relying on this table; it 
 Put the approved concept and the build side by side, same width, same content. List the differences. Each is either announced with its reason or fixed. "The browser renders it differently" is not a reason.
 </fidelity>
 
+<code_craft>
+Before the visual review, read your own code against [14d, code craft](14d-code-craft.md): fourteen pairs of rejected and shipped code, from a div that pretends to be a button to a grid column that grows past the phone's edge. Write one line for each pair that applied.
+</code_craft>
+
 <gate>What did you run (build, types, lint, tests), open (which browsers), measure (which widths), use (which path, by keyboard)? What did you not?</gate>

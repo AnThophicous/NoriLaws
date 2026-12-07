@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lowmist</title>
+<!--
+  ATMOSPHERE AND A FRAMED SHEET: the current calm landing, done with reasons.
+  Brief    An overnight automation service for operations teams. The visitor runs a small operations team and
+           starts every morning with the same chores: reconciliations, stock counts, exports, invoice chasing.
+  Thought  The promise is a morning that is already done. Dawn over still water, mist on the pines, the first
+           warm light in the clouds: the hour before anyone arrives. So the picture is the world of the page,
+           and the claim names it: the work is finished before the mist lifts.
+  Layout   The landscape fills the window and stays fixed. The page is a sheet laid over it with a hairline edge:
+           in the first screen the sheet is clear and the world shows through; below, the sheet turns solid and
+           the world stays visible only around its edge. Centred headline, light weight with one bold phrase,
+           the category said in the first words under it (never in a pill above it), two actions, a quiet band
+           of what it runs, a two-column list, then the product.
+  Steal    the sheet over the world (a huge spread shadow darkens only what lies outside it); the calm zone
+           darkened in the picture itself; one warm colour taken from the sunrise and spent only on what waits for a person; a
+           quiet band under the hero that carries true content.
+  Trap     The same skeleton with a stock photo unrelated to the claim, a pill above the headline (with a
+           sparkle, or a small glowing dot: the first draft of this page had one and the author struck it out),
+           invented client logos and "Powered by AI". The band under the hero holds client logos only when the client gave them;
+           until then it says what the product does. The picture must be the claim's place, not a mood.
+  Note     The landscape is drawn in code from a seed (pines, ridges, mist, reflection), so the page has no
+           third-party image. With a real photograph, keep everything else and swap the drawing for it.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
+<style>
+  :root {
+    --ground: #0f1214; --sheet: #121618; --raise: #181d20; --line: rgb(255 255 255 / .09); --edge-line: rgb(255 255 255 / .16);
+    --ink: #eef0f1; --muted: #a9b1b5; --quiet: #8f989d; --warm: #eaa47c;
+    --pad: clamp(1.1rem, .4rem + 3.2vw, 3.5rem); --r: clamp(14px, 1.6vw, 22px);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--ground); color-scheme: dark; }
+  body { font: 400 1rem/1.5 Geist, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; padding: clamp(.6rem, 1.6vw, 1.6rem); }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; border-radius: 6px; }
+
+  /* The world: fixed behind everything. */
+  .world { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; display: block; }
+  .grain { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  @media (prefers-reduced-motion: no-preference) {
+    .mist { animation: drift 46s ease-in-out infinite alternate; }
+    .mist.slow { animation-duration: 70s; animation-direction: alternate-reverse; }
+  }
+  @keyframes drift { to { transform: translateX(-90px); } }
+
+  /* The sheet: clear in the first screen, solid below. The spread shadow dims only the world outside it. */
+  .sheet { max-width: 76rem; margin-inline: auto; border: 1px solid var(--edge-line); border-radius: var(--r); overflow: clip;
+           box-shadow: 0 0 0 100vmax rgb(6 9 11 / .38), 0 30px 80px rgb(0 0 0 / .45); }
+  .first { min-height: min(54rem, calc(100svh - 2 * clamp(.6rem, 1.6vw, 1.6rem))); display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr);   /* the column never grows to fit a long row */ padding: 1.1rem var(--pad) 0;
+           background: linear-gradient(to bottom, transparent 62%, rgb(15 18 20 / .75) 84%, var(--sheet)); }
+
+  nav { display: flex; align-items: center; gap: 1.5rem; font-size: .875rem; }
+  .brand { display: flex; align-items: center; gap: .55rem; font-weight: 600; letter-spacing: -.01em; margin-inline-end: auto; }
+  .brand svg { width: 26px; height: 26px; }
+  .links { display: flex; gap: 1.6rem; color: #c9cfd2; } .links a:hover, .links a[aria-current] { color: var(--ink); }
+  .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: 0 1.15rem; border-radius: 99px; font-weight: 500; font-size: .875rem; white-space: nowrap; transition: background .2s, color .2s, transform .2s; }
+  .pill:active { transform: scale(.98); }
+  .pill.light { background: #f3f4f4; color: #101315; } .pill.light:hover { background: #fff; }
+  .pill.dark { background: rgb(14 17 19 / .72); color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge-line); backdrop-filter: blur(8px); } .pill.dark:hover { background: rgb(14 17 19 / .9); }
+  .pill.small { min-height: 2.2rem; padding: 0 1rem; }
+  details.menu { display: none; position: relative; }
+  details.menu summary { list-style: none; cursor: pointer; } details.menu summary::-webkit-details-marker { display: none; }
+  details.menu div { position: absolute; right: 0; top: calc(100% + .5rem); display: grid; gap: .2rem; min-width: 12rem; padding: .5rem; border-radius: 14px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--line), 0 18px 40px rgb(0 0 0 / .5); z-index: 2; }
+  details.menu div a { padding: .6rem .75rem; border-radius: 9px; color: var(--muted); } details.menu div a:hover { background: rgb(255 255 255 / .05); color: var(--ink); }
+
+  .claim { align-self: center; justify-self: center; text-align: center; display: grid; justify-items: center; gap: 1.4rem; padding-block: 3rem 2rem; max-width: 52rem; }
+  h1 { font-weight: 300; font-size: clamp(2.4rem, 1.1rem + 4.6vw, 4.6rem); line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; text-shadow: 0 2px 30px rgb(10 14 16 / .35); }
+  h1 b { font-weight: 600; }
+  .claim p { max-width: 34rem; color: #e1e6e8; font-size: clamp(1rem, .95rem + .25vw, 1.125rem); text-wrap: pretty; }
+  .actions { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; margin-top: .4rem; }
+  .actions .pill { min-height: 2.9rem; padding: 0 1.4rem; font-size: .9375rem; }
+
+  /* The quiet band: what runs every night, set like a row of logos would be, because it is true. */
+  .band { display: flex; align-items: center; gap: clamp(1rem, 3vw, 3rem); padding: 1.6rem 0 2.2rem; border-top: 1px solid var(--line); color: var(--quiet); font-size: .875rem; overflow-x: auto; scrollbar-width: none; }
+  .band b { color: var(--muted); font-weight: 500; white-space: nowrap; } .band span { white-space: nowrap; }
+
+  main { background: var(--sheet); padding: 0 var(--pad) clamp(3rem, 6vw, 6rem); }
+  .list { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 24rem); justify-content: center; column-gap: clamp(2rem, 6vw, 6rem); row-gap: 1.8rem; padding-block: clamp(3rem, 7vw, 6.5rem); }
+  .list h2 { font-weight: 400; font-size: 1.125rem; line-height: 1.3; letter-spacing: -.01em; }
+  .list p { color: var(--muted); font-size: .9375rem; }
+
+  .kicker { color: var(--quiet); font-size: .8125rem; display: flex; align-items: center; gap: .5rem; } .kicker::before { content: ""; width: 14px; height: 1px; background: var(--quiet); }
+  h2 { font-weight: 400; font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3rem); line-height: 1.08; letter-spacing: -.03em; margin: .7rem 0 .9rem; text-wrap: balance; }
+  .lead { color: var(--muted); max-width: 30rem; }
+  .cards { display: grid; grid-template-columns: 1fr 1.7fr 1fr; gap: 1rem; margin-top: 2.6rem; }
+  .card { border-radius: 18px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--line); padding: .55rem; display: grid; grid-template-rows: 1fr auto; }
+  .screen { border-radius: 13px; background: #0d1012; box-shadow: inset 0 0 0 1px var(--line); padding: 1rem; min-height: 15rem; position: relative; overflow: hidden; font-size: .8125rem; }
+  .card h3 { font-weight: 500; font-size: .9375rem; margin: 1rem .6rem .25rem; } .card > div > p { color: var(--muted); font-size: .8125rem; margin: 0 .6rem .7rem; }
+  .run { display: grid; gap: .1rem; } .run header, .note header { display: flex; justify-content: space-between; color: var(--quiet); margin-bottom: .6rem; }
+  .run div { display: grid; grid-template-columns: 2.6rem 1fr auto; gap: .5rem; padding: .42rem .3rem; border-radius: 7px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .run div em { font-style: normal; color: var(--quiet); } .run div.hold { color: var(--ink); background: rgb(234 164 124 / .08); } .run div.hold em { color: var(--warm); }
+  .screen.glow::after { content: ""; position: absolute; inset: auto -30% -50% 10%; height: 70%; background: radial-gradient(closest-side, rgb(234 164 124 / .16), transparent); pointer-events: none; }
+  .note article { background: #151a1d; border-radius: 12px; padding: 1rem 1.1rem; box-shadow: inset 0 0 0 1px var(--line); max-width: 30rem; }
+  .note article p { font-size: .9375rem; line-height: 1.55; color: #dde2e4; } .note article p + p { margin-top: .6rem; color: var(--muted); font-size: .875rem; }
+  .note .row { display: flex; gap: .5rem; margin-top: 1rem; } .note .row span { padding: .35rem .8rem; border-radius: 99px; font-size: .8125rem; background: rgb(255 255 255 / .06); } .note .row span:first-child { background: #f3f4f4; color: #101315; }
+  .handoff svg { width: 100%; height: 100%; position: absolute; inset: 0; }
+
+  .close { text-align: center; padding-top: clamp(4rem, 9vw, 8rem); display: grid; justify-items: center; gap: 1rem; }
+  footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: clamp(3rem, 7vw, 6rem); padding-top: 1.4rem; color: var(--quiet); font-size: .8125rem; }
+  footer nav { gap: 1.2rem; }
+
+  @media (max-width: 56rem) { .cards { grid-template-columns: 1fr; } .list { grid-template-columns: 1fr; row-gap: .4rem; } .list p { margin-bottom: 1.2rem; } }
+  @media (max-width: 46rem) {
+    .links, nav > .pill { display: none; } details.menu { display: block; }
+    .first { min-height: auto; } .claim { padding-block: 5.5rem 4rem; }
+    .band { flex-wrap: wrap; gap: .5rem 1.2rem; } .band b { flex-basis: 100%; }   /* the phone wraps the band instead of cutting it */
+  }
+</style>
+
+<svg class="world" id="world" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="sheet">
+  <header class="first">
+    <nav aria-label="Main">
+      <a class="brand" href="#" aria-label="Lowmist, home">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 16a9 9 0 0 1 18 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M2 20h22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        Lowmist
+      </a>
+      <div class="links"><a href="#" aria-current="page">Product</a><a href="#night">How a night runs</a><a href="#">Pricing</a><a href="#">Security</a></div>
+      <a class="pill dark small" href="#">Sign in</a>
+      <details class="menu"><summary class="pill dark small">Menu</summary><div><a href="#">Product</a><a href="#night">How a night runs</a><a href="#">Pricing</a><a href="#">Security</a><a href="#">Sign in</a></div></details>
+    </nav>
+
+    <div class="claim">
+      <h1>Routine work, finished <b>before the mist lifts</b></h1>
+      <p>Overnight automation for operations teams. Lowmist runs the reconciliations, counts and exports you repeat every morning, and leaves one short note of what changed.</p>
+      <div class="actions"><a class="pill light" href="#">Book a demo</a><a class="pill dark" href="#">Start a free trial</a></div>
+    </div>
+
+    <div class="band" aria-label="What Lowmist runs overnight"><b>Runs every night</b><span>Bank reconciliation</span><span>Stock counts</span><span>Payroll export</span><span>Ticket triage</span><span>Invoice reminders</span><span>Supplier updates</span></div>
+  </header>
+
+  <main>
+    <section class="list" aria-label="What changes in your mornings">
+      <h2>Reconciles while the bank sleeps</h2><p>Statements are matched against your ledger at one in the morning, line by line, so the numbers agree before the first coffee.</p>
+      <h2>Hands off what needs a person</h2><p>Anything it cannot settle is held, explained in one sentence and sent to the one person who can decide.</p>
+      <h2>One note, not forty alerts</h2><p>At half past six you get a short note: what ran, what changed, what waits for you. Nothing else pings.</p>
+    </section>
+
+    <section id="night" aria-labelledby="night-h">
+      <span class="kicker">How a night runs</span>
+      <h2 id="night-h">Wake up to a short note.</h2>
+      <p class="lead">Every routine has a time, an owner and a rule for when to stop and ask. The rest is quiet.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="screen run glow" role="img" aria-label="A night's run: five routines, four done, one held for a person">
+            <header><span>Tonight</span><span>5 routines</span></header>
+            <div><span>01:04</span>Bank reconciliation<em>done</em></div>
+            <div><span>01:31</span>Stock counts<em>done</em></div>
+            <div><span>02:12</span>Payroll export<em>done</em></div>
+            <div class="hold"><span>03:40</span>Supplier invoices<em>held</em></div>
+            <div><span>04:05</span>Ticket triage<em>done</em></div>
+          </div>
+          <div><h3>Every routine on a clock</h3><p>Times, owners and the rule for stopping, in one list.</p></div>
+        </div>
+        <div class="card">
+          <div class="screen note" role="img" aria-label="The morning note: four routines ran, one invoice is held for approval">
+            <header><span>Morning note</span><span>06:30</span></header>
+            <article>
+              <p>Good morning. Four routines ran overnight and agree with yesterday. One needs you: an invoice from Bralto Supplies is 0.40 higher than its order, so I held it.</p>
+              <p>Approve it, or open it to see the two lines that differ.</p>
+              <div class="row"><span>Approve</span><span>Open invoice</span></div>
+            </article>
+          </div>
+          <div><h3>The only message you get</h3><p>Written like a colleague would, with the one decision first.</p></div>
+        </div>
+        <div class="card">
+          <div class="screen handoff" role="img" aria-label="Held items from three routines go to one person's inbox">
+            <svg viewBox="0 0 300 240" fill="none" aria-hidden="true">
+              <g stroke="rgb(255 255 255 / .16)" stroke-width="1.2"><path d="M96 52C170 52 150 120 214 120M96 120H214M96 188C170 188 150 120 214 120"/></g>
+              <path d="M96 188C170 188 150 120 214 120" stroke="#eaa47c" stroke-width="1.6"/>
+              <g font-family="Geist, sans-serif" font-size="12" fill="#a3abb0">
+                <rect x="16" y="38" width="80" height="28" rx="14" fill="#151a1d" stroke="rgb(255 255 255 / .1)"/><text x="56" y="56" text-anchor="middle">Stock</text>
+                <rect x="16" y="106" width="80" height="28" rx="14" fill="#151a1d" stroke="rgb(255 255 255 / .1)"/><text x="56" y="124" text-anchor="middle">Tickets</text>
+                <rect x="16" y="174" width="80" height="28" rx="14" fill="#151a1d" stroke="#eaa47c" stroke-opacity=".5"/><text x="56" y="192" text-anchor="middle" fill="#eef0f1">Invoices</text>
+                <rect x="214" y="92" width="72" height="56" rx="12" fill="#151a1d" stroke="rgb(255 255 255 / .14)"/><text x="250" y="116" text-anchor="middle" fill="#eef0f1">Ana</text><text x="250" y="134" text-anchor="middle" font-size="10.5">1 waiting</text>
+              </g>
+            </svg>
+          </div>
+          <div><h3>Handed to one person</h3><p>Held items go to whoever owns the decision.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="close" aria-labelledby="close-h">
+      <h2 id="close-h">Start tonight.</h2>
+      <p class="lead">Choose one routine. It runs while you sleep, and the note is waiting in the morning.</p>
+      <div class="actions"><a class="pill light" href="#">Book a demo</a><a class="pill dark" href="#">Start a free trial</a></div>
+    </section>
+
+    <footer><span>Lowmist</span><nav aria-label="Footer"><a href="#">Privacy</a><a href="#">Security</a><a href="#">Status</a></nav></footer>
+  </main>
+</div>
+
+<script>
+/* The landscape, drawn once from a seed: sky with the first warm light, far hills, a shore of pines, mist,
+   still water with the reflection, and tall pines at the near edges. Same picture on every visit. */
+(() => {
+  let s = 20261206; const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const ridge = (base, amp, seeds) => (x) => base + seeds.reduce((y, [f, p, a]) => y + Math.sin(x * f + p) * a * amp, 0);
+  const seeds = (n) => Array.from({ length: n }, (_, i) => [0.002 * (i + 1) * (0.7 + rnd() * 0.6), rnd() * 6.3, 1 / (i + 1)]);
+
+  // A spruce: tiers that step out and back in, mirrored, so the silhouette has branches, not a triangle.
+  function pine(x, base, h, w) {
+    const n = Math.max(6, Math.min(24, Math.round(h / 20))), step = h / n, R = [], L = [];
+    for (let i = 1; i <= n; i++) {
+      const t = i / n, y = base - h + step * i, half = (w / 2) * Math.pow(t, .8);
+      const jr = .62 + rnd() * .6, jl = .62 + rnd() * .6, droop = step * (.15 + rnd() * .35);
+      const nr = .22 + rnd() * .3, nl = .22 + rnd() * .3;
+      R.push([x + half * nr, y - step * .55], [x + half * jr, y + droop - step * .3]);   // notch, then the drooping tip
+      L.push([x - half * nl, y - step * .55], [x - half * jl, y + droop - step * .3]);
+    }
+    const pts = [[x, base - h - step * .6], ...R, [x + w * .03, base + 2], [x - w * .03, base + 2], ...L.reverse()];   // the left side, climbed back up
+    return 'M' + pts.map(([a, b]) => a.toFixed(1) + ' ' + b.toFixed(1)).join('L') + 'Z';
+  }
+  function forest(line, x0, x1, hMin, hMax, gap) {
+    let d = ''; for (let x = x0; x < x1; x += gap * (.5 + rnd())) { const h = hMin + (hMax - hMin) * Math.pow(rnd(), 1.4); d += pine(x, line(x), h, h * (.32 + rnd() * .1)); }
+    return d;
+  }
+  const H = 720;                                                     // the waterline, low, so the words sit on sky and mist
+  const far = ridge(H - 80, 34, seeds(3)), mid = ridge(H, 8, seeds(4)), hill = (x) => mid(x) - 150 / (1 + Math.exp(-(x - 1330) / 85));
+  const midTrees = forest(hill, -20, 1620, 26, 78, 9);
+  const nearL = forest(() => 1010, -120, 260, 460, 820, 70), nearR = forest(() => 1010, 1430, 1700, 300, 560, 80);
+  const farPath = 'M0 ' + H + Array.from({ length: 33 }, (_, i) => `L${i * 50} ${far(i * 50).toFixed(1)}`).join('') + 'L1600 ' + H + 'Z';
+
+  document.getElementById('world').innerHTML = `
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b232a"/><stop offset=".38" stop-color="#36424c"/><stop offset=".6" stop-color="#7c878d"/></linearGradient>
+    <radialGradient id="sun" cx="1330" cy="250" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f2b38a" stop-opacity=".75"/><stop offset=".45" stop-color="#c98f78" stop-opacity=".28"/><stop offset="1" stop-color="#c98f78" stop-opacity="0"/></radialGradient>
+    <radialGradient id="calm" cx="800" cy="440" r="640" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0d1215" stop-opacity=".64"/><stop offset="1" stop-color="#0d1215" stop-opacity="0"/></radialGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f12" stop-opacity=".7"/><stop offset="1" stop-color="#0b0f12" stop-opacity="0"/></linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c777d"/><stop offset=".25" stop-color="#3b464d"/><stop offset="1" stop-color="#0c1013"/></linearGradient>
+    <filter id="b40" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="b14"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="b2"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <filter id="ripple"><feGaussianBlur stdDeviation="3 .6"/></filter>
+  </defs>
+  <rect width="1600" height="${H}" fill="url(#sky)"/>
+  <rect width="1600" height="${H}" fill="url(#sun)"/>
+  <g filter="url(#b40)">
+    <ellipse cx="420" cy="120" rx="520" ry="80" fill="#29333b"/><ellipse cx="1120" cy="150" rx="460" ry="70" fill="#3a4148"/>
+    <ellipse cx="1380" cy="290" rx="260" ry="46" fill="#f0b090" opacity=".55"/><ellipse cx="1180" cy="330" rx="200" ry="30" fill="#e6a183" opacity=".4"/>
+    <ellipse cx="900" cy="250" rx="420" ry="60" fill="#46505a" opacity=".85"/>
+  </g>
+  <path d="${farPath}" fill="#59656c" filter="url(#b2)"/>
+  <g class="mist slow"><rect x="-200" y="${H - 110}" width="2000" height="90" fill="#c9d0d3" opacity=".22" filter="url(#b40)"/></g>
+  <path d="${midTrees}" fill="#222b30"/>
+  <rect y="${H}" width="1600" height="${1000 - H}" fill="url(#lake)"/>
+  <g transform="translate(0 ${2 * H}) scale(1 -1)" opacity=".34" filter="url(#ripple)"><path d="${midTrees}" fill="#1a2227"/></g>
+  <g class="mist"><rect x="-200" y="${H - 50}" width="2000" height="110" fill="#d6dcde" opacity=".32" filter="url(#b40)"/><rect x="-200" y="${H + 70}" width="2000" height="60" fill="#c3cacd" opacity=".16" filter="url(#b40)"/></g>
+  <rect width="1600" height="1000" fill="url(#calm)"/>
+  <rect width="1600" height="220" fill="url(#top)"/>
+  <g fill="#0b0f12" filter="url(#b2)"><path d="${nearL}"/><path d="${nearR}"/></g>
+  <path d="M-10 1010 C 200 930 330 960 420 1010Z" fill="#090c0e"/>`;
+})();
+</script>

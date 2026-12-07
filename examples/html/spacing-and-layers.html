@@ -96,7 +96,7 @@ section > p { max-inline-size: 62ch; }
     <p>The menu has z-index 9999, but it lives inside a card that has a transform, so it can only compete inside that card. The next card, with z-index 1, covers it. The fix is not a bigger number: the menu goes to the top layer as a popover, above everything, with no z-index at all.</p>
     <div class="row">
       <div class="demo"><p class="t">Trapped</p>
-        <div class="cards" id="c-trap">
+        <div class="cards" id="c-trap" data-demo="rejected">
           <div class="card moved">Order #1184<div class="menu" id="c-menu">Menu with z-index 9999</div></div>
           <div class="card">Order #1185</div>
         </div>

@@ -8,6 +8,8 @@ Disgust is how a trained eye protects itself. A cook does not evaluate spoiled f
 Slop is not a style. **Slop is a probability.** It is any choice made because it was near: an element that has no reason to exist, or that does not fit the proposal and the branding. Before you add anything, `mind/editor.md` is the test. That is why a list of forbidden looks cannot save you: ban one and you slide to the next most likely thing, which becomes the new slop. You must learn to smell the absence of a decision, in whatever costume it wears.
 
 Aim the disgust at the work, never at the person who asked for it.
+
+Read the generations below twice. Once now, to learn the smell. Again in the review step of the protocol (SKILL.md, step 5), with your own render beside them. They describe what to find and remove; they are never a list of parts to build with. The authored answer is the part to remember: it closes the studio generation, and the table `same_skeleton_different_soul` gives it for the others.
 </context>
 
 <not_slop>
@@ -33,6 +35,14 @@ Why it is more dangerous: it has good manners. It was born from advice ("no grad
 Near-black, one acid green or vermilion accent, hairline grid, small monospace captions in capitals, "01 / 02 / 03", labels shaped like WORD, dash, fragment, crosshairs in the corners, a fake terminal typing on the right.
 
 Why it is revolting: it dresses as engineering. The crosshairs mark nothing, the numbers count nothing in sequence, the terminal runs nothing. Costume of rigour over the same absence.
+</generation>
+
+<generation n="studio" name="The studio one" observed="2026-12-06">
+Seen in a real test: an agent with this skill loaded, asked for a design studio's landing page, built generation 2 and generation 3 at once. Cream paper, the middle line of the headline in an italic serif of a dark green, an orange square as the full stop, a lime glow in one corner and a peach glow in the other, coordinates and "Agenda 2027" in mono capitals, a ring with two orbiting dots, a rotating circle of text saying scroll, and three invented numbers.
+
+Why it is revolting: four colours from four families, and none is the brand's. Every ornament is a word from this skill read as an ingredient: "concentric" became orbits, "technical" became coordinates, "grain" became glows. It asked no question and never looked at its draft.
+
+The authored answer, from the same brief on a model that interviewed the person for twelve minutes and reviewed its own first draft: a near-black field, one sans family in two tones of grey and white, the headline set huge and tight, "The essential takes shape." in two lines where the second line steps back in a lighter grey; one portrait the agent generated for this studio, in black and white, entering under the headline through a fade so text and image share one plane; a small caption naming the picture as a concept portrait; one action, filled, square. Nothing on the screen counts, orbits or glows. The colours are the brand's, the image has a subject, and the restraint is visibly chosen. That is what to remember.
 </generation>
 
 <generation n="4" name="Ours, if you are careless">
@@ -92,10 +102,10 @@ The research on creative advertising says it plainly. Smith and colleagues (2007
 </excess_is_not_slop>
 
 <tells>
-Smell for these in your own output. One can be a choice. Three together is a corpse.
+Smell for these in your own output. One can be a choice. Three together is a corpse. One of them is never a choice: the pill above the headline.
 
 - an eyebrow label above every heading, tracked capitals
-- a pill above the headline, with a dot, a sparkle or the word New
+- a pill or badge above the headline, with a dot (glowing or not), a sparkle, the word New, or even a true sentence. This one is banned outright, by the author, on 2026-12-06, after an agent placed one with a small orange glowing dot above a calm, well-made hero and it cheapened the whole first screen. The pill is the most copied part of the AI landing template; on the first line a visitor reads, it says "template" before the headline can say anything. What it wanted to say belongs in the headline or the line under it.
 - an arrow appended to a button or link
 - one word of the headline coloured, italic or underlined for no reason in the sentence
 - text filled with a gradient
@@ -110,6 +120,11 @@ Smell for these in your own output. One can be a choice. Three together is a cor
 - a fake terminal, fake browser bar, fake chart, fake code, fake status
 - emoji or sparkle as icon
 - "Trusted by" over logos nobody verified
+- numbers the person never gave you: projects, percentages, scores
+- coordinates, clocks, "now booking" strips and status lines with nothing to report
+- a ring of rotating text that says scroll or contact
+- an icon inside a card, placed to fill a gap
+- a second accent from another colour family (a lime glow beside green type)
 - copy that could be about anything (see stage 05)
 </tells>
 

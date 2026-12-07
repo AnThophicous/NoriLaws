@@ -17,7 +17,7 @@ The fillers agents reach for, why, and what to do instead:
 
 | The filler | Why the agent reaches for it | What it costs | When it belongs |
 |---|---|---|---|
-| **A pill above the headline** (a sparkle emoji and "New: AI-powered") | the hero felt empty | the first thing read says nothing; it looks like an ad (law 6) | real news with a date and a link: "Now booking January classes" |
+| **A pill above the headline** (a sparkle emoji and "New: AI-powered") | the hero felt empty | the first thing read says nothing; it looks like an ad (law 6) | nothing above the headline. Real news with a date goes in the headline itself, in the line under it, or as a plain line of text in the bar: "Now booking January classes", never in a pill |
 | **A row of statistics** (10K+, 99.9%, 50M+) | numbers look like proof | invented or vanity numbers; the visitor learns nothing about their own problem | real numbers the person can prove, that answer the visitor's question ("40 seconds to finish the form") |
 | **An icon tile above every feature** | each block needed "something visual" | the tiles are the same weight, so none leads; the icon repeats the heading | never as decoration; an icon only where it is recognised faster than the word (stage 08b) |
 | **Three identical cards** | content came in threes, or the template had three slots | equal weight, no order, harder to compare than a list | a set of different things, each an entry to more (`<cards>`) |
@@ -104,7 +104,7 @@ Measured on the example page at 1440: four classes as identical cards put the pr
 <pills_and_badges>
 - **A pill is a control first**: a filter chip, a segmented choice, a tag that can be removed, a status. Its shape says "you can press or toggle this".
 - **A badge marks a state that changed or matters**: new messages, sold out, a beta feature. On every item it means nothing (law 17).
-- **An announcement pill** above a headline needs news: a date, a fact, a link. "New: AI-powered everything" has none of them.
+- **No pill or badge above a headline, ever**, with a dot, a glow, a sparkle or a true sentence (`mind/disgust.md`, tells). News with a date and a link is written as plain text where it belongs: in the headline, the line under it, or the top bar.
 - **Never** a pill around a heading, a sentence, a price or a number to make it "pop": that is the rescue again.
 </pills_and_badges>
 

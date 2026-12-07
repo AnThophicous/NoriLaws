@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ember: glance faces</title>
+<!--
+  A SYSTEM OF SMALL SCREENS: one message each, one accent for all.
+  Brief    An assistant for the wrist. Each screen is seen for about two seconds, at arm's length, often while
+           walking. The person reads one thing and maybe presses one thing.
+  Thought  At two seconds there is room for one message. So every face has the same anatomy: a small context
+           line (when, where, what kind), the message set large, the unit or detail small, and at most one
+           control. One accent, a signal orange, means "this is the part that matters now", and nothing else
+           is coloured: not the icons, not the chrome, not the decoration.
+  Steal    one message per screen; huge type with small units; state carried by the accent alone; the same
+           three levels of text on every face, so twelve different screens read as one product.
+  Trap     A tiny dashboard on the wrist: four numbers, three colours, a chart, a badge. Or orange used for
+           decoration, so it stops meaning "now".
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&display=swap">
+<style>
+  :root { --board: #121212; --face: #000; --ink: #f5f4f2; --muted: #8b8a87; --dim: #3a3937; --now: #ff5b14; }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--board); color-scheme: dark; }
+  body { font: 500 1rem/1.2 "Inter Tight", system-ui, sans-serif; color: var(--ink); padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 3vw, 3rem); font-variant-numeric: tabular-nums; }
+  header { max-width: 64rem; margin: 0 auto 2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--muted); }
+  header b { color: var(--ink); font-weight: 600; }
+  .faces { max-width: 64rem; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.6rem, 1.4vw, 1rem); list-style: none; padding: 0; }
+  .face { aspect-ratio: 1 / 1.18; background: var(--face); border-radius: 22%/19%; padding: 9% 9% 8%; display: flex; flex-direction: column; container-type: inline-size; overflow: hidden; position: relative; }
+  .ctx { font-size: 7cqi; color: var(--muted); font-weight: 500; } .ctx.now { color: var(--now); }
+  .msg { font-size: 15cqi; font-weight: 700; line-height: .98; letter-spacing: -.035em; margin-top: 3cqi; }
+  .msg .q { color: var(--muted); font-weight: 600; } .msg em { font-style: normal; color: var(--now); }
+  .num { font-size: 30cqi; font-weight: 750; letter-spacing: -.05em; line-height: .9; margin-top: auto; } .num small { font-size: 9cqi; letter-spacing: 0; margin-left: 2cqi; font-weight: 600; }
+  .det { font-size: 7cqi; color: var(--muted); margin-top: 2.5cqi; }
+  .foot { margin-top: auto; }
+  .btn { display: flex; justify-content: center; align-items: center; height: 17cqi; border-radius: 99px; background: #262524; font-size: 8cqi; font-weight: 600; }
+  .btn.now { background: var(--now); color: #160700; }
+  .slide { height: 17cqi; border-radius: 99px; background: #2a1a12; position: relative; }
+  .slide i { position: absolute; right: 2cqi; top: 2cqi; width: 13cqi; height: 13cqi; border-radius: 50%; background: var(--ink); }
+  .slide i::after { content: ""; position: absolute; inset: 40% 30% 40% 28%; background: #000; clip-path: polygon(0 35%, 60% 35%, 60% 0, 100% 50%, 60% 100%, 60% 65%, 0 65%); }   /* drawn, not typed */
+  .bars { display: flex; align-items: end; gap: 2cqi; height: 26cqi; margin-top: auto; } .bars i { flex: 1; background: var(--dim); border-radius: 1.5cqi; } .bars i.now { background: var(--now); }
+  .seg { display: flex; gap: 1.2cqi; height: 7cqi; margin-top: 4cqi; } .seg i { flex: 1; background: var(--dim); border-radius: 1cqi; } .seg i.on { background: var(--now); }
+  .two { display: grid; gap: 4cqi; margin-top: 5cqi; font-size: 9.5cqi; font-weight: 600; line-height: 1.12; } .two span { display: block; font-size: 6cqi; color: var(--muted); margin-bottom: 1cqi; font-weight: 500; }
+  .two .them { color: var(--muted); } .caret { display: inline-block; width: 1.2cqi; height: 9cqi; background: var(--now); vertical-align: -1cqi; margin-left: 1cqi; }
+  .note { background: var(--ink); color: #000; border-radius: 6cqi; padding: 6cqi; margin-top: auto; font-size: 8.5cqi; font-weight: 700; } .note small { display: block; font-size: 6cqi; color: #555; font-weight: 500; margin: 1cqi 0 3cqi; } .note b { background: #000; color: #fff; font-size: 5.5cqi; padding: 1cqi 3cqi; border-radius: 99px; }
+  .check { list-style: none; padding: 0; margin-top: auto; display: grid; gap: 2.5cqi; font-size: 7.5cqi; } .check li { display: flex; gap: 3cqi; align-items: center; }
+  .check i { width: 7cqi; height: 7cqi; border-radius: 50%; box-shadow: inset 0 0 0 .8cqi var(--dim); flex: none; } .check li.done { color: var(--muted); text-decoration: line-through; } .check li.done i { background: var(--now); box-shadow: none; }
+  svg.art { width: 100%; height: auto; margin-top: auto; overflow: visible; }
+  @media (max-width: 50rem) { .faces { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+
+<header><span><b>Ember</b>, glance faces</span><span>Twelve screens, one anatomy: context, message, detail, at most one control. Orange means now.</span></header>
+<ol class="faces">
+  <li class="face"><span class="ctx">Next, 2:00 pm</span><p class="msg">Call the plumber</p><p class="det">About the boiler, 5 min</p><div class="foot"><div class="slide" aria-label="Slide to call"><i></i></div></div></li>
+  <li class="face"><span class="ctx">Last night</span><p class="msg"><span class="q">Slept</span> 7h 10m</p><p class="det">Deepest at 3:40 am</p><div class="bars" aria-hidden="true"><i style="height:30%"></i><i style="height:55%"></i><i class="now" style="height:100%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:25%"></i></div></li>
+  <li class="face"><span class="ctx">Balcony</span><p class="msg">Basil is <em>dry.</em></p><p class="det">Soil moisture 18%</p><div class="seg" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="foot"><span class="btn">Watered</span></div></li>
+  <li class="face"><span class="ctx now">Altitude, climbing</span><p class="num">1,482<small>m</small></p><p class="det">Up 310 m today</p></li>
+
+  <li class="face"><span class="ctx now">Zone 3, steady</span><p class="num">152<small>bpm</small></p><div class="bars" aria-hidden="true" style="height:22cqi;margin-top:5cqi"><i style="height:30%"></i><i style="height:50%"></i><i class="now" style="height:100%"></i><i style="height:50%"></i><i style="height:30%"></i></div></li>
+  <li class="face"><span class="ctx">Parked 40 min ago</span><p class="msg">Level 2, row C</p>
+    <svg class="art" viewBox="0 0 100 52" aria-hidden="true"><circle cx="50" cy="26" r="24" fill="none" stroke="#3a3937" stroke-width="1.2"/><path d="M50 26 L70 12" stroke="#ff5b14" stroke-width="1.6" stroke-dasharray="2 2"/><circle cx="50" cy="26" r="3" fill="#f5f4f2"/><circle cx="70" cy="12" r="3.4" fill="#ff5b14"/><text x="98" y="50" text-anchor="end" fill="#8b8a87" font-size="8" font-family="Inter Tight">85 m</text></svg></li>
+  <li class="face"><span class="ctx">Live captions</span><div class="two"><p class="them"><span>Ines</span>Can we ship the beta on Friday?</p><p><span>You</span>Only if QA signs off<i class="caret"></i></p></div></li>
+  <li class="face"><span class="ctx">Translate</span><div class="two"><p><span>English</span>Where is the ferry?</p><p class="them"><span>Portuguese</span>Onde fica o barco?</p></div></li>
+
+  <li class="face"><span class="ctx">Sunset</span><p class="msg">Golden hour <em>in 22 min</em></p>
+    <svg class="art" viewBox="0 0 100 40" aria-hidden="true"><path d="M8 36 Q50 -8 92 36" fill="none" stroke="#3a3937" stroke-width="1.2" stroke-dasharray="1.5 3"/><circle cx="78" cy="20" r="4.5" fill="#ff5b14"/><text x="8" y="40" fill="#8b8a87" font-size="7" font-family="Inter Tight">6:42 pm</text></svg></li>
+  <li class="face"><span class="ctx">Heard</span><p class="msg" style="font-size:10cqi;font-weight:600"><span class="q">"Remind me to buy coffee at six"</span></p><div class="note">Buy coffee<small>Today, 6:00 pm</small><b>Added</b></div></li>
+  <li class="face"><span class="ctx now">Running, 5 km plan</span><p class="num">23:12</p><p class="det">1.4 km to go</p><div class="foot" style="margin-top:4cqi"><span class="btn now">Stop</span></div></li>
+  <li class="face"><span class="ctx">Today</span><p class="num">4<small style="color:#8b8a87">/ 6</small></p><ul class="check"><li class="done"><i></i>Book dentist</li><li class="done"><i></i>Reply to Sam</li><li><i></i>Pick up keys</li></ul></li>
+</ol>

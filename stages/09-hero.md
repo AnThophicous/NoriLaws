@@ -56,8 +56,25 @@ Anything else must be evicted before it is added.
 What can give a hero life, when the subject asks: a reading that changes with the hand; the hour or weather of a real place; a word that behaves as it says; a photograph inside the sentence; a line that crosses two worlds; an object behind the letters; letters behind the landscape; a surface that opens at the cursor; the season in the colour; a sound that starts only when asked; the previous visitor's trace; a deadline that is real.
 </life>
 
+<the_effect_is_the_argument>
+The strongest heroes in current work share one move: the effect demonstrates the claim, so the visitor understands the product by looking at the treatment. Read these as patterns, seen on 2026-12-06 in a reel of recent landing pages; rebuild the move, never the page.
+
+| The claim | The treatment that proves it |
+|---|---|
+| a company that scans buildings to the millimetre | the building drawn as its own point cloud, with small captions that report real scan data |
+| solar panels by day, a battery by night | a switch between morning and night that changes the scene, so the claim happens under the visitor's hand |
+| what is inside a bag | the bag rendered as an X-ray, its contents visible through it |
+| one balm for every dry place on the body | the product at the centre, the words of the claim scattered around it like the places it goes |
+| an astronomy club that says "look up" | dark shapes that open the page onto a sky, as if the surface were a window |
+| a beauty brand whose face is its founder | the whole scene flooded in the brand's one colour (backdrop, satin, podium, clothing), the wordmark set huge behind her, her cut-out figure standing in front of the letters, a few soap bubbles at three depths, some sharp and some blurred |
+
+The flood works because the brand owns that colour in its market and repeats it on every product; flooding a page in a colour the brand does not own is a costume. The layering (letters at the back, the person in the middle, bubbles in front) gives depth without any 3D. It needs a real cut-out photograph of the real person; a stock model in front of a wordmark is the template, not the move.
+
+The same element can be data or costume. Small mono captions with real numbers are the product of a scanning company; the same captions with coordinates and "now booking" on a studio site are a costume (`mind/disgust.md`, the studio generation). Ask what the treatment proves. If the answer is "it looks premium", it proves nothing.
+</the_effect_is_the_argument>
+
 <closed_doors>
-Recognise and refuse: text left and card right; terminal typing; dashboard screenshot tilted in perspective; floating cards around a phone; rotating word in the headline; particle network; blurred orbs; gradient mesh with no subject; grid with a spotlight on the cursor; marquee of logos under two buttons; three statistics; stock team; globe with arcs; code window; "Trusted by"; badge with New.
+Recognise and refuse: text left and card right; terminal typing; dashboard screenshot tilted in perspective; floating cards around a phone; rotating word in the headline; particle network; blurred orbs; gradient mesh with no subject; grid with a spotlight on the cursor; marquee of logos under two buttons; three statistics; stock team; globe with arcs; code window; "Trusted by"; any pill or badge above the headline, with a dot, a glow, a sparkle, New or a true sentence (this one has no exception).
 If the subject truly needs one (a terminal tool may show a terminal), show the real thing doing real work, large, as the whole scene and not as an ornament beside the text.
 </closed_doors>
 

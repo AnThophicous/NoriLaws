@@ -63,6 +63,7 @@
   .btn[aria-disabled=true] { cursor: default; }
   .spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
   @keyframes spin { to { rotate: 1turn; } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; border-right-color: currentColor; opacity: .55; } }   /* still, and the label beside it says the state */
 
   /* ============ 2 · menu (dropdown) ============ */
   .float { position: fixed; inset: auto; margin: 0; border: 0; padding: var(--pad); border-radius: calc(var(--r) + var(--pad)); background: var(--raised); color: var(--ink); box-shadow: var(--shadow);

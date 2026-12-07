@@ -1,9 +1,9 @@
-# 03 · Heroes: four first screens, read as skeletons
+# 03 · Heroes: five first screens, read as skeletons
 
 <task>Choose the first-screen composition that fits the brief, from these references or from the person's own, and rebuild it with the person's content, brand and stack. Take the composition, never the subject, the words or the palette.</task>
 
 <context>
-The author collected these four first screens as references worth learning from. They are described here in words; no image of them is in this repository. Each is read the same way: what is on the screen, its skeleton, why it works, what to take, what to leave, when it fits. Each was then rebuilt with an invented business in `examples/html/hero-compositions.html`, so you can see the skeleton carry different content, and measured in Chromium.
+The author collected these five first screens as references worth learning from. They are described here in words; no image of them is in this repository. Each is read the same way: what is on the screen, its skeleton, why it works, what to take, what to leave, when it fits. Each was then rebuilt with an invented business in `examples/html/hero-compositions.html`, so you can see the skeleton carry different content, and measured in Chromium.
 
 Rebuilding a composition that fits, with the person's content, brand and stack, is craft. Pasting a reference's subject, words or palette is the failure (`Main.md`). And a reference is chosen after the brief, never before: the message, the brand and the one action decide which skeleton can carry them (stage 01, `mind/requirements.md`).
 
@@ -135,6 +135,38 @@ For any hero the person sends, write these six lines before you build anything:
 **Rebuilt as** a planning board for small newsrooms, "Plotline" (composition 4). Measured: every text from 6.81:1. On a phone the pill keeps the name, sign in and start; features and pricing move into the page.
 </reference>
 
+<reference n="5" name="A sheet laid over a world">
+**On the screen** (a software landing the author named, on 2026-12-06, the best example of the current web). A full-bleed photograph at dawn: a still lake, mist on dark pines, the first warm light in the clouds at the upper right. The page is a sheet laid over it, inset from the window by a margin and drawn only by a hairline edge with rounded corners. In the first screen the sheet is clear, so the photograph shows through; further down it turns solid near-black while the photograph stays visible around its edge. Top bar: a small mark on the left, plain links in the centre, two pill actions on the right. In the middle, a two-line headline in a light-weight geometric sans with one phrase in a heavier weight, a short muted line, a white filled pill and a dark pill beside it. Under the hero, where the picture fades into the dark, a quiet band of grey items. Below: a two-column list (short titles left, one sentence right) with generous space, then a heading and a row of cards that each show a piece of the real product.
+
+**Skeleton.**
+```
+┌ picture, dimmed outside the sheet ───────────────────┐
+│ ╭──────────────────────────────────────────────────╮ │
+│ │ mark        link link link link       (in)        │ │
+│ │           light-weight line one                  │ │
+│ │          HEAVIER PHRASE, LINE TWO                │ │
+│ │              muted sentence                      │ │
+│ │          (WHITE PILL) (dark pill)                │ │
+│ │ ───────────────────────────────────────────────  │ │
+│ │ quiet band:  item   item   item   item   item    │ │
+│ ├ the sheet turns solid ───────────────────────────┤ │
+│ │      title        one sentence                   │ │
+│ │      title        one sentence                   │ │
+│ ╰──────────────────────────────────────────────────╯ │
+└──────────────────────────────────────────────────────┘
+```
+
+**Why it works.** The photograph is the mood and the sentence is the message, as in reference 1, and the sheet adds a third thing: the page reads as an object resting on a place, so the place stays present all the way down without fighting the text (law 17). Weight contrast inside one family stresses a phrase without a second colour (06b). The white pill is the only light solid shape on a dark screen, so the action is found at once (laws 3, 25). Everything else is quiet grey: the band, the list, the card captions.
+
+**Take.** The sheet over the world: a margin, a hairline edge, a clear first screen and a solid body; the world dimmed outside the sheet (a large spread shadow does it); the headline in light weight with one heavier phrase; one light solid action and one dark one; a quiet band under the hero; the two-column list; cards that show the product working.
+
+**Leave.** The pines, the lake, the words, the logos. And two parts that look like design and are not: a pill above the headline (never, `mind/disgust.md`, tells) and client logos the person did not give (SKILL.md, facts). Without logos, the band says something true in the same quiet voice: what the product does, where it runs, who it is for.
+
+**Fits when** the promise has a place or an hour (calm, overnight, outdoors, far away, early), the person has or can generate one photograph of it, and the page must stay quiet enough to read. **Does not fit** a brand whose subject is the product itself (use reference 4), or a page where the photograph is chosen only for mood: then the sheet frames nothing.
+
+**Rebuilt as** an overnight automation service, "Routine work, finished before the mist lifts" (`examples/html/landing-atmosphere.html`): the landscape drawn in code from a seed, the category said in the first words under the headline, the band listing the routines it runs. Rendered at 1440, 390 and 360 and with reduced motion: no console errors, nothing past the right edge. Its first draft had a pill with a small glowing dot above the headline; the author struck it out, and that is why the pill is banned.
+</reference>
+
 <choosing>
 | The brief says | The visitor's first question | Start from |
 |---|---|---|
@@ -142,6 +174,7 @@ For any hero the person sends, write these six lines before you build anything:
 | a person's judgment; real artefacts exist | "How does this person think?" | 2, a desk of objects |
 | a place or a physical thing; a strong photograph exists | "Where, and do they know it?" | 3, a statement across the bottom of a place |
 | a product to understand; real screens exist | "What is it, and does it work?" | 4, the product in context |
+| a promise with a place or an hour; one strong photograph of it | "Will this make my days calmer?" | 5, a sheet laid over a world |
 | none of these fits | (whatever it is) | invent from the tension (stage 09), or read the person's own references |
 
 Every row has a condition about real material. If the material does not exist, the skeleton does not fit, however much the person likes the reference. Say so, and offer the one that fits what they have.

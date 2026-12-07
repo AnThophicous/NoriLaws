@@ -75,6 +75,8 @@ Code that was not run says so, as the mobile stage does for its SwiftUI and Comp
 
 Placeholders are visible: an HTML comment and a `data-placeholder` attribute on the element.
 
+Every example passes the page checks of the eval: `node eval/checks.mjs examples/html/<name>.html` with no fail (`eval/README.md`). A part that a teaching page shows wrong on purpose (a rejected version, a menu trapped in its stacking context, a pair measured below 4.5:1) carries `data-demo` on its container, so the checks leave it out; anything else that fails is fixed, not marked.
+
 ### 5. Quotes and sources
 
 Quote only what you have read, word for word, from the paper's abstract or the article, and put it in quotation marks. Work cited without a quote is cited for its well-known finding, and you say which. Never put words in a researcher's mouth.

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Varden: logo</title>
+<!--
+  DELIVERING A LOGO AS A LIVING PAGE, not as a zip of PNGs.
+  Brief    Varden makes trail markers and signage for hiking routes. The person needs to hand the new logo to
+           a printer, a web developer and a partner, each of whom needs different files and the same rules.
+  Thought  A varde is a cairn: stones stacked so the next walker finds the way. The mark is six square stones,
+           the top one set by hand, slightly off. Because the mark is made of one unit, every rule is said in
+           that unit: clear space is two stones, the smallest size is where one stone is still two pixels.
+  Layout   The lockup first, large, with its colour versions one press away. Then the brandmark and the
+           wordmark apart, clear space drawn over the mark, the small sizes at true pixels, the brand field
+           (the mark flat and white on the colour that carries the mood), and three misuses drawn, not described.
+  Steal    rules measured in the mark's own unit; a toggle per panel instead of four copies of every logo; a
+           real download made from the same geometry the page draws; the mark kept flat and one colour while
+           the field around it carries gradient and grain.
+  Trap     A gradient, a glow or an outline inside the mark "to make it modern". The atmosphere lives in the
+           field, never in the mark: the mark must survive a fax, an embroidery and a 16 pixel tab.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+  :root { --ground: #0e0f10; --panel: #17191a; --line: rgb(255 255 255 / .08); --ink: #eceeed; --muted: #959b9e; --signal: #ff5a1f; --edge: clamp(1rem, .3rem + 3vw, 3rem); }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--ground); color-scheme: dark; }
+  body { font: 400 .9375rem/1.5 "Instrument Sans", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; padding: var(--edge); }
+  .page { max-width: 70rem; margin: 0 auto; display: grid; gap: 1rem; }
+  header { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; padding: 1rem 0 1.5rem; }
+  header p { color: var(--muted); } h1 { font-weight: 600; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); letter-spacing: -.02em; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+  .panel { position: relative; border-radius: 14px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .art { display: grid; place-items: center; min-height: clamp(12rem, 24vw, 19rem); padding: 2.4rem 1.5rem; transition: background .25s, color .25s; }
+  .art.big { min-height: clamp(15rem, 34vw, 26rem); }
+  .art[data-v="color"] { background: #f1efe9; color: var(--signal); } .art[data-v="white"] { background: #121314; color: #fff; }
+  .art[data-v="black"] { background: #f1efe9; color: #111; } .art[data-v="reverse"] { background: var(--signal); color: #fff; }
+  .bar { position: absolute; inset: .75rem .75rem auto; display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  .tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; background: rgb(128 128 128 / .16); }
+  .tabs button { font: inherit; font-size: .75rem; border: 0; padding: .3rem .6rem; border-radius: 7px; background: none; color: inherit; opacity: .7; cursor: pointer; }
+  .tabs button[aria-pressed="true"] { background: rgb(255 255 255 / .9); color: #111; opacity: 1; }
+  .art[data-v="color"] ~ .bar, .art[data-v="black"] ~ .bar { color: #111; }
+  .dl { font: inherit; font-size: .75rem; border: 0; padding: .4rem .7rem; border-radius: 8px; background: rgb(128 128 128 / .2); color: inherit; cursor: pointer; }
+  .cap { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--muted); }
+  .cap b { color: var(--ink); font-weight: 500; }
+
+  .lockup { display: flex; align-items: center; gap: calc(1.06em * 2 / 3.5); font-size: clamp(2.6rem, 1.4rem + 4vw, 5.2rem); }
+  .lockup svg { height: 1.06em; width: auto; } .word { font-weight: 600; letter-spacing: -.035em; line-height: 1; }
+  .mark { width: clamp(5rem, 10vw, 7.5rem); height: auto; }
+  .clear { position: relative; padding: 0; } .clear svg { width: clamp(9rem, 18vw, 13rem); height: auto; overflow: visible; }
+  .sizes { display: flex; align-items: end; gap: 2rem; } .sizes figure { display: grid; justify-items: center; gap: .6rem; font-size: .75rem; color: var(--muted); }
+  .sizes svg { shape-rendering: crispEdges; }
+
+  /* The brand field: atmosphere around the mark, never inside it. */
+  .field { background: radial-gradient(60% 80% at 20% 15%, #ff7a3d 0%, transparent 60%), radial-gradient(70% 90% at 85% 80%, #6d1f12 0%, transparent 65%), radial-gradient(50% 60% at 70% 20%, #c2361a 0%, transparent 70%), #1c0d0a; color: #fff; }
+  .field::after { content: ""; position: absolute; inset: 0; opacity: .22; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .misuse .art { background: #f1efe9; color: var(--signal); min-height: 10rem; } .misuse .cap b { color: #ff8a63; }
+  .dl { white-space: nowrap; }
+  @media (max-width: 50rem) {
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .cap { flex-direction: column; gap: .2rem; }
+    .bar { flex-wrap: wrap; } .panel:has(.dl) .art { padding-top: 5.5rem; }   /* the version tabs and the download take two lines on a phone */
+  }
+</style>
+
+<div class="page">
+  <header><div><p>Varden, brand files</p><h1>Logo</h1></div><p>Updated with the person who owns the brand. Everything below is drawn from one geometry.</p></header>
+
+  <section class="panel" aria-label="Primary lockup">
+    <div class="art big" data-v="white"><div class="lockup" role="img" aria-label="Varden logo"><svg data-mark aria-hidden="true"></svg><span class="word">Varden</span></div></div>
+    <div class="bar"><div class="tabs" role="group" aria-label="Version"></div></div>
+    <div class="cap"><span><b>Primary lockup.</b> The mark stands a little taller than the capitals so both carry the same weight; the gap between them is two stones.</span><span>Use on screens and print</span></div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel" aria-label="Brandmark">
+      <div class="art" data-v="color"><svg class="mark" data-mark role="img" aria-label="Varden brandmark"></svg></div>
+      <div class="bar"><div class="tabs" role="group" aria-label="Version"></div><button class="dl" type="button">Download SVG</button></div>
+      <div class="cap"><span><b>Brandmark.</b> Six square stones; the top one set by hand, a little to the right.</span></div>
+    </section>
+    <section class="panel" aria-label="Wordmark">
+      <div class="art" data-v="black"><span class="word" style="font-size:clamp(2.6rem,1.6rem + 3vw,4.4rem)">Varden</span></div>
+      <div class="bar"><div class="tabs" role="group" aria-label="Version"></div></div>
+      <div class="cap"><span><b>Wordmark.</b> Files come outlined from the master, never as live text, which depends on installed fonts.</span></div>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="panel" aria-label="Clear space">
+      <div class="art clear" data-v="white"><svg data-clear role="img" aria-label="Clear space around the mark equals two stones on every side"></svg></div>
+      <div class="cap"><span><b>Clear space.</b> Two stones on every side. Nothing enters it: no type, no picture, no other logo, no edge of the screen.</span></div>
+    </section>
+    <section class="panel" aria-label="Smallest sizes">
+      <div class="art" data-v="white"><div class="sizes" data-sizes></div></div>
+      <div class="cap"><span><b>Smallest size.</b> 16 pixels, where each stone is still four or five pixels wide. Below that, use the wordmark alone.</span></div>
+    </section>
+  </div>
+
+  <section class="panel" aria-label="Brand field">
+    <div class="art big field"><svg class="mark" data-mark role="img" aria-label="The brandmark in white on the brand field" style="width:clamp(6rem,12vw,9rem)"></svg></div>
+    <div class="cap"><span><b>Brand field.</b> The mood lives here: warm light, deep red, grain. The mark on it is always flat and white.</span><span>Posters, covers, social</span></div>
+  </section>
+
+  <div class="grid3 misuse">
+    <section class="panel"><div class="art"><svg class="mark" data-mark data-misuse="gradient" aria-hidden="true"></svg></div><div class="cap"><span><b>Never</b> a gradient inside the mark.</span></div></section>
+    <section class="panel"><div class="art"><svg class="mark" data-mark data-misuse="outline" aria-hidden="true"></svg></div><div class="cap"><span><b>Never</b> as an outline.</span></div></section>
+    <section class="panel"><div class="art"><svg class="mark" data-mark data-misuse="glow" aria-hidden="true"></svg></div><div class="cap"><span><b>Never</b> with a glow or a shadow.</span></div></section>
+  </div>
+</div>
+
+<script>
+/* One geometry. A stone is 1 unit, the joint between stones a quarter unit. */
+const S = 1, J = .25, STONES = [[0, 2.5], [1.25, 2.5], [2.5, 2.5], [.625, 1.25], [1.875, 1.25], [1.6, 0]];
+const W = 3.5, H = 3.5;
+const rects = (fill = 'currentColor', extra = '') => STONES.map(([x, y]) => `<rect x="${x}" y="${y}" width="${S}" height="${S}" fill="${fill}" ${extra}/>`).join('');
+const markSVG = (fill) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">${rects(fill)}</svg>`;
+
+document.querySelectorAll('[data-mark]').forEach((svg) => {
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const m = svg.dataset.misuse;
+  if (m === 'gradient') svg.innerHTML = `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#c81d6b"/></linearGradient></defs>${rects('url(#g)')}`;
+  else if (m === 'outline') svg.innerHTML = rects('none', 'stroke="currentColor" stroke-width=".08"');
+  else if (m === 'glow') { svg.innerHTML = rects(); svg.style.filter = 'drop-shadow(0 0 6px #ff5a1f) drop-shadow(0 4px 10px rgb(0 0 0 / .4))'; svg.style.overflow = 'visible'; }
+  else svg.innerHTML = rects();
+});
+
+// Clear space: the mark with a dashed boundary two stones out, and one stone drawn as the measure.
+const c = document.querySelector('[data-clear]'), P = 2 * S;
+c.setAttribute('viewBox', `${-P} ${-P} ${W + 2 * P} ${H + 2 * P}`);
+c.innerHTML = `<rect x="${-P}" y="${-P}" width="${W + 2 * P}" height="${H + 2 * P}" fill="none" stroke="#ff5a1f" stroke-width=".03" stroke-dasharray=".12 .1"/>
+  <rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="rgb(255 255 255 / .25)" stroke-width=".02"/>
+  ${rects('#fff')}
+  <rect x="${-P}" y="${H / 2 - .5}" width="${S}" height="${S}" fill="#ff5a1f" opacity=".55"/><rect x="${-P + S}" y="${H / 2 - .5}" width="${S}" height="${S}" fill="#ff5a1f" opacity=".3"/>`;
+
+// Small sizes at true pixels: each stone snapped to whole pixels, the way the favicon is drawn.
+const sizes = document.querySelector('[data-sizes]');
+[16, 24, 32, 48].forEach((px) => {
+  const u = px / W, snap = (v) => Math.round(v * u);
+  sizes.insertAdjacentHTML('beforeend', `<figure><svg width="${px}" height="${px}" viewBox="0 0 ${px} ${px}" aria-hidden="true">${STONES.map(([x, y]) => `<rect x="${snap(x)}" y="${snap(y)}" width="${Math.max(2, snap(x + S) - snap(x))}" height="${Math.max(2, snap(y + S) - snap(y))}" fill="#fff"/>`).join('')}</svg><figcaption>${px} px</figcaption></figure>`);
+});
+
+// Version tabs per panel, and a real file from the same geometry.
+const VERSIONS = { color: 'Colour', white: 'White', black: 'Black', reverse: 'Reverse' };
+const FILL = { color: '#ff5a1f', white: '#ffffff', black: '#111111', reverse: '#ffffff' };
+document.querySelectorAll('.panel').forEach((panel) => {
+  const art = panel.querySelector('.art[data-v]'), tabs = panel.querySelector('.tabs'); if (!art || !tabs) return;
+  for (const [v, label] of Object.entries(VERSIONS)) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', String(art.dataset.v === v));
+    b.addEventListener('click', () => { art.dataset.v = v; tabs.querySelectorAll('button').forEach((o) => o.setAttribute('aria-pressed', String(o === b))); });
+    tabs.append(b);
+  }
+  panel.querySelector('.dl')?.addEventListener('click', () => {
+    const v = art.dataset.v, url = URL.createObjectURL(new Blob([markSVG(FILL[v])], { type: 'image/svg+xml' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: `varden-brandmark-${v}.svg` }); a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+});
+</script>

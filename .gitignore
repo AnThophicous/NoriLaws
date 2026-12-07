@@ -57,3 +57,7 @@ scratch/
 *.key
 .claude/settings.local.json
 .claude/worktrees/
+
+# Eval runs: generated pages, transcripts and screenshots stay out of the repository
+eval/runs/
+tools/color/learned/

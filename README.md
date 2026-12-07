@@ -154,13 +154,14 @@ Each law is a reason, not a style. It says what a person will see, read, find, f
 |---|---|
 | [`SKILL.md`](SKILL.md) | The entry point agents load: name, description, version. |
 | [`Main.md`](Main.md) | The router: the modes, the two gates, which stage for which request. |
-| [`mind/`](mind/) | How the agent thinks, in six short files: [identity](mind/identity.md), [thinking](mind/thinking.md), [disgust](mind/disgust.md), [seeing](mind/seeing.md), [the editor](mind/editor.md) and [requirements](mind/requirements.md). |
+| [`mind/`](mind/) | How the agent thinks, in six short files: [identity](mind/identity.md), [thinking](mind/thinking.md), [disgust](mind/disgust.md), [seeing](mind/seeing.md), [the editor](mind/editor.md) and [requirements](mind/requirements.md); and [a worked run](mind/worked-run.md), one request from the first reply to the delivery, each step shown rejected and shipped. |
 | [`laws/`](laws/LAWS.md) | The 32 laws: `LAWS.md` and four chapters, the eye, reading, weight and the path. |
 | [`stages/`](stages/) | The build, one file per stage (below). |
 | [`read/`](read/READ.md) | Reading an interface: [weight](read/01-weight.md), [essential or heavy](read/02-essential.md) and [hero references](read/03-heroes.md). |
 | [`island/`](island/ISLAND.md) | The OpenMindIsland mode: `ISLAND.md` and nine chapters on judges, mind, concept, cinema, words, weight, 3D, motion and critique, plus the status-line scripts in `island/bin/`. |
 | [`examples/html/`](examples/html) | Example pages in plain HTML, CSS and WebGL2, with no third-party images. |
 | [`engine/`](engine/README.md) | A concept engine, optional: a Node tool that turns a small HTML fragment into a brand board, hero concept, app screen or logo sheet. |
+| [`eval/`](eval/README.md) | The eval: 28 cases with facts, palettes and scripted answers; page checks in a browser (contrast measured on pixels, overflow at 360, a pill above the headline, colours outside the brand, invented claims, motion under reduced motion); process checks on the conversation; a rubric, a blind judge, a report with the release gate, and the author's verdicts as a database the skill inherits. |
 | [`scripts/check.mjs`](scripts/check.mjs) | The checker that keeps this repository organised: links, house style, forbidden names, the `SKILL.md` frontmatter and the version. |
 | [`.github/`](.github/) | A pull request template and a workflow that runs the checker on every push and pull request. |
 
@@ -172,7 +173,7 @@ Each law is a reason, not a style. It says what a person will see, read, find, f
 - **Form.** [06 Typography](stages/06-typography.md); [06b Text hierarchy](stages/06b-text-hierarchy.md), a role for every piece of text, many roles on few sizes; [07 Layout](stages/07-layout.md); [07b Hierarchy and the main style](stages/07b-hierarchy.md); [07c Spacing and layers](stages/07c-spacing-and-layers.md): who owns each space, and z-index without 9999; [08 Light](stages/08-light.md), colour, gradient, material, texture and image; [08b Icons and images](stages/08b-icons-and-images.md), starting with whether anything belongs in the slot at all; [08c Gradients](stages/08c-gradients.md), which kind, where, and why linear is rarely the answer.
 - **Pages and products.** [09 Hero](stages/09-hero.md); [10 Landing](stages/10-landing.md); [10b Conversion](stages/10b-conversion.md): funnels, search intent, six ways to show a price and scripts, with the research behind each; [11 App](stages/11-app.md); [11b Desktop](stages/11b-desktop.md), one window as one object; [11c Mobile](stages/11c-mobile.md), following Apple's Human Interface Guidelines and Material 3 Expressive; [12 Parts](stages/12-parts.md), up close: padding, corners, icons, menus, fields and states; [12b Components with a reason](stages/12b-components.md): cards, lists, pills and badges by what they carry, corners that follow their parent, and icons that move only to say something.
 - **Motion.** [13 Motion](stages/13-motion.md); [13b WebGL, shaders and three.js](stages/13b-webgl.md); [13c Text in motion](stages/13c-text-motion.md): hierarchy, keyframes and curves.
-- **Ship.** [14 Build](stages/14-build.md); [14b Libraries](stages/14b-libraries.md), propose, ask, then build: GSAP, Lenis, Motion, three.js and React Three Fiber, OGL, Curtains, Rive, Spline, SplitText and SplitType, Taxi and Barba, Matter, Rapier, use-gesture, Tempus and Howler; [14c SEO](stages/14c-seo.md), found, understood, shared; [15 Outside look](stages/15-outside-look.md), the verdict: ship, fix, or go back to an earlier stage.
+- **Ship.** [14 Build](stages/14-build.md); [14b Libraries](stages/14b-libraries.md), propose, ask, then build: GSAP, Lenis, Motion, three.js and React Three Fiber, OGL, Curtains, Rive, Spline, SplitText and SplitType, Taxi and Barba, Matter, Rapier, use-gesture, Tempus and Howler; [14c SEO](stages/14c-seo.md), found, understood, shared; [14d Code craft](stages/14d-code-craft.md), fourteen pairs of rejected and shipped code; [15 Outside look](stages/15-outside-look.md), the verdict: ship, fix, or go back to an earlier stage.
 
 ## Examples
 
@@ -182,6 +183,13 @@ Open any file in your browser. There is nothing to build. The stage that names a
 |---|---|
 | [hero-aurora.html](examples/html/hero-aurora.html) | An aurora-alert hero in WebGL: curtains with a hard lower edge, rays that climb, colour by height. |
 | [hero-dither.html](examples/html/hero-dither.html) | Ordered dither and posterisation, with the picture blowing away as you scroll. |
+| [hero-pixel-field.html](examples/html/hero-pixel-field.html) | A jacquard mill: a field of cyan and white squares woven row by row from a twill and a diamond card, with the words on unwoven labels. |
+| [hero-pixel-dissolve.html](examples/html/hero-pixel-dissolve.html) | A local file converter: violet squares clear away like an old upload finishing, and a switch runs the same file on a website and on the computer. |
+| [landing-atmosphere.html](examples/html/landing-atmosphere.html) | A sheet laid over a world: a dawn lake drawn in code, the page framed over it, a light headline with one heavier phrase and the product shown working. |
+| [cards-generated.html](examples/html/cards-generated.html) | Three cards whose drawings come from what they say: response curves, fins that turn to face the pointer, sound fading on a surface. |
+| [logo-delivery.html](examples/html/logo-delivery.html) | A logo delivered as a page: versions one press away, clear space in the mark's own unit, true small sizes, a brand field, misuses drawn, and a real SVG download. |
+| [poster-system.html](examples/html/poster-system.html) | Three event posters, one system: a two-ink halftone flower, a one-bit dithered arch opening onto colour, and leaves, with the same wordmark and facts. |
+| [app-glance-faces.html](examples/html/app-glance-faces.html) | Twelve wrist screens with one anatomy: context, one message set large, a detail, at most one control, and one accent that means now. |
 | [hero-halftone.html](examples/html/hero-halftone.html) | A printed look: a halftone screen and two inks on a flooded colour. |
 | [hero-light-ribbons.html](examples/html/hero-light-ribbons.html) | Long-exposure ribbons of light for an overnight train. |
 | [hero-liquid-lens.html](examples/html/hero-liquid-lens.html) | A living gradient with a lens that follows the pointer. |
@@ -211,6 +219,7 @@ The engine has finished concepts for invented brands too. Render one with `node 
 - **To open the examples:** a current browser. They load fonts from Google Fonts, and `app-calm.html` and `components.html` also load the Iconify web component from a CDN, so the intended look needs the network. The shader pages use WebGL2 and show a CSS fallback without it.
 - **The concept engine (optional):** Node.js 22 or newer, because it drives the browser through Node's built-in WebSocket, and a Chromium-based browser for the PNG. It fetches fonts and icons when it renders, and it was tested with Chrome and Chromium on Linux only.
 - **The checker (optional):** Node.js 18 or newer. `node scripts/check.mjs`.
+- **The eval (optional):** Node.js 18 or newer, and Playwright with Chromium for the browser checks. `node eval/selftest.mjs` first, then [eval/README.md](eval/README.md).
 - **The status-line badge (optional, Claude Code):** bash, and one of jq, python3 or node to edit `settings.json`.
 
 ## FAQ

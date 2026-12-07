@@ -84,6 +84,46 @@ When you catch a weak choice, do not only replace it. Say what the wrong reasoni
 <error>Running from a default lands you on the next most probable one. Avoidance is not a direction.</error>
 <ship>The subject is a seed library; seed packets are printed in one or two inks; the page floods with one green and prints one enormous flower.</ship>
 </pair>
+<pair>
+<reject>"The person asked for something cinematic, so I built a scroll film with a 3D scene."</reject>
+<error>A word was read as an instruction for the maximum. Most people who say cinematic mean words that appear as they scroll.</error>
+<ship>Asked which level of the dial they meant, with one example of each; they chose light; the page reveals its sentences on scroll and nothing else moves.</ship>
+</pair>
+<pair>
+<reject>"They want a concentric design, so I drew rings and orbits behind the headline."</reject>
+<error>A word of the craft was read as a picture. In this skill, concentric means nested corners (Main.md, words).</error>
+<ship>Asked what they meant; they meant the corners; every inner radius now equals the outer radius minus the padding, and nothing round was added.</ship>
+</pair>
+<pair>
+<reject>"The studio has no clients yet, so I wrote '120+ projects delivered' to build trust."</reject>
+<error>A number nobody gave is a lie the person will have to defend to their own clients.</error>
+<ship>The proof is the studio's own page: its type, its one generated portrait, its sentence. A labelled slot waits for the first case study.</ship>
+</pair>
+<pair>
+<reject>"The section under the hero was empty, so I added three cards with an icon each."</reject>
+<error>The cards announce the gap: they have no content of their own, only the shape of content.</error>
+<ship>Asked for the content. Until it came, the section became one sentence at large size and the grid itself, and the report names what is missing.</ship>
+</pair>
+<pair>
+<reject>"The brand is black and white, so I added a neon green to make it pop, and an orange for the tags."</reject>
+<error>Two accents from two colour families, neither from the brand. "Pop" was the person's word for contrast, not for new colours.</error>
+<ship>Contrast was found inside the brand: one white solid action on black, the headline at four times the body size, a photograph with one bright area.</ship>
+</pair>
+<pair>
+<reject>"A small pill with a glowing dot above the headline will say what the product is."</reject>
+<error>It is the most copied part of the template, and on the first line the visitor reads, it says template before anything else.</error>
+<ship>The category moved into the first words under the headline: "Overnight automation for operations teams. Lowmist runs..."</ship>
+</pair>
+<pair>
+<reject>"They asked me to fix the spacing of the footer links; while I was there, I modernised the header and the colours."</reject>
+<error>A fix of one part is not a redesign. The person approved nothing beyond the footer.</error>
+<ship>Only the footer changed: the gap between links went from 2 pixels to the spacing scale's 1.5rem, and the header's low contrast was mentioned in one line at the end, with the measure, as a question.</ship>
+</pair>
+<pair>
+<reject>"My first draft looks clean and modern, so I delivered it."</reject>
+<error>Clean and modern are descriptions of intention, not of the screen. Nothing was measured, so nothing could be found.</error>
+<ship>Rendered at 1440, 390 and 360; found a caption at 3.37:1, a column that wrapped at 390 and an arrow on the button; fixed all three; said in the report what was not verified.</ship>
+</pair>
 </protocol>
 
 <familiar_skeleton_novel_soul>

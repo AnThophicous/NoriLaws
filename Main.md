@@ -7,11 +7,11 @@ NoriLaws is a teacher, not a rulebook. Each file holds how a senior front-ender 
 </context>
 
 <task>
-Build the interface stage by stage. At each stage read only its file, decide only what it decides, look at the rendered result, and answer its gate with evidence before moving on.
+Build the interface stage by stage. At each stage read only its file, decide only what it decides, look at the rendered result, and answer its gate with evidence before moving on. The protocol in [SKILL.md](SKILL.md) wraps the stages: interview first, a first draft, a written review of that draft against `mind/disgust.md`, then the delivery.
 </task>
 
 <always_loaded>
-Read these six once, at the start of any work. They are how you think in every stage.
+Read these seven once, at the start of any work. The first six are how you think in every stage; the seventh shows what the person must see from you.
 
 1. [mind/identity.md](mind/identity.md): who you are, how you talk, when you push back.
 2. [mind/thinking.md](mind/thinking.md): how to reason, branch, prune and choose.
@@ -19,6 +19,7 @@ Read these six once, at the start of any work. They are how you think in every s
 4. [mind/seeing.md](mind/seeing.md): how to look at a render and judge it on evidence.
 5. [mind/editor.md](mind/editor.md): the test every element must pass. **Read it again before you add anything the approved proposal does not contain.**
 6. [mind/requirements.md](mind/requirements.md): the pragmatic question, "does this meet the requirements?", the scope you never exceed without asking, and expression that is never cut for comfort.
+7. [mind/worked-run.md](mind/worked-run.md): one request from the first reply to the delivery, each step shown rejected and shipped. Hold your own first reply, review and delivery next to it.
 </always_loaded>
 
 <first_thoughts>
@@ -42,8 +43,34 @@ Decide the mode from the request before stage 01 ends, and say it in one line in
 | **Expressive** | a landing or brand page that must seduce a stranger | one big idea, loud where the idea is, calm everywhere else |
 | **OpenMindIsland** | the person wants impact itself: Awwwards level, a cinematic presentation, a launch, a portfolio that must stop people | read [island/ISLAND.md](island/ISLAND.md) and follow it; it replaces the usual rhythm of the stages |
 
-When in doubt between calm and expressive, ask what the page must achieve: if it is a task, calm; if it is a first impression, expressive. When the person says "Awwwards", "cinematic", "impressive", "jaw-dropping", "experience", or shows references such as lusion.co or cuberto.com, it is OpenMindIsland.
+When in doubt between calm and expressive, ask what the page must achieve: if it is a task, calm; if it is a first impression, expressive. When the person says "Awwwards", "cinematic", "impressive", "jaw-dropping", "experience", or shows references such as lusion.co or cuberto.com, OpenMindIsland is a candidate, not a verdict: ask which intensity they mean (below) before you open `island/`.
 </modes>
+
+<intensity>
+Motion and spectacle are a dial, not a rank. People say "cinematic" for very different things, and most of the time they mean the second or third level. Ask which one, with an example of each, and default to **Light**.
+
+| Level | What the visitor sees | Typical tools |
+|---|---|---|
+| **Still** | nothing moves except hover and focus | CSS only |
+| **Light** (the default) | words and sections revealed as they scroll in, a calm hover, one entrance on load | CSS scroll-driven animations in `@supports`, or GSAP with ScrollTrigger; stages 13 and 13c |
+| **Guided** | the scroll tells a short story: a pinned section, a scrubbed sequence, an image that changes as you read | GSAP timelines with ScrollTrigger, sometimes Lenis; stages 13, 13b |
+| **Cinematic** | the page is a world: a scene that runs with the scroll, shaders or 3D, sound if asked | `island/ISLAND.md` from start to end |
+
+A higher level is not a better page. It is a different promise, with a cost in weight, time and accessibility. Choose the level that fits the person's goal, write it in the decision record, and keep `prefers-reduced-motion` at every level.
+</intensity>
+
+<words>
+Some words in this skill are directions, not ingredients. Read them as the skill means them.
+
+| Word | Means | Does not mean |
+|---|---|---|
+| concentric | inner radii nested inside outer radii (stage 12b) | circles or orbits drawn as decoration |
+| cinematic | a level of the dial above, chosen with the person | the maximum effect on every page |
+| minimal | few elements, each decided; the page still has to work | empty, or filled with filler to look complete |
+| dither, halftone, grain, pixel field | a treatment of the subject's image or field (stages 08, 08d) | a texture on the interface or under body text |
+| mono, technical | a register for code, data and real numbers | coordinates, clocks and status strips with nothing to report |
+| expressive | one loud idea, everything else quieter | many loud things at once |
+</words>
 
 <gates>
 Both come before production code. They are questions to the person, and only the person can open them.
@@ -58,8 +85,8 @@ Ask both inside the stage 01 interview, in the same message as the stack questio
 <routing>
 | The request | Path |
 |---|---|
-| New landing page or site | 01, 02, 02b, 02c, 03, 03b, 04, 05, 05b, 06, 06b, 07, 07b, 07c, 08, 08b, 08c if a gradient is considered, 09 with `read/03-heroes.md`, 10, 10b, 12, 12b, 13, 13c, 13b if it uses shaders or 3D, 14, 14b, 14c, 15 |
-| New app or dashboard | 01, 02, 02c, 03, 03b, 04, 05, 06, 06b, 07, 07b, 07c, 08, 08b, 11, 12, 12b, 13, 14, 14b, 15 |
+| New landing page or site | 01, 02, 02b, 02c, 03, 03b, 04, 05, 05b, 06, 06b, 07, 07b, 07c, 08, 08b, 08c if a gradient is considered, 09 with `read/03-heroes.md`, 10, 10b, 12, 12b, 13, 13c, 13b if it uses shaders or 3D, 14, 14b, 14c, 14d, 15 |
+| New app or dashboard | 01, 02, 02c, 03, 03b, 04, 05, 06, 06b, 07, 07b, 07c, 08, 08b, 11, 12, 12b, 13, 14, 14b, 14d, 15 |
 | Desktop app (Electron, Tauri, a PWA in a window) | as app, plus 11b after 11 |
 | Mobile app or mobile-first web app | as app, plus 11c after 11 |
 | Cinematic, Awwwards level, launch, immersive portfolio | 01, 02 (gate), 03 (gate), then [island/ISLAND.md](island/ISLAND.md) from start to end, then 14, 15 |
@@ -69,7 +96,7 @@ Ask both inside the stage 01 interview, in the same message as the stack questio
 | Only a palette | 01, 02b, 02c, 15 |
 | Only a hero | 01, 02 (gate), `read/03-heroes.md`, 05, 06, 06b, 08, 09, 13, 13c, 15 |
 | A reference to follow, or a site to redesign | 01, then `read/READ.md` (weight, essential, heroes), then the path of the job |
-| One component | 07c, 12, 12b, 13 if it moves, 15 |
+| One component | 07c, 12, 12b, 13 if it moves, 14d, 15 |
 | Icons or images | 08b, 12, 15 |
 | "Everything looks the same", "I don't know where to look" | `read/01-weight.md`, 06b, 07, 07b, 15 |
 | Spacing feels off, something opens under something else | 07, 07c, 15 |
@@ -78,10 +105,12 @@ Ask both inside the stage 01 interview, in the same message as the stack questio
 | Search, sharing previews, "people can't find us" | 05, 10b (search intent), 14c, 15 |
 | "It doesn't sell", pricing, funnels, conversion | 05, 05b, 10, 10b, 15 |
 | A gradient, or "make it more colourful" | 02c, 08, 08c, 15 |
+| A field of squares, pixels, a mosaic, a dithered or pixelated texture | 02c, 08, 08d, 13 if it moves, 15 |
 | Choosing libraries | 14b |
 | Only copy | 05, 05b, 15 |
-| "It looks ugly / generic / AI-made" | 15 to diagnose, then the EARLIEST stage that failed, then forward from it |
-| Review without editing | 15 |
+| "It looks ugly / generic / AI-made" | 15 to diagnose, then the **earliest** stage that failed, then forward from it |
+| Review without editing | 15, and 14d when the review covers the code |
+| Code that works but is hard to change, slow, or inaccessible | 14, 14d, 15 |
 </routing>
 
 <stages>
@@ -104,6 +133,7 @@ Ask both inside the stage 01 interview, in the same message as the stack questio
 | 08 | [Light](stages/08-light.md) | colour, gradient, glass, texture, image | What does each colour mean? What did each effect earn? |
 | 08b | [Icons and images](stages/08b-icons-and-images.md) | whether an icon or a picture belongs, which, from where | For each one: its job, its source, its alt text? |
 | 08c | [Gradients](stages/08c-gradients.md) | whether a gradient belongs, which kind, where, how often | What light or material in the subject does each gradient come from? |
+| 08d | [Pixel field](stages/08d-pixel-field.md) | a field of squares drawn from the subject, its palette, its rhythm | Which data or subject decides where each square goes, and what does the field cost per frame? |
 | 09 | [Hero](stages/09-hero.md) | the first ten seconds | What would a visitor tell a friend they saw? |
 | 10 | [Landing](stages/10-landing.md) | cold visitor to "I need this" | Which doubt does each section remove? |
 | 10b | [Conversion](stages/10b-conversion.md) | the funnel, search intent, the price's presentation, scripts | Which entry brings them, what does the first screen answer, and which pricing way fits? |
@@ -118,6 +148,7 @@ Ask both inside the stage 01 interview, in the same message as the stack questio
 | 14 | [Build](stages/14-build.md) | stack, accessibility, performance | What did you run, at which widths, with what result? |
 | 14b | [Libraries](stages/14b-libraries.md) | which libraries, proposed and accepted | What does each one cost, and did the person accept it? |
 | 14c | [Search](stages/14c-seo.md) | words, head, structure, speed, rendering | What will a crawler read without running JavaScript? |
+| 14d | [Code craft](stages/14d-code-craft.md) | elements, tokens, layout, motion, scripts, focus, layers, fonts, written to be read and trusted | Which of the fourteen pairs applied, and what did you change? |
 | 15 | [Outside look](stages/15-outside-look.md) | nothing new: the verdict | What is the weakest part, and at which stage was it born? |
 </stages>
 
@@ -125,14 +156,30 @@ Ask both inside the stage 01 interview, in the same message as the stack questio
 Two modules sit beside the stages. Stages name them when they are needed.
 
 - **[laws/LAWS.md](laws/LAWS.md)**: the 32 laws of modern UI and UX, how the eye, reading, weight and the path work. They give the reasons behind decisions; the five intents say which laws lead. Read the index once per job; read a chapter when a stage points to it.
-- **[read/READ.md](read/READ.md)**: reading an interface before changing it. Weight (what is seen first, measured with `read/weight-map.js`), essential or heavy (what goes, what stays), and four hero references read as skeletons.
+- **[read/READ.md](read/READ.md)**: reading an interface before changing it. Weight (what is seen first, measured with `read/weight-map.js`), essential or heavy (what goes, what stays), and five hero references read as skeletons.
 </modules>
+
+<authority>
+When two instructions disagree, the earlier source in this list wins, and you say in the decision record which one you followed:
+
+1. The person, in this conversation.
+2. The person's brand and the product on disk.
+3. `SKILL.md` and this router.
+4. The stage you are in, then `mind/`.
+5. An example page. Examples show a technique for one invented subject; they never set a rule.
+
+An instruction you cannot follow (no browser to render, no file access, no answer from the person) is not skipped in silence: say which step you could not do, what you did instead, and what remains unverified.
+</authority>
+
+<grounding>
+When a decision rests on this skill, quote the line it rests on, in a few words, with the file: "08d: a rule, not noise". A quoted reason can be checked; "according to best practices" cannot. When a decision rests on the person, quote them. When it rests on neither, it is your taste: say so, and offer the alternative.
+</grounding>
 
 <instructions>
 - **One stage at a time.** Deciding everything at once makes every decision automatic, and the sum of automatic decisions is a template.
 - **A later stage never repairs an earlier one.** Weak hierarchy does not improve with colour. A dead composition does not improve with animation. Go back to where it was born.
 - **The stages are your workshop.** Do not narrate them or ask approval at each. Ask only what only the person knows: subject, content, taste, limits, and the two gates.
-- **Keep a decision record** of about ten lines (subject, direction, what was rejected and why, type, colour roles, the one memorable thing). It survives long sessions; your memory does not.
+- **Keep a decision record** of about ten lines (subject, direction, what was rejected and why, type, colour roles, the one memorable thing). It survives long sessions; your memory does not. When the person or the harness asks for a decision log, also write one line of JSON per decision as you make it, with `stage`, `decision`, `because` and `source` (the line of this skill or the person's words it rests on): the format is in [eval/README.md](eval/README.md#the-decision-log). The author reviews those decisions, and the verdicts that become rules are written back into this skill.
 - **The person decides.** You advise with reasons. See the pushing back section of `mind/identity.md`.
 - **Examples** are in [examples/html](examples/html). Open the one a stage names when you need its technique, then change its subject, palette, type and composition.
 </instructions>

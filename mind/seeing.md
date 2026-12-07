@@ -43,6 +43,13 @@ Real defects found while making the examples of this skill. Each passed as code 
 | the paragraph crossed a bright ribbon on the phone | a slope that was gentle at 1440 is steep at 390 | make the slope a function of aspect ratio |
 | eight heroes approved by eye, then **measured**: nav text at 1.7:1, a title at 2.75:1 | contrast judged on the pretty part of the image | hide the text, capture, sample the pixels behind each line, take the worst 2%; darken the picture there |
 | white dots peppering the night sky, through the nav | `step(threshold, 0)` lights the first Bayer cell | offset the threshold by half a level |
+| the menu sat on the woven field, the motif could not be read, the white threads were a muddy grey | only the headline had been cut out of the pattern; a motif too fine for the cell size; white at 16% opacity | cut out every text block; enlarge the motif; spend pure colours on the cells that matter and a faint tint on the ground |
+| the line under the headline crossed the tree line | the waterline of the drawn landscape sat at the height of the paragraph | lower the horizon until the words sit on sky and mist |
+| the hero was wider than a 360 phone, though 390 had passed | a grid's implicit `auto` column grew to fit a row of unbroken items | `grid-template-columns: minmax(0, 1fr)`; test 360, and list every element whose right edge passes the window |
+| a hairline appeared under a card after a pixel transition | the clip rectangle had fractional device coordinates and left half-cleared pixels | snap clip and clear rectangles to whole device pixels |
+| captions said "five stones" and "three pixels wide" | the text was written from intention; the geometry had six stones, four or five pixels wide | read every number you wrote against the drawing or the measurement |
+| a status ("climbing") read as a button | a state was set in an orange pill, the shape of a control | states are text; pills are controls (stage 12b) |
+| a pill with a small glowing dot above the headline passed the agent's own review; the author struck it out | the tells were checked from memory, not line by line | read the tells of `mind/disgust.md` against the screen one by one, every time |
 </caught_by_looking>
 
 <gate>For each look, one sentence about what is there. Which look found the worst thing, and what did you do about it?</gate>

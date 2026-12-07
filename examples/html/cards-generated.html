@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tidewell Acoustics: how we tune a room</title>
+<!--
+  THREE CARDS, EACH DRAWN FROM WHAT IT SAYS: the opposite of an icon in a card.
+  Brief    A small acoustics studio that tunes recording rooms, restaurants and classrooms. The section explains
+           its method in three steps to an owner who does not know what acoustics work looks like.
+  Thought  Three steps really are a set of three, so three cards are right. What fills them? Not an icon of a
+           microphone. Each step has a picture that is its own physics: a measurement is a stack of response
+           curves with the room's peak in them; tuning is a field of fins that turn to face the source (move
+           the pointer and they follow it); a quiet room is a ring of sound spreading and fading on a surface.
+  Layout   One row of three tall cards, each with its own ground from one palette (rust, paper, graphite),
+           the number, a two-word title in a sans, one sentence in a serif, then the drawing.
+  Steal    generate the picture from the meaning of the words; one ink per card on its own ground; motion slow
+           enough to read and paused when the card is off screen; reduced motion draws one still frame.
+  Trap     Three cards with a pastel square and an icon each, or three generative drawings that could swap
+           places. Test: cover the titles. Can you still tell which drawing is "measure", "turn" and "quiet"?
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Newsreader:opsz,wght@6..72,400&display=swap">
+<style>
+  :root { --ground: #0d0d0c; --ink: #efede6; --muted: #a29f96; --rust: #b8431a; --paper: #efede6; --graphite: #1a1a19; --edge: clamp(1.2rem, .4rem + 3.4vw, 4rem); }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--ground); color-scheme: dark; }
+  body { font: 400 1rem/1.5 "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; padding: clamp(3rem, 8vw, 8rem) var(--edge); }
+  header { max-width: 72rem; margin: 0 auto clamp(2rem, 4vw, 3.5rem); display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
+  header small { color: var(--muted); font-size: .875rem; display: block; margin-bottom: .6rem; }
+  h1 { font-weight: 500; font-size: clamp(2rem, 1.2rem + 2.8vw, 3.4rem); line-height: 1.02; letter-spacing: -.035em; }
+  header p { font-family: Newsreader, Georgia, serif; font-size: 1.125rem; color: var(--muted); max-width: 24rem; }
+
+  .cards { max-width: 72rem; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.4rem); list-style: none; padding: 0; }
+  .card { --p: clamp(1.1rem, 2vw, 1.6rem); position: relative; aspect-ratio: 3 / 4.6; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; padding: var(--p); }
+  .card.rust { background: var(--rust); color: #fff4ec; } .card.rust span, .card.rust p { opacity: 1; }   /* on rust, cream needs its full strength: 5.0:1 */ .card.paper { background: var(--paper); color: #1a1a19; } .card.graphite { background: var(--graphite); color: var(--ink); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); }
+  .card span { font-size: .8125rem; opacity: .7; font-variant-numeric: tabular-nums; }
+  .card h2 { font-weight: 500; font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2.1rem); line-height: 1; letter-spacing: -.03em; margin: .35rem 0 .7rem; }
+  .card p { font-family: Newsreader, Georgia, serif; font-size: .9375rem; line-height: 1.35; max-width: 17rem; opacity: .82; }
+  .card canvas { flex: 1 1 0; min-height: 0; display: block; width: calc(100% + 2 * var(--p)); margin: 1rem calc(-1 * var(--p)) calc(-1 * var(--p)); }   /* the drawing takes what the words leave, never their place */
+  @media (max-width: 52rem) { .cards { grid-template-columns: 1fr; } .card { aspect-ratio: auto; min-height: 28rem; } }
+</style>
+
+<header>
+  <div><small>Tidewell Acoustics</small><h1>How we tune a room</h1></div>
+  <p>Three visits, about a week apart. The drawings below are the work itself, not illustrations of it.</p>
+</header>
+<ol class="cards">
+  <li class="card rust"><span>01</span><h2>Measure<br>the room</h2><p>We play a slow sweep and record how long every frequency lingers. The bump is the note your room loves too much.</p><canvas data-draw="curves" aria-hidden="true"></canvas></li>
+  <li class="card paper"><span>02</span><h2>Turn each<br>surface</h2><p>Panels are angled toward where the sound comes from. Move your pointer: you are the voice in the room.</p><canvas data-draw="fins" aria-hidden="true"></canvas></li>
+  <li class="card graphite"><span>03</span><h2>Leave it<br>quiet</h2><p>What remains is a room that lets a voice end cleanly, without a tail.</p><canvas data-draw="decay" aria-hidden="true"></canvas></li>
+</ol>
+
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const drawers = {
+  // A stack of response curves: the same measurement taken at 22 points in the room, with the resonance at one frequency.
+  curves(ctx, w, h, t, s) {
+    ctx.strokeStyle = 'rgba(255, 238, 226, .55)'; ctx.lineWidth = 1 * s;
+    for (let i = 0; i < 22; i++) {
+      const base = h * (.18 + i * .036), k = 1 - i / 26; ctx.beginPath();
+      for (let x = 0; x <= w; x += 3 * s) {
+        const u = x / w, peak = Math.exp(-((u - .62) ** 2) / .006) * 46 * s * k;
+        const y = base - peak + Math.sin(u * 19 + i * .7 + t * .00035) * 4 * s * k + Math.sin(u * 7.3 - i * .4 + t * .0002) * 7 * s;
+        x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.stroke();
+    }
+  },
+  // A field of fins that face the source. The pointer is the source; without one it walks a slow loop.
+  fins(ctx, w, h, t, s, src) {
+    const gap = 15 * s; ctx.strokeStyle = '#1a1a19'; ctx.lineCap = 'round'; ctx.lineWidth = 1.3 * s;
+    const sx = src.x ?? w * (.5 + .28 * Math.cos(t * .0004)), sy = src.y ?? h * (.5 + .22 * Math.sin(t * .0006));
+    for (let y = gap / 2; y < h; y += gap) for (let x = gap / 2; x < w; x += gap) {
+      const dx = sx - x, dy = sy - y, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx), len = Math.min(5.5 * s, d * .09) ;
+      ctx.beginPath(); ctx.moveTo(x - Math.cos(a) * len, y - Math.sin(a) * len); ctx.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len); ctx.stroke();
+    }
+  },
+  // Sound leaving a point and fading on a surface seen at an angle: rings of dots that widen and dim.
+  decay(ctx, w, h, t, s) {
+    const cx = w * .5, cy = h * .52, R = Math.min(w * .5, h * 1.1), gap = R / 9, phase = (t * .018 * s) % gap;
+    for (let k = 0; k < 10; k++) {
+      const r = k * gap + phase; if (r > R) continue; const f = 1 - r / R, alpha = .1 + .9 * Math.pow(f, 1.3), n = Math.max(14, Math.round(r / (3.4 * s))), d = (1.2 + 1.4 * f) * s;
+      ctx.fillStyle = `rgba(239, 237, 230, ${alpha.toFixed(3)})`;
+      for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; ctx.fillRect(cx + Math.cos(a) * r - d / 2, cy + Math.sin(a) * r * .46 - d / 2, d, d); }
+    }
+    ctx.fillStyle = '#efede6'; ctx.beginPath(); ctx.arc(cx, cy, 2.4 * s, 0, 7); ctx.fill();
+  },
+};
+
+document.querySelectorAll('canvas[data-draw]').forEach((canvas) => {
+  const ctx = canvas.getContext('2d'), draw = drawers[canvas.dataset.draw], src = { x: null, y: null };
+  let w, h, s, visible = false, frame = 0;
+  const size = () => { s = devicePixelRatio || 1; w = canvas.width = Math.round(canvas.clientWidth * s); h = canvas.height = Math.round(canvas.clientHeight * s); };
+  const paint = (t) => { ctx.clearRect(0, 0, w, h); draw(ctx, w, h, t, s, src); };
+  const loop = (t) => { paint(t); if (visible && !still) frame = requestAnimationFrame(loop); };
+  size(); paint(0);
+  new ResizeObserver(() => { size(); paint(performance.now()); }).observe(canvas);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; cancelAnimationFrame(frame); if (visible && !still) frame = requestAnimationFrame(loop); }).observe(canvas);
+  if (canvas.dataset.draw === 'fins') {
+    const card = canvas.parentElement;
+    card.addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); src.x = (e.clientX - r.left) * s; src.y = (e.clientY - r.top) * s; if (still) paint(0); });
+    card.addEventListener('pointerleave', () => { src.x = src.y = null; if (still) paint(0); });
+  }
+});
+</script>

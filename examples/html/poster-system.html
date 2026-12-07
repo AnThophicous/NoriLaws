@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glasshouse Nights: three posters, one system</title>
+<!--
+  A SERIES: two printing treatments with two meanings, held together by one system.
+  Brief    A botanical garden opens its glasshouse at night for one week. It needs three posters for the
+           street and the feed that read as one event even when seen days apart.
+  Thought  At night the plants are seen two ways: in the dark they are shapes and light, and through the open
+           door of the glasshouse they are in full colour. So two treatments, each with a job. A halftone in
+           two inks (cyan for leaf, pink for bloom) is the plant seen at night; a one-bit ordered dither is the
+           stone of the old building; full colour is kept for one thing only, the garden seen through the door.
+  System   The same black, the same two inks, the same wordmark with its thin arch (the glasshouse door), the
+           same three facts, always set in the black and never on the picture. Only the picture changes.
+  Steal    halftone dots on rotated screens (15 and 75 degrees) whose size follows the light; ordered dither for
+           a different material in the same image; colour as the reward behind a door; facts placed as small
+           type in the black, never on the picture's busy parts.
+  Trap     Three posters with three styles, or the dither used everywhere "because it is in fashion". Each
+           treatment here stands for something; swap them and the story breaks.
+  Note     The flower, the leaves, the arch and the garden are drawn in code, so the page carries no image.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..500&family=Inter+Tight:wght@400;500&display=swap">
+<style>
+  :root { --black: #050607; --cyan: #2fb8e6; --pink: #f28ccf; --white: #f4f4f1; }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: #0f1011; color-scheme: dark; }
+  body { font: 400 .9375rem/1.45 "Inter Tight", system-ui, sans-serif; color: var(--white); padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 3vw, 3rem); }
+  header { max-width: 78rem; margin: 0 auto 2rem; color: #9a9d9f; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  header b { color: var(--white); font-weight: 500; }
+  .series { max-width: 78rem; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.6rem); }
+  .poster { position: relative; aspect-ratio: 4 / 5; background: var(--black); overflow: hidden; container-type: inline-size; }
+  .poster canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .word { position: absolute; font-family: Unbounded, sans-serif; font-weight: 300; letter-spacing: .02em; line-height: 1; font-size: 9.4cqi; color: var(--white); }
+  .word::after { content: ""; position: absolute; left: -4%; right: -4%; top: -38%; bottom: -16%; border: 1px solid var(--pink); border-bottom: 0; border-radius: 999px 999px 0 0; opacity: .8; }   /* the door, the series' one ornament */
+  .fact { position: absolute; font-size: 2.9cqi; letter-spacing: .01em; color: var(--white); }
+  .p1 .word { left: 7%; bottom: 7%; } .p1 .f1 { left: 7%; bottom: 27%; } .p1 .f2 { left: 7%; bottom: 22.5%; } .p1 .f3 { right: 7%; bottom: 27%; text-align: right; }
+  .p2 .word { left: 50%; top: 9%; transform: translateX(-50%); white-space: nowrap; } .p2 .f1 { left: 6%; bottom: 6%; } .p2 .f2 { right: 6%; bottom: 6%; text-align: right; } .p2 .f3 { left: 50%; bottom: 6%; transform: translateX(-50%); }
+  .p3 .word { left: 8%; bottom: 21%; } .p3 .f1 { left: 8%; bottom: 14%; } .p3 .f2 { left: 8%; top: 7%; } .p3 .f3 { left: 8%; bottom: 7%; }
+  @media (max-width: 54rem) { .series { grid-template-columns: 1fr; max-width: 30rem; } }
+</style>
+
+<header><span><b>Glasshouse Nights</b>, Monte Garden. Three posters, one system.</span><span>Same inks, same wordmark, the same three facts always set in the black. Only the picture changes.</span></header>
+<div class="series">
+  <figure class="poster p1" aria-label="Poster one: a flower in cyan and pink halftone on black">
+    <canvas data-art="flower" aria-hidden="true"></canvas>
+    <span class="fact f1">12 to 18 March</span><span class="fact f2">8 pm to 1 am</span><span class="fact f3">Monte Garden</span>
+    <span class="word">GLASSHOUSE</span>
+  </figure>
+  <figure class="poster p2" aria-label="Poster two: a stone arch in one-bit dither opening onto a garden in colour">
+    <canvas data-art="arch" aria-hidden="true"></canvas>
+    <span class="word">GLASSHOUSE</span>
+    <span class="fact f1">12 to 18 March</span><span class="fact f3">Monte Garden</span><span class="fact f2">8 pm to 1 am</span>
+  </figure>
+  <figure class="poster p3" aria-label="Poster three: leaves and a stem in cyan and pink halftone on black">
+    <canvas data-art="leaves" aria-hidden="true"></canvas>
+    <span class="word">GLASSHOUSE</span><span class="fact f1">The garden after dark</span>
+    <span class="fact f2">12 to 18 March<br>8 pm to 1 am</span><span class="fact f3">Monte Garden</span>
+  </figure>
+</div>
+
+<script>
+let seed = 1203; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+const off = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+
+/* Two channels drawn in grey on black: "mass" feeds the cyan screen, "bloom" feeds the pink one. */
+function flowerSource(w, h) {
+  const [m, a] = off(w, h), [b, c] = off(w, h), cx = w * .6, cy = h * .31, R = w * .36;
+  // stem with hairs, from the flower down past the bottom edge
+  a.strokeStyle = '#9a9a9a'; a.lineWidth = w * .035; a.lineCap = 'round'; a.beginPath(); a.moveTo(cx, cy); a.bezierCurveTo(cx + w * .06, h * .55, cx - w * .06, h * .72, cx - w * .16, h * 1.05); a.stroke();
+  a.lineWidth = 1.2; for (let t = 0; t < 1; t += .004) { const x = cx + (w * .06) * 3 * t * (1 - t) ** 2 + (-w * .06) * 3 * t * t * (1 - t) + (-w * .16) * t ** 3, y = cy + (h * .55 - cy) * 3 * t * (1 - t) ** 2 + (h * .72 - cy) * 3 * t * t * (1 - t) + (h * 1.05 - cy) * t ** 3; const ang = rnd() * 6.28, l = w * (.02 + rnd() * .02); a.beginPath(); a.moveTo(x, y); a.lineTo(x + Math.cos(ang) * l, y + Math.sin(ang) * l); a.stroke(); }
+  // petals: wide lobes, each lit toward its edge, with veins running from the centre (veins feed the pink ink)
+  for (let i = 0; i < 7; i++) {
+    const ang = -Math.PI / 2 + (i / 7) * Math.PI * 2 + rnd() * .2, len = R * (.8 + rnd() * .3), wid = .42 + rnd() * .14;
+    a.save(); a.translate(cx, cy); a.rotate(ang);
+    const g = a.createLinearGradient(0, 0, len, 0); g.addColorStop(0, '#0a0a0a'); g.addColorStop(.55, '#8c8c8c'); g.addColorStop(.85, '#5a5a5a'); g.addColorStop(1, '#2a2a2a');
+    a.fillStyle = g; a.beginPath(); a.moveTo(0, 0); a.bezierCurveTo(len * .4, -len * wid, len * 1.05, -len * wid * .6, len, 0); a.bezierCurveTo(len * 1.05, len * wid * .6, len * .4, len * wid, 0, 0); a.fill(); a.restore();
+    c.save(); c.translate(cx, cy); c.rotate(ang); c.strokeStyle = '#fff';
+    for (let k = 0; k < 9; k++) { const s = (k / 8 - .5) * wid * 1.1, l = len * (.3 + rnd() * .45); c.globalAlpha = .2 + rnd() * .5; c.lineWidth = 1 + rnd() * 1.6; c.beginPath(); c.moveTo(len * .08, 0); c.quadraticCurveTo(l * .5, s * l * .5, l, s * l); c.stroke(); }
+    c.restore();
+  }
+  const core = c.createRadialGradient(cx, cy, 0, cx, cy, R * .22); core.addColorStop(0, '#fff'); core.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = core; c.globalAlpha = 1; c.beginPath(); c.arc(cx, cy, R * .22, 0, 7); c.fill();
+  return [a.getImageData(0, 0, w, h), c.getImageData(0, 0, w, h)];
+}
+function leavesSource(w, h) {
+  const [m, a] = off(w, h), [b, c] = off(w, h);
+  // one stem rising from the lower right to the top, a branch to the right; leaves long and narrow, shaded across the midrib
+  const stem = (x0, y0, x1, y1, x2, y2, lw) => { a.strokeStyle = '#8a8a8a'; a.lineWidth = w * lw; a.lineCap = 'round'; a.beginPath(); a.moveTo(x0 * w, y0 * h); a.quadraticCurveTo(x1 * w, y1 * h, x2 * w, y2 * h); a.stroke(); };
+  stem(.8, 1.05, .64, .5, .42, -.05, .016); stem(.66, .52, .82, .36, 1.05, .3, .011);
+  const leaf = (x, y, ang, len, tip) => {
+    a.save(); a.translate(x * w, y * h); a.rotate(ang); const L = len * w, W = L * .16;
+    const g = a.createLinearGradient(0, -W, 0, W); g.addColorStop(0, '#9e9e9e'); g.addColorStop(.48, '#3a3a3a'); g.addColorStop(.52, '#141414'); g.addColorStop(1, '#5c5c5c');
+    a.fillStyle = g; a.beginPath(); a.moveTo(0, 0); a.bezierCurveTo(L * .3, -W * 1.4, L * .8, -W * .6, L, 0); a.bezierCurveTo(L * .8, W * .6, L * .3, W * 1.4, 0, 0); a.fill(); a.restore();
+    if (tip) { const tx = x * w + Math.cos(ang) * L * .85, ty = y * h + Math.sin(ang) * L * .85, r = c.createRadialGradient(tx, ty, 0, tx, ty, L * .16); r.addColorStop(0, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = r; c.fillRect(0, 0, w, h); }
+  };
+  leaf(.73, .78, -.5, .34, false); leaf(.7, .66, -2.5, .26, true); leaf(.6, .4, -.25, .36, true); leaf(.56, .3, -2.75, .3, false);
+  leaf(.49, .14, -1.1, .3, true); leaf(.47, .1, -2.3, .26, false); leaf(.82, .37, -1.3, .24, false); leaf(.92, .32, .2, .2, true);
+  return [a.getImageData(0, 0, w, h), c.getImageData(0, 0, w, h)];
+}
+/* AM halftone: dots on a rotated screen; radius grows with the square root of the light. */
+function halftone(ctx, img, w, h, cell, deg, ink) {
+  const t = deg * Math.PI / 180, cs = Math.cos(t), sn = Math.sin(t), n = Math.ceil(Math.hypot(w, h) / cell) + 2; ctx.fillStyle = ink;
+  for (let v = -n; v <= n; v++) for (let u = -n; u <= n; u++) {
+    const x = w / 2 + (u * cs - v * sn) * cell, y = h / 2 + (u * sn + v * cs) * cell; if (x < 0 || y < 0 || x >= w || y >= h) continue;
+    const l = img.data[((y | 0) * w + (x | 0)) * 4] / 255; if (l < .04) continue;
+    ctx.beginPath(); ctx.arc(x, y, Math.sqrt(l) * cell * .62, 0, 6.283); ctx.fill();
+  }
+}
+function printTwoInks(ctx, w, h, src, dpr) {
+  const [mass, bloom] = src(w, h), cell = Math.max(4, Math.round(w / 150));
+  ctx.fillStyle = '#050607'; ctx.fillRect(0, 0, w, h); ctx.globalCompositeOperation = 'screen';
+  halftone(ctx, mass, w, h, cell, 15, '#2fb8e6'); halftone(ctx, bloom, w, h, cell, 75, '#f28ccf'); ctx.globalCompositeOperation = 'source-over';
+}
+
+const BAYER = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21];
+function arch(ctx, w, h, dpr) {
+  const cx = w / 2, top = h * .3, base = h * .9, ow = w * .34, oh = base - top, sw = w * .14;   // opening width, stone ring width
+  const door = (c, grow) => { c.beginPath(); c.moveTo(cx - ow / 2 - grow, base); c.lineTo(cx - ow / 2 - grow, top + ow / 2); c.arc(cx, top + ow / 2, ow / 2 + grow, Math.PI, 0); c.lineTo(cx + ow / 2 + grow, base); c.closePath(); };
+  // the garden in colour, seen through the door
+  ctx.fillStyle = '#050607'; ctx.fillRect(0, 0, w, h);
+  ctx.save(); door(ctx, 0); ctx.clip();
+  const sky = ctx.createLinearGradient(0, top, 0, base); sky.addColorStop(0, '#0d2a44'); sky.addColorStop(.55, '#1f5a63'); sky.addColorStop(1, '#0b2a1c'); ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+  for (let layer = 0; layer < 4; layer++) for (let i = 0; i < 46; i++) {
+    const x = cx - ow * .7 + rnd() * ow * 1.4, y = top + oh * (.28 + layer * .18) + rnd() * oh * .25, l = w * (.03 + rnd() * .05), a = rnd() * 6.3;
+    ctx.fillStyle = ['#1c6b3b', '#2f8f47', '#57b35a', '#8fd16a'][layer]; ctx.globalAlpha = .9;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(l * .5, -l * .35, l, 0); ctx.quadraticCurveTo(l * .5, l * .35, 0, 0); ctx.fill(); ctx.restore();
+  }
+  ctx.globalAlpha = 1; for (let i = 0; i < 26; i++) { ctx.fillStyle = rnd() > .5 ? '#f28ccf' : '#ffd6ef'; ctx.beginPath(); ctx.arc(cx - ow / 2 + rnd() * ow, top + oh * (.5 + rnd() * .45), w * (.004 + rnd() * .006), 0, 7); ctx.fill(); }
+  ctx.restore();
+  // the stone frame, drawn in grey, then printed in one bit through an 8 by 8 Bayer matrix
+  const [s, g] = off(w, h); g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+  g.save(); door(g, sw); g.clip(); const light = g.createLinearGradient(cx - ow, 0, cx + ow, 0); light.addColorStop(0, '#ddd'); light.addColorStop(1, '#4a4a4a'); g.fillStyle = light; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#000'; g.lineWidth = Math.max(2, w * .006);
+  for (let k = 0; k < 9; k++) { const a0 = Math.PI + k * Math.PI / 9; g.beginPath(); g.moveTo(cx + Math.cos(a0) * ow / 2, top + ow / 2 + Math.sin(a0) * ow / 2); g.lineTo(cx + Math.cos(a0) * (ow / 2 + sw), top + ow / 2 + Math.sin(a0) * (ow / 2 + sw)); g.stroke(); }
+  for (let y = top + ow / 2; y < base; y += sw * .62) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(0,0,0,${rnd() * .35})`; g.fillRect(rnd() * w, rnd() * h, w * .01, w * .01); }
+  g.restore(); g.fillStyle = '#000'; door(g, 0); g.fill();
+  const img = g.getImageData(0, 0, w, h).data, px = Math.max(2, Math.round(1.6 * dpr)), out = ctx.getImageData(0, 0, w, h);
+  for (let y = 0; y < h; y += px) for (let x = 0; x < w; x += px) {
+    const l = img[(y * w + x) * 4] / 255; if (l < .02) continue;
+    if (l > (BAYER[((y / px) & 7) * 8 + ((x / px) & 7)] + .5) / 64) for (let j = 0; j < px && y + j < h; j++) for (let i = 0; i < px && x + i < w; i++) { const o = ((y + j) * w + x + i) * 4; out.data[o] = 244; out.data[o + 1] = 244; out.data[o + 2] = 241; }
+  }
+  ctx.putImageData(out, 0, 0);
+}
+
+function render() {
+  document.querySelectorAll('canvas[data-art]').forEach((cv) => {
+    const dpr = Math.min(2, devicePixelRatio || 1), w = cv.width = Math.round(cv.clientWidth * dpr), h = cv.height = Math.round(cv.clientHeight * dpr), ctx = cv.getContext('2d');
+    seed = { flower: 11, arch: 23, leaves: 37 }[cv.dataset.art];
+    if (cv.dataset.art === 'arch') arch(ctx, w, h, dpr); else printTwoInks(ctx, w, h, cv.dataset.art === 'flower' ? flowerSource : leavesSource, dpr);
+  });
+}
+document.fonts.ready.then(render);
+let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(render, 200); });
+</script>

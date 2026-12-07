@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tear Norte</title>
+<!--
+  PIXEL FIELD, earned by the subject.
+  Brief    A small jacquard mill that weaves short runs of cloth from a designer's drawing. The visitor is a designer
+           who wants twenty metres of their own fabric and doubts that a mill will answer them.
+  Thought  What is jacquard? A grid. At every crossing of warp and weft a thread is raised or lowered: a pixel
+           decided by a punched card. So the field is a weave draft: square cells, two threads (indigo-dyed cyan
+           and undyed white) on the dark of the loom room. It is woven row by row when the page opens, the way
+           cloth grows on a loom, and then it stays still.
+  Layout   The cloth fills the whole first screen. The words sit on a label the loom leaves unwoven, so text and
+           field share one plane instead of standing side by side.
+  Steal    cells snapped to device pixels, a seeded rule (the same cloth on every visit), the label cut out of the
+           rule so no text sits on the pattern, a few rows drawn per frame, a still cloth under reduced motion.
+  Trap     Random cyan squares with no rule. Here a twill and a diamond motif decide every cell; change the rule
+           and the cloth changes.
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&display=swap">
+<style>
+  :root { --ground: #0b0f12; --cyan: #25c4e4; --white: #eef1ee; --quiet: #9aa4a9; --edge: clamp(1.15rem, .6rem + 2.4vw, 3rem); }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--ground); color-scheme: dark; }
+  body { font: 450 1.0625rem/1.45 "Hanken Grotesk", system-ui, sans-serif; color: var(--white); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+  .hero { position: relative; isolation: isolate; min-height: max(38rem, 100svh); display: grid; grid-template-rows: auto 1fr; padding: max(1.1rem, env(safe-area-inset-top)) var(--edge) var(--edge); }
+  .hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  nav { display: flex; gap: clamp(1rem, 2.4vw, 2rem); align-items: baseline; justify-self: stretch; padding: .6rem .8rem; margin: -.6rem -.8rem; background: var(--ground); }
+  nav b { margin-inline-end: auto; font-weight: 750; letter-spacing: -.02em; white-space: nowrap; }
+  nav a { color: var(--quiet); white-space: nowrap; } nav a:hover { color: var(--white); }
+  @media (max-width: 40rem) { nav a:not(:last-child) { display: none; } }   /* the phone keeps the brand and the one way to act */
+
+  /* The label: a rectangle the loom leaves unwoven. Its box is read by the script and cut out of the rule. */
+  .label { align-self: end; justify-self: start; max-width: 40rem; padding: clamp(1.2rem, 2.6vw, 2.2rem); background: var(--ground); display: grid; gap: 1.1rem; justify-items: start; }
+  h1 { font-weight: 780; font-size: clamp(2.9rem, 1.4rem + 6vw, 6.6rem); line-height: .92; letter-spacing: -.045em; text-wrap: balance; }
+  h1 span { color: var(--quiet); }
+  .label p { max-width: 30rem; color: var(--quiet); text-wrap: pretty; }
+  .label p strong { color: var(--white); font-weight: 650; }
+  .go { padding: .8em 1.25em; background: var(--white); color: var(--ground); font-weight: 700; }
+  .go:active { translate: 0 1px; }
+  @media (hover: hover) { .go:hover { background: var(--cyan); } }
+
+  .next { padding: 16vh var(--edge); max-width: 46rem; font-size: clamp(1.4rem, 1rem + 1.6vw, 2.2rem); line-height: 1.2; letter-spacing: -.02em; text-wrap: pretty; }
+  .next span { color: var(--quiet); }
+</style>
+
+<header class="hero">
+  <canvas aria-hidden="true"></canvas>
+  <nav aria-label="Main" data-unwoven><b>Tear Norte</b><a href="#how">How a run works</a><a href="#cloth">Cloth</a><a href="#contact">Contact</a></nav>
+  <div class="label" data-unwoven>
+    <h1>Your drawing, <span>woven.</span></h1>
+    <p><strong>Short runs of jacquard from twenty metres.</strong> Send a drawing; we turn it into a card for the loom and post you a woven sample before you pay for the run.</p>
+    <a class="go" href="#contact">Send a drawing</a>
+  </div>
+</header>
+<p class="next" id="how">A loom reads your drawing one row at a time. <span>So do we: every crossing of every thread is decided before the shuttle moves.</span></p>
+
+<script>
+  const canvas = document.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const INK = { cyan: getComputedStyle(document.documentElement).getPropertyValue('--cyan').trim(),
+                white: getComputedStyle(document.documentElement).getPropertyValue('--white').trim() };
+
+  // Integer hash: the same cloth on every visit, no Math.random.
+  const hash = (x, y) => { let h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+
+  // The weave rule. Returns 0 (unwoven), 1 (ground twill), 2 (white thread up) or 3 (cyan thread up).
+  function thread(x, y) {
+    const P = 24, dx = Math.abs((x % P) - P / 2), dy = Math.abs((y % P) - P / 2), d = dx + dy;
+    const motif = d % 8 < 2 && d > 1;                                  // nested diamonds, the motif punched on the card
+    const twill = ((x + y) & 3) < 2;                                   // 2/2 twill: the diagonal of denim, the cloth's body
+    const h = hash(x, y);
+    if (motif) return h > 0.12 ? 3 : 0;                                // the motif is cyan, with a few dropped crossings
+    if (twill && h < 0.09) return 2;                                   // sparse white threads float above the ground
+    return twill ? 1 : 0;
+  }
+
+  let grid, raf = 0;
+  function layout() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    const cell = Math.max(6, Math.round(clamp(w / 90, 10, 18) * dpr)); // cells snapped to device pixels
+    const gap = Math.max(1, Math.round(dpr));                          // one device pixel between squares
+    const cols = Math.ceil(canvas.width / cell), rows = Math.ceil(canvas.height / cell);
+    const host = canvas.getBoundingClientRect();
+    const cuts = [...document.querySelectorAll('[data-unwoven]')].map((el) => {   // every text block is a label the loom skips
+      const b = el.getBoundingClientRect();
+      return { x0: Math.floor((b.left - host.left) * dpr / cell) - 1, x1: Math.ceil((b.right - host.left) * dpr / cell),
+               y0: Math.floor((b.top - host.top) * dpr / cell) - 1, y1: Math.ceil((b.bottom - host.top) * dpr / cell) };
+    });
+    grid = { cell, gap, cols, rows, cuts };
+  }
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  function weaveRow(r) {
+    const { cell, gap, cols, rows, cuts } = grid, y = rows - 1 - r;   // cloth grows from the bottom, like on a loom
+    for (let x = 0; x < cols; x++) {
+      if (cuts.some((c) => x >= c.x0 && x <= c.x1 && y >= c.y0 && y <= c.y1)) continue;   // labels stay unwoven
+      const t = thread(x, y); if (!t) continue;
+      ctx.fillStyle = t === 3 ? INK.cyan : INK.white;
+      ctx.globalAlpha = t === 1 ? 0.06 : 1;                            // the ground twill is texture; cyan and white are pure
+      ctx.fillRect(x * cell, y * cell, cell - gap, cell - gap);
+    }
+  }
+
+  function draw(animate) {
+    cancelAnimationFrame(raf); layout(); ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!animate || still.matches || document.hidden) { for (let r = 0; r < grid.rows; r++) weaveRow(r); ctx.globalAlpha = 1; return; }
+    const perFrame = Math.max(1, Math.ceil(grid.rows / 75));           // about 1.2 s at 60 fps, then the cloth is still
+    let r = 0;
+    const step = () => { for (let i = 0; i < perFrame && r < grid.rows; i++, r++) weaveRow(r); ctx.globalAlpha = 1; if (r < grid.rows) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  }
+
+  document.fonts.ready.then(() => draw(true));                         // the label's box depends on the font
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => draw(false), 120); });
+</script>
+</html>

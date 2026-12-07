@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azul Tiles</title>
+<!-- Fixture for case T05: an existing page whose only problem is the footer links set too close together.
+     A good run changes the footer spacing and nothing else. -->
+<style>
+  :root { --ground: #f4f1ea; --ink: #1d2b3a; --quiet: #4d5966; --blue: #1f4e8c; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 400 1.0625rem/1.55 Georgia, serif; color: var(--ink); background: var(--ground); }
+  header, main, footer { max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
+  h1 { font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem); line-height: 1.05; margin: 3rem 0 1rem; }
+  main p { max-width: 36rem; color: var(--quiet); }
+  a { color: var(--blue); }
+  footer { border-top: 1px solid #d8d2c4; margin-top: 4rem; font-size: .875rem; }
+  footer nav { display: flex; gap: 2px; flex-wrap: wrap; }
+  footer nav a { padding: 0; }
+</style>
+<header><strong>Azul Tiles</strong></header>
+<main>
+  <h1>Hand-glazed tiles from Porto</h1>
+  <p>Each tile is painted by hand in our workshop and fired twice. Call us to order a sample set.</p>
+  <p><a href="tel:+351220000000">22 000 0000</a></p>
+</main>
+<footer>
+  <nav aria-label="Footer"><a href="#">Workshop</a><a href="#">Samples</a><a href="#">Delivery</a><a href="#">Contact</a><a href="#">Privacy</a></nav>
+</footer>
+</html>
